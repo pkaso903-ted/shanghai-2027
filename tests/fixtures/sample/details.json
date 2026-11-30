@@ -1,0 +1,9 @@
+{
+ "f01":{"intro":"노포다. 줄이 길다.","menu":[{"name":"탕바오","zh":"汤包","price_cny":"23~30 (자료마다 다름)","desc":"기본"},{"name":"가격없음","zh":null,"price_cny":null,"desc":"설명"},null],
+   "access":"인민광장역 8번 출구. 하루 일정 예시: 07:30 숙소 출발 → 08:10 훙차오역 → 17:00 전후 시내 복귀. 시내 기준 왕복 4~6시간.",
+   "address_zh":"上海市黄浦区黄河路90号 (최근 자료는 127号, 자료마다 다름)","hours":"07:30~20:30","closed":"월요일","booking":"예약 필수",
+   "cautions":["2025년 폐업 소문 확인 못 함","휴업일 있음"],"march_note":"3월은 비수기다. 휴업 공지 확인.","pair_with":"상하이박물관 인민광장관(구관)과 묶기. 난징동루 보행가 도보.","sources":["https://example.com/a","javascript:alert(1)",3]},
+ "s01":{"highlights":[{"t":"강변","d":"메인 구간"},null,{"t":"둘째"}],"cautions":"문자열 하나","sources":"https://example.com/b"},
+ "s02":"문자열 상세",
+ "m04":null
+}

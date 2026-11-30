@@ -55,6 +55,10 @@ try {
       flight: async () => (await p.locator('.flt').count()) > 0,
       hotel: async () => (await p.locator('[data-act=voteHotel]').count()) === hotels.hotels.length,
       place: t => t.includes(`전체 ${places.length}`),
+      areas: t => t.includes('시내') && t.includes('근교'),
+      'area/bund': async () => (await p.locator('.pcard').count()) > 0,
+      [`place/${places[0].id}`]: t => t.includes('한눈에') && t.includes('가는 법'),
+      'place/s14': async () => (await p.locator('.sched tr').count()) >= 5,
       plan: t => t.includes('1일차'),
       money: t => t.includes('1인 합계'),
       check: t => t.includes('전체 진행률'),
@@ -81,11 +85,45 @@ try {
       return route.fulfill({ body: readFileSync(path.join(FIX, 'empty', name)), contentType: 'application/json' });
     });
     const p = await open(ctx, testTrip());
-    for (const h of ['date', 'flight', 'hotel', 'place', 'check', 'credits']) {
+    for (const h of ['date', 'flight', 'hotel', 'place', 'areas', 'check', 'credits']) {
       await go(p, h);
       assert.ok((await main(p)).includes('자료 준비 중'), `${h}에 "자료 준비 중" 없음`);
     }
     for (const h of ['home', 'plan', 'money']) { await go(p, h); assert.ok(!(await main(p)).includes('오류'), h); }
+    assert.deepEqual(p.errors, []);
+    await ctx.close();
+  });
+
+  await step('(1c) 예시 areas/details + 깨진 항목, 숙소 사진 실패, 비교 3곳 (375px)', async () => {
+    const ctx = await browser.newContext({ viewport: { width: 375, height: 800 } });
+    await ctx.route('**/data/*.json*', route => {
+      const name = new URL(route.request().url()).pathname.split('/').pop();
+      if (name === 'areas.json' || name === 'details.json') return route.fulfill({ body: readFileSync(path.join(FIX, 'sample', name)), contentType: 'application/json' });
+      return route.continue();
+    });
+    await ctx.route(/tripcdn\.com/, r => r.abort());
+    const p = await open(ctx, testTrip());
+    const sw = async h => assert.ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 375, `${h} 가로 넘침`);
+    await go(p, 'areas'); assert.ok((await main(p)).includes('테스트 시내')); await sw('areas');
+    await go(p, 'area/t_city'); await p.waitForTimeout(300);
+    assert.equal(await p.locator('.pcard').count(), 2, '없는 place_id는 빠져야 함'); assert.equal(await p.locator('.sched tr').count(), 3); await sw('area');
+    await go(p, 'area/t_trip'); assert.ok((await main(p)).includes('연결된 장소가 없습니다')); await sw('area2');
+    await go(p, 'place/f01'); await p.waitForTimeout(300);
+    assert.equal(await p.locator('.sched tr').count(), 3, '하루 일정 시간표');
+    assert.ok(await p.locator('mark.wm').count() >= 3, '주의 문구 강조');
+    assert.ok(await p.locator('.pdetail a[href^="#place/"]').count() >= 1, '같이 묶기 링크');
+    assert.equal(await p.locator('.pdetail a[href^="javascript"]').count(), 0);
+    await sw('place/f01');
+    for (const id of ['s01', 's02', 'm04']) { await go(p, 'place/' + id); assert.ok((await main(p)).includes('가는 법'), id); await sw(id); }
+    await go(p, 'place/없는id'); assert.ok((await main(p)).includes('없는 장소'));
+    await go(p, 'hotel'); await p.waitForTimeout(1500);
+    // 지연 로드라 화면에 들어온 카드만 판정: 사진이 모두 실패한 첫 카드는 슬라이더가 사라져야 함
+    await p.locator('.hcard').first().scrollIntoViewIfNeeded();
+    await p.waitForFunction(() => !document.querySelector('.hcard')?.querySelector('.slider'), null, { timeout: 8000 }).catch(() => { throw new Error('사진 실패 시 슬라이더 숨김'); });
+    for (let i = 0; i < 4; i++) await p.locator('[data-act=hotelCmp]').nth(i).click();
+    assert.equal(await p.locator('.fab').innerText(), '비교 (3)', '최대 3곳');
+    await go(p, 'compare'); await p.waitForTimeout(300);
+    assert.equal(await p.locator('.hcmp thead td').count(), 3); assert.ok(await p.locator('.hcmp td.win').count() >= 2); await sw('compare');
     assert.deepEqual(p.errors, []);
     await ctx.close();
   });

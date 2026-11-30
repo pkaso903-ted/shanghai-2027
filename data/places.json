@@ -456,38 +456,6 @@
  },
  {
   "cat": "food",
-  "name_en": "A Niang Mian Guan",
-  "branch": "쓰난루 36호",
-  "hours": "",
-  "closed": "",
-  "reservation": "불필요",
-  "queue": "점심 20~30분",
-  "duration_min": 40,
-  "tips": "쓰난공관·톈쯔팡 산책과 묶기",
-  "sources": [
-   "https://www.google.com/maps/search/%E9%98%BF%E5%A8%98%E9%9D%A2%E9%A6%86%20%E6%80%9D%E5%8D%97%E8%B7%AF",
-   "https://m.blog.naver.com/nyam_theworld/223738253663"
-  ],
-  "id": "f14",
-  "sub": "국수",
-  "name_ko": "아냥미엔관",
-  "name_zh": "阿娘面馆",
-  "area": "신톈디·화이하이루",
-  "oneliner": "황어(조기) 국수 하나로 유명한 노포 국숫집",
-  "must_order": [
-   "황어면(黄鱼面)",
-   "돼지갈비 국수"
-  ],
-  "price_cny": "40~80",
-  "rating": {
-   "google": "4.0 (73)"
-  },
-  "evidence": "구글 73리뷰, 한국 블로그 상하이 국수 맛집 단골 (미쉐린 공식 목록에서는 확인 안 됨)",
-  "lat": 31.2176081,
-  "lng": 121.4664896
- },
- {
-  "cat": "food",
   "name_en": "Rongjia Noodles Soup with Yellow Croaker (Jingan)",
   "branch": "징안 지점(난징시루 인근)",
   "hours": "",
@@ -517,18 +485,20 @@
   },
   "evidence": "미쉐린 빕구르망(징안점), 구글 4.5",
   "lat": 31.23192,
-  "lng": 121.46432
+  "lng": 121.46432,
+  "photo": "photos/gen_noodle.jpg",
+  "photoGeneric": true
  },
  {
   "cat": "food",
   "name_en": "Lao Di Fang Mian Guan",
-  "branch": "샹양난루 233호 / 푸싱중루점",
+  "branch": "쓰난루 107호 (2023년 이전)",
   "hours": "",
   "closed": "",
   "reservation": "불필요",
   "queue": "점심 로컬 대기 10~20분",
   "duration_min": 30,
-  "tips": "지점 2곳 위치 확인 필요. 우캉루 산책 전 아침/점심",
+  "tips": "지점 2곳 위치 확인 필요. 우캉루 산책 전 아침/점심 / 옛 샹양난루 가게는 폐점. 주말·공휴일 저녁 미영업 보도(2023)",
   "sources": [
    "https://www.google.com/maps/search/%E8%80%81%E5%9C%B0%E6%96%B9%E9%9D%A2%E9%A6%86%20%E4%B8%8A%E6%B5%B7",
    "https://guide.michelin.com/en/cn/shanghai-municipality/shanghai/restaurants/bib-gourmand"
@@ -537,7 +507,7 @@
   "sub": "국수",
   "name_ko": "라오디팡 미엔관",
   "name_zh": "老地方面馆",
-  "area": "프랑스조계·우캉루",
+  "area": "신톈디·화이하이루",
   "oneliner": "미쉐린 빕구르망 파기름 비빔면(葱油拌面) 로컬집",
   "must_order": [
    "총유반면(葱油拌面)",
@@ -549,8 +519,11 @@
    "other": "Michelin Bib Gourmand"
   },
   "evidence": "미쉐린 빕구르망 국수집, 구글 리뷰는 적음",
-  "lat": 31.211058,
-  "lng": 121.457664
+  "lat": 31.2172,
+  "lng": 121.4703,
+  "photo": "photos/gen_noodle.jpg",
+  "photoGeneric": true,
+  "coordApprox": true
  },
  {
   "cat": "food",
@@ -585,7 +558,9 @@
   },
   "evidence": "미쉐린 빕구르망 + 한국 블로그 딤섬 추천",
   "lat": 31.22833,
-  "lng": 121.46323
+  "lng": 121.46323,
+  "photo": "photos/gen_dimsum.jpg",
+  "photoGeneric": true
  },
  {
   "cat": "food",
@@ -618,7 +593,9 @@
   },
   "evidence": "구글 4.6(124), 인민광장 바로 앞",
   "lat": 31.23453,
-  "lng": 121.47326
+  "lng": 121.47326,
+  "photo": "photos/gen_dimsum.jpg",
+  "photoGeneric": true
  },
  {
   "cat": "food",
@@ -650,12 +627,14 @@
   },
   "evidence": "구글 4.8(56), \"껍질이 녹는다\" 리뷰",
   "lat": 31.23453,
-  "lng": 121.47326
+  "lng": 121.47326,
+  "photo": "photos/gen_duck.jpg",
+  "photoGeneric": true
  },
  {
   "cat": "food",
   "name_en": "Ye Shanghai",
-  "branch": "난징동루 299호점(구글 4.4) 또는 신톈디 황피난루 338호(구글 3.7)",
+  "branch": "신톈디점 (湖滨路168号 3층)",
   "hours": "",
   "closed": "",
   "reservation": "권장",
@@ -671,7 +650,7 @@
   "sub": "오리",
   "name_ko": "예상하이",
   "name_zh": "夜上海",
-  "area": "와이탄·난징동루",
+  "area": "신톈디·화이하이루",
   "oneliner": "한국인 최다 방문 북경오리, 캐비어 오리껍질",
   "must_order": [
    "북경오리",
@@ -680,12 +659,14 @@
   ],
   "price_cny": "200~300",
   "rating": {
-   "google": "4.4 (37) 난징동루 / 3.7 (148) 신톈디",
-   "other": "한국 블로그상 미쉐린 언급"
+   "google": "3.7 (148) 신톈디점"
   },
   "evidence": "한국 블로그 상하이 필수 리스트 다수(오리 맛집)",
-  "lat": 31.2372526,
-  "lng": 121.4844387
+  "lat": 31.2177,
+  "lng": 121.4747,
+  "photo": "photos/gen_duck.jpg",
+  "photoGeneric": true,
+  "coordApprox": true
  },
  {
   "cat": "food",
@@ -719,7 +700,9 @@
   },
   "evidence": "한국 블로그 3곳 이상 추천, 현지인도 대기",
   "lat": 31.2355779,
-  "lng": 121.4747182
+  "lng": 121.4747182,
+  "photo": "photos/gen_skewer.jpg",
+  "photoGeneric": true
  },
  {
   "cat": "food",
@@ -751,7 +734,8 @@
   },
   "evidence": "구글 108리뷰, 3월 칭퇀 시즌과 여행 일정 일치",
   "lat": 31.23576,
-  "lng": 121.478316
+  "lng": 121.478316,
+  "photo": "photos/f27.jpg"
  },
  {
   "cat": "food",
@@ -762,7 +746,7 @@
   "reservation": "권장",
   "queue": "예약 권장",
   "duration_min": 90,
-  "tips": "털게 제철은 가을. 3월엔 셰펀 요리 위주",
+  "tips": "털게 제철은 가을. 3월엔 셰펀 요리 위주 / 2026년 3~4월 내부 공사로 임시 휴업 이력, 방문 전 확인",
   "sources": [
    "https://www.google.com/maps/search/Cheng%20Long%20Hang%20crab%20Shanghai"
   ],
@@ -1483,7 +1467,8 @@
   "sources": [
    "https://www.google.com/maps/search/Shanghai+IFC+Mall",
    "https://blog.naver.com/PostView.naver?blogId=sumincc&logNo=224472039679"
-  ]
+  ],
+  "photo": "photos/m04.jpg"
  },
  {
   "id": "m06",
@@ -1510,7 +1495,8 @@
   "sources": [
    "https://www.google.com/maps/search/HKRI+Taikoo+Hui+Shanghai",
    "https://www.google.com/maps/search/Starbucks+Reserve+Roastery+Shanghai"
-  ]
+  ],
+  "photo": "photos/m06.jpg"
  },
  {
   "id": "m07",
@@ -1560,37 +1546,11 @@
   "evidence": "구글 4.1·163건, 루프탑 가이드 상하이 베스트 리스트에 지속 선정",
   "lat": 31.2455237,
   "lng": 121.4933637,
-  "tips": "스마트캐주얼. 야외 자쿠지가 명물. 와이탄 북단이라 난징동루에서 택시 이동 권장",
+  "tips": "스마트캐주얼. 야외 자쿠지가 명물. 와이탄 북단이라 난징동루에서 택시 이동 권장 / 2026년 영업 여부가 출처마다 엇갈림, 방문 전 확인",
   "sources": [
    "https://www.hyatt.com/grand-hyatt/en-US/shang-hyatt-on-the-bund-shanghai/dining",
    "https://www.therooftopguide.com/rooftop-bars-in-shanghai/vue-bar-at-the-hyatt-on-the-bund.html",
    "https://www.google.com/maps/search/VUE+Bar+Hyatt+on+the+Bund"
-  ]
- },
- {
-  "id": "m09",
-  "cat": "nightlife",
-  "name_ko": "바 루즈 (번드18 7층)",
-  "name_zh": "Bar Rouge (外滩十八号)",
-  "name_en": "Bar Rouge, Bund 18",
-  "area": "와이탄·난징동루",
-  "oneliner": "와이탄 정중앙 테라스, 주말 DJ 파티 바",
-  "price_cny": "칵테일 120~180 / 맥주 60~100 / 테이블 최소소비 2,000~5,000",
-  "hours": "매일 18:00~02:00, 주말 22시부터 DJ",
-  "closed": "없음",
-  "reservation": "권장",
-  "duration_min": 120,
-  "best_time": "금·토 22시 이후(파티), 조용히는 평일 20시대",
-  "rating": {
-   "google": "4.0 (371)"
-  },
-  "evidence": "구글 4.0·371건, 해외 나이트라이프 가이드가 상하이 대표 루프탑으로 소개",
-  "lat": 31.238422,
-  "lng": 121.489669,
-  "tips": "주말엔 테이블 최소소비가 큼, 스탠딩은 부담 적음. 스마트캐주얼",
-  "sources": [
-   "https://thediscreetgentleman.com/countries/china/shanghai/the-bund-huangpu",
-   "https://www.google.com/maps/search/Bar+Rouge+Bund+18+Shanghai"
   ]
  },
  {
@@ -1619,7 +1579,8 @@
    "https://rachelgouk.com/shanghai-must-do-old-jazz-band-at-the-fairmont-peace-hotel",
    "https://opentravelguide.com/china/shanghai/shanghai/nightlife/the-jazz-bar-at-fairmont-peace-hotel",
    "https://www.google.com/maps/search/Fairmont+Peace+Hotel+Jazz+Bar"
-  ]
+  ],
+  "photo": "photos/m10.jpg"
  },
  {
   "id": "m11",
@@ -1704,7 +1665,9 @@
    "https://m.blog.naver.com/mister__travel/224232885957",
    "https://m.blog.naver.com/harihari__/224441799262",
    "https://www.google.com/maps/search/桃源乡+南京东路"
-  ]
+  ],
+  "photo": "photos/gen_massage.jpg",
+  "photoGeneric": true
  },
  {
   "id": "m14",
@@ -1731,7 +1694,9 @@
    "https://blog.naver.com/PostView.naver?blogId=nomu0705&logNo=224417171248",
    "https://ursweetdreams.tistory.com/134",
    "https://www.google.com/maps/search/Kang+Dao+Massage+Club+Shanghai"
-  ]
+  ],
+  "photo": "photos/gen_massage.jpg",
+  "photoGeneric": true
  },
  {
   "id": "p01",
@@ -1781,10 +1746,11 @@
   "evidence": "구글 4.5(232), 2005년부터 이어진 상하이 대표 공연, 한국 여행사 상품 다수",
   "lat": 31.28033,
   "lng": 121.45185,
-  "tips": "지하철 1호선 상하이마시청역 바로 앞. 시내 중심에서 북쪽이라 이동 20~30분. 공연 회차·가격은 날짜별로 다르니 예매 화면에서 확인",
+  "tips": "지하철 1호선 상하이마시청역 바로 앞. 시내 중심에서 북쪽이라 이동 20~30분. 공연 회차·가격은 날짜별로 다르니 예매 화면에서 확인 / 11/27 기준 공식 예매는 2027-02-28 공연까지만 열림, 3월 표는 미오픈",
   "sources": [
    "https://www.shanghaimaxicheng.com/ko/era-dingpiao.html",
    "https://www.travelforest.co.kr/tours/4523"
-  ]
+  ],
+  "photo": "photos/p02.jpg"
  }
 ]

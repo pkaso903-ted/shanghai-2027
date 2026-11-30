@@ -17,14 +17,14 @@ export function view() {
   const split = dv('ex:split', null) || MEMBER_IDS;
   return `<h2>경비·정산</h2>
   <div class="card"><h3>1인 예상 경비</h3>
-    <div class="tscroll"><table class="money"><tbody>
-      <tr><td>항공 <small>${esc(e.flightNote)}${e.combo ? ' · ' + esc(comboLabel(`${e.combo.opt}|${e.combo.out.id}|${e.combo.back.id}`)) : ''}</small></td><td>${won(e.flight)}</td></tr>
-      <tr><td>숙소 <small>${esc(e.hotelNote || '자료 준비 중')}</small></td><td>${won(e.hotel)}</td></tr>
-      <tr><td>식비 <small>${won(b.foodPerDayKrw)} x 4일</small></td><td>${won(e.food)}</td></tr>
-      <tr><td>현지 교통</td><td>${won(e.trans)}</td></tr>
-      <tr><td>기타</td><td>${won(e.etc)}</td></tr>
-      <tr><th>1인 합계</th><th class="big">${won(e.per)}</th></tr>
-      <tr><th>3인 합계</th><th>${won(e.all)}</th></tr>
+    <div class="tscroll"><table class="money est"><thead><tr><th>항목</th><th>근거</th><th>금액</th></tr></thead><tbody>
+      <tr><td>항공</td><td><small>${esc(e.flightNote)}${e.combo ? ' · ' + esc(comboLabel(`${e.combo.opt}|${e.combo.out.id}|${e.combo.back.id}`)) : ''}</small></td><td>${won(e.flight)}</td></tr>
+      <tr><td>숙소</td><td><small>${esc(e.hotelNote || '자료 준비 중')}</small></td><td>${won(e.hotel)}</td></tr>
+      <tr><td>식비</td><td><small>${won(b.foodPerDayKrw)} x 4일</small></td><td>${won(e.food)}</td></tr>
+      <tr><td>현지 교통</td><td><small>예산 기준</small></td><td>${won(e.trans)}</td></tr>
+      <tr><td>기타</td><td><small>예산 기준</small></td><td>${won(e.etc)}</td></tr>
+      <tr class="sum"><th>1인 합계</th><th></th><th class="big">${won(e.per)}</th></tr>
+      <tr class="sum"><th>3인 합계</th><th></th><th>${won(e.all)}</th></tr>
     </tbody></table></div>
     <h3>예산 기준 (누구나 수정)</h3>
     <div class="grid two">${BFIELDS.map(([k, l]) => `<label>${l}<br><input type="number" inputmode="numeric" min="0" data-draft="bg:${k}" data-commit="budgetSet" data-k="${k}" data-orig="${esc(b[k])}" value="${esc(dv('bg:' + k, b[k]))}"></label>`).join('')}</div>

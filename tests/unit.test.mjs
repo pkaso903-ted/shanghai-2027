@@ -110,3 +110,19 @@ test('조사: 받침에 맞게', () => {
   assert.equal(C.jo('Tom', '가'), 'Tom이');
   assert.equal(C.jo('', '로'), '(으)로', '판단 불가면 병기');
 });
+
+test('긴 글: 문장 나누기와 하루 일정 시간표', async () => {
+  const { sentences, splitSchedule } = await import('../js/calc.js');
+  assert.deepEqual(sentences('도보 1.3~1.5km. 요금 6위안. 끝'), ['도보 1.3~1.5km.', '요금 6위안.', '끝']);
+  const r = splitSchedule('고속철 21분. 하루 일정 예시: 07:30 숙소 출발 → 08:10 훙차오역 → 17:00 전후 시내 복귀. 왕복 4~6시간 잡기.');
+  assert.equal(r.before, '고속철 21분.');
+  assert.deepEqual(r.rows, [{ time: '07:30', what: '숙소 출발' }, { time: '08:10', what: '훙차오역' }, { time: '17:00 전후', what: '시내 복귀' }]);
+  assert.equal(r.after, '왕복 4~6시간 잡기.');
+  assert.equal(splitSchedule('하루 일정 예시: 11:30~13:30 끼워 넣기.'), null);
+  assert.equal(splitSchedule('일정 없음'), null);
+  assert.deepEqual(splitSchedule('하루 일정 예시: 졸정원과 묶어 13:30 입장 → 16:30까지 산책').rows, [{ time: '13:30', what: '졸정원과 묶어 입장' }, { time: '16:30까지', what: '산책' }]);
+  const s22 = splitSchedule('하루 일정 예시: 16:30 출발 → 17:15 역 → 20:15 시내 복귀. 같은 날이면 오후 A → 저녁 B.');
+  assert.equal(s22.rows.length, 3);
+  assert.equal(s22.after, '같은 날이면 오후 A → 저녁 B.');
+  assert.deepEqual(splitSchedule('하루 일정 예시: 06:45 출발 → 종일').rows[1], { time: '', what: '종일' });
+});

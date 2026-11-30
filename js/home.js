@@ -22,9 +22,9 @@ export function view() {
   <div class="stat-grid">
     ${stat('날짜', 'date', dec.date, dateLabel, tally(d.votes?.date), k => k)}
     <a class="stat" href="#flight"><b>항공</b>${dec.flight ? `${badge('확정', 'ok')}<br>${esc(comboLabel(dec.flight))}` : fl ? `${badge('투표 중', 'warn')}<br>1위 ${ft[fl].length}표: ${esc(comboLabel(fl))}` : badge('투표 전')}</a>
-    ${stat('숙소 지역', 'hotel', dec.hotelArea, areaName, tally(d.votes?.hotelArea), areaName)}
-    ${stat('숙소', 'hotel', dec.hotel, hotelName, tallyMulti(d.votes?.hotel), hotelName)}
-    <a class="stat" href="#plan"><b>일정</b>${placed}곳 배치</a>
+    ${dec.hotel || !dec.hotelArea ? stat('숙소', 'hotel', dec.hotel, hotelName, tallyMulti(d.votes?.hotel), hotelName)
+      : `<a class="stat" href="#hotel"><b>숙소</b>${badge('지역 확정', 'ok')}<br>${esc(areaName(dec.hotelArea))}</a>`}
+    <a class="stat" href="#plan"><b>일정</b>${placed ? badge(`${placed}곳 배치`, 'pri') : badge('비어 있음')}<br><small>찜 ${Object.keys(d.likes || {}).filter(k => Object.values(d.likes[k] || {}).some(Boolean)).length}곳</small></a>
   </div>
   <div class="card"><div class="row between"><b>1인 예상 경비</b><span class="big">${won(e.per)}</span></div><small class="muted">3인 ${won(e.all)} · <a class="btn small" href="#money">자세히</a></small></div>
   <div class="card"><b>접속 중</b> ${online.length ? online.map(m => badge(memberName(m), 'ok')).join(' ') : '<span class="muted">최근 2분 내 활동 없음</span>'}</div>

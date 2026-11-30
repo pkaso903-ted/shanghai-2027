@@ -1,5 +1,5 @@
 import { tally, list, jo } from './calc.js';
-import { S, esc, empty, link, names, memberName, commentsBox, btn } from './ui.js';
+import { S, esc, empty, link, names, memberName, commentsBox, btn, badge } from './ui.js';
 import { commit } from './app.js';
 
 export const dateLabel = k => S.data.dateCompare?.options?.[k]?.label || `${k}안`;
@@ -24,14 +24,14 @@ export function view() {
   return `<h2>날짜 A vs B</h2>
   ${d.checkedAt ? `<p class="muted">조회일 ${esc(d.checkedAt)}</p>` : ''}
   <div class="card">
-    <table class="cmp"><thead><tr><th></th>${['A', 'B'].map(k => `<th class="${dec === k ? 'win' : ''}">${esc(opt(k).label || k)}${dec === k ? ' (확정)' : ''}</th>`).join('')}</tr></thead>
+    <div class="tscroll"><table class="cmp"><colgroup><col class="lab"><col><col></colgroup><thead><tr><th></th>${['A', 'B'].map(k => `<th class="${dec === k ? 'win' : ''}">${esc(opt(k).label || k)}${dec === k ? ' (확정)' : ''}</th>`).join('')}</tr></thead>
     <tbody>
       <tr><th>기간</th><td>${esc(opt('A').range)}</td><td>${esc(opt('B').range)}</td></tr>
       <tr><th>숙박</th><td>${esc(opt('A').nights)}</td><td>${esc(opt('B').nights)}</td></tr>
       <tr><th>연차</th><td>${esc(opt('A').leave)}</td><td>${esc(opt('B').leave)}</td></tr>
-      ${rows.map(r => `<tr><th>${esc(r.k)}</th><td class="${cls(r, 'A')}">${esc(r.A)}</td><td class="${cls(r, 'B')}">${esc(r.B)}</td></tr>${r.note ? `<tr class="note"><td colspan="3">${esc(r.note)}</td></tr>` : ''}`).join('')}
-    </tbody></table>
-    <div class="legend"><span class="badge ok">초록 = 우세</span><span class="badge">표시 없음 = 같음</span><span class="badge warn">노랑 = 미정(tbd)</span></div>
+      ${rows.map(r => `<tr><th>${esc(r.k)}</th>${['A', 'B'].map(k => `<td class="${cls(r, k)}">${esc(r[k])}${r.win === k ? ` ${badge('우세', 'ok')}` : ''}</td>`).join('')}</tr>${r.note ? `<tr class="note"><td colspan="3">${esc(r.note)}</td></tr>` : ''}`).join('')}
+    </tbody></table></div>
+    <div class="legend"><span class="badge ok">초록 = 우세</span><span class="badge">표시 없음 = 같음</span><span class="badge warn">주황 = 미정(tbd)</span></div>
   </div>
   <div class="card">
     <h3>내 투표</h3>

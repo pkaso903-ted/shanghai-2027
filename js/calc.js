@@ -270,3 +270,33 @@ export function jo(word, p) {
   if (p === '로') return word + (j === 'yes' ? withB : noB);
   return word + (j === 'none' ? noB : withB);
 }
+
+// 긴 글: 문장 단위로 나눔 ("1.5km"처럼 점 뒤에 공백 없는 숫자는 그대로)
+export const sentences = t => String(t ?? '').split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+
+// "하루 일정 예시: 07:30 A → 08:10 B ..." → {before, rows:[{time,what}], after}
+// 화살표가 없거나 한 칸뿐이면 null (그냥 문장으로 보여 준다)
+export function splitSchedule(text) {
+  const s = String(text ?? ''), i = s.indexOf('하루 일정 예시:');
+  if (i < 0) return null;
+  const before = s.slice(0, i).trim(), segs = s.slice(i + 9).split('→').map(x => x.trim()).filter(Boolean);
+  // 문장이 끝나는 칸(". ")에서 시간표를 끊고, 나머지(뒤 화살표 포함)는 뒤 문장으로
+  let after = '';
+  const ci = segs.findIndex(x => /\.\s/.test(x));
+  if (ci >= 0) {
+    const cut = segs[ci].search(/\.\s/);
+    after = [segs[ci].slice(cut + 1).trim(), ...segs.slice(ci + 1)].join(' → ');
+    segs.splice(ci, segs.length - ci, segs[ci].slice(0, cut));
+  }
+  if (segs.length < 2) return null;
+  const rows = segs.map(x => {
+    // 맨 앞 또는 중간의 시각을 시간 칸으로 ("… 13:30 입장", "16:30까지 산책")
+    const m = x.match(/(\d{1,2}:\d{2}(?:\s*전후|까지)?)/);
+    if (!m) return { time: '', what: x };
+    return { time: m[1], what: (x.slice(0, m.index) + ' ' + x.slice(m.index + m[1].length)).replace(/\s+/g, ' ').trim() };
+  });
+  return { before, rows, after };
+}
+
+// 주의 문구 강조용
+export const WARN_WORDS = ['폐업', '휴업', '확인 못 함', '자료마다 다름'];

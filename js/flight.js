@@ -1,5 +1,5 @@
 import { list as arrOf, tally, outOk, inOk, stayMinutes, fmtDur, won, num, comboFlights, parseCombo, planDateKey, jo } from './calc.js';
-import { S, esc, empty, names, memberName, commentsBox, btn, badge } from './ui.js';
+import { S, esc, empty, names, memberName, commentsBox, btn, badge, fold, legend } from './ui.js';
 import { commit, render } from './app.js';
 import { decide, dateLabel } from './date.js';
 
@@ -16,12 +16,13 @@ const U = () => (S.ui.flight ||= { opt: null, lcc: false, time: false, airport: 
 
 function row(f, dir, selected) {
   const diff = num(f.prevPrice) != null && num(f.price) != null ? f.price - f.prevPrice : 0;
+  const ok = dir === 'out' ? outOk(f) && badge('오전 출발', 'ok') : inOk(f) && badge('도착 시간 OK', 'ok');
   return `<button type="button" class="flt ${selected ? 'sel' : ''}" data-act="pickFlight" data-dir="${dir}" data-id="${esc(f.id)}" aria-pressed="${selected}">
-    <span class="t">${esc(f.dep)} - ${esc(f.arr)}${f.nextDay ? ' <small>+1</small>' : ''}</span>
+    <span class="t">${esc(f.dep)} → ${esc(f.arr)}${f.nextDay ? '<small>+1</small>' : ''}</span>
+    <span class="m">${esc(f.airline)}<br><small>${esc(ap(f.from))} → ${esc(ap(f.to))}${f.codeshare ? ` · 공동운항 ${esc(f.codeshare)}` : ''}</small></span>
     <span class="p">${won(f.price)}${diff ? `<br><small class="${diff > 0 ? 'up' : 'down'}">${diff > 0 ? '▲' : '▼'} ${won(Math.abs(diff))}</small>` : ''}</span>
-    <span>${esc(f.airline)}${f.codeshare ? ` <small>공동운항 ${esc(f.codeshare)}</small>` : ''} ${f.lcc ? badge('저가', 'pri') : ''} ${dir === 'out' ? (outOk(f) ? badge('오전 출발', 'ok') : '') : inOk(f) ? badge('도착 시간 OK', 'ok') : ''}</span>
-    <span><small>${esc(ap(f.from))} → ${esc(ap(f.to))}</small></span>
-    ${f.bag || f.note ? `<small style="grid-column:1/-1">${esc([f.bag, f.note].filter(Boolean).join(' · '))}</small>` : ''}
+    ${f.lcc || ok ? `<span class="b">${f.lcc ? badge('저가', 'pri') : ''} ${ok || ''}</span>` : ''}
+    ${f.bag || f.note ? `<small class="x">${esc([f.bag, f.note].filter(Boolean).join(' · '))}</small>` : ''}
   </button>`;
 }
 
@@ -58,6 +59,7 @@ export function view() {
   const votes = Object.entries(t).sort((a, b) => b[1].length - a[1].length);
   return `<h2>항공권</h2>
   <p class="muted">가격 조회일: ${esc(F.checkedAt || '-')} · ${esc(F.source || '')}</p>
+  ${legend()}
   ${arrOf(F.history).length ? `<div class="card"><b>지난 조회 대비</b><ul>${arrOf(F.history).map(h => `<li>${esc(h.checkedAt)} ${esc(h.note)}</li>`).join('')}</ul><small>각 편의 ▲/▼는 지난 조회 가격과의 차이입니다.</small></div>` : ''}
   <div class="card"><h3>조합 투표 현황</h3>
     ${dec ? `<p>${badge('확정', 'ok')} ${esc(comboLabel(dec))} ${btn('확정 해제', 'decideFlight', { key: '' }, 'danger small')}</p>` : ''}
@@ -77,8 +79,8 @@ export function view() {
     </div>
   </div>
   <div class="grid two">
-    <div><h3>가는 편 (${outs.length})</h3>${list(outs, 'out')}</div>
-    <div><h3>오는 편 (${ins.length})</h3>${list(ins, 'in')}</div>
+    <div>${fold(`가는 편 <small>${outs.length}편${selOut ? ` · 선택 ${esc(selOut.dep)}` : ''}</small>`, list(outs, 'out'), true, 'fl:out')}</div>
+    <div>${fold(`오는 편 <small>${ins.length}편${selIn ? ` · 선택 ${esc(selIn.dep)}` : ''}</small>`, list(ins, 'in'), true, 'fl:in')}</div>
   </div>
   ${combo}`;
 }

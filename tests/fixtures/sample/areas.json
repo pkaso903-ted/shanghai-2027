@@ -1,0 +1,6 @@
+{"areas":[
+ {"key":"t_city","name":"테스트 시내","type":"city","summary":"요약 한 줄","intro":"첫 문장이다. 두 번째 문장이다.","vibe":["야경","산책"],"best_time":"저녁","time_needed":"반나절","must_do":["강변 걷기","야경 보기"],"food":"샤오롱바오 노포가 많다. 체인도 있다.","getting_there":"2호선 난징동루역. 하루 일정 예시: 09:00 출발 → 10:00 도착 → 12:00 점심. 왕복 3시간.","tips":["주말 붐빔"],"place_ids":["f01","s01","없는id"],"photo":"photos/s01.jpg"},
+ {"key":"t_trip","name":"테스트 근교 사진없음","type":"daytrip","summary":"","vibe":"문자열이라 무시","must_do":null,"tips":[1,null,"정상 팁"],"place_ids":[],"photo":null},
+ {"key":"t_badphoto","name":"사진 깨짐","type":"city","photo":"photos/없음.jpg"},
+ null, "문자열", {"name":"키 없음"}
+],"checkedAt":"fixture"}

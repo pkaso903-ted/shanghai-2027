@@ -1,11 +1,12 @@
 import * as store from './store.js';
 import { tripFromQuery, MEMBER_IDS, applyPlanOp, jo } from './calc.js';
-import { S, esc, memberName, toast, dv, clearDrafts } from './ui.js';
+import { S, esc, memberName, toast, dv, clearDrafts, hashParts, slideCount } from './ui.js';
 import * as home from './home.js';
 import * as datesec from './date.js';
 import * as flight from './flight.js';
 import * as hotel from './hotel.js';
 import * as place from './place.js';
+import * as area from './area.js';
 import * as plan from './plan.js';
 import * as money from './money.js';
 import * as check from './check.js';
@@ -23,16 +24,20 @@ const ROUTES = {
   date: { tab: 'decide', mod: datesec, title: '날짜' },
   flight: { tab: 'decide', mod: flight, title: '항공권' },
   hotel: { tab: 'decide', mod: hotel, title: '숙소' },
-  place: { tab: 'place', mod: place, title: '장소' },
+  areas: { tab: 'place', mod: area, title: '지역 안내' },
+  area: { tab: 'place', mod: area.detail, title: '지역' },
+  place: { tab: 'place', mod: place, title: '장소 후보' },
+  compare: { tab: 'decide', mod: hotel.compare, title: '숙소 비교' },
   plan: { tab: 'plan', mod: plan, title: '일정' },
   money: { tab: 'money', mod: money, title: '경비' },
   check: { tab: 'more', mod: check, title: '체크리스트' },
   log: { tab: 'more', mod: logsec, title: '변경 기록' },
   credits: { tab: 'more', mod: logsec.credits, title: '사진 출처' },
 };
-const TABS = [['home', '홈', 'home'], ['decide', '결정', 'date'], ['place', '장소', 'place'], ['plan', '일정', 'plan'], ['money', '경비', 'money'], ['more', '준비·기록', 'check']];
-const SUB = { decide: ['date', 'flight', 'hotel'], more: ['check', 'log', 'credits'] };
-const route = () => (ROUTES[location.hash.slice(1)] ? location.hash.slice(1) : 'home');
+const TABS = [['home', '홈', 'home'], ['decide', '결정', 'date'], ['place', '여행지', 'areas'], ['plan', '일정', 'plan'], ['money', '경비', 'money'], ['more', '준비·기록', 'check']];
+const SUB = { decide: ['date', 'flight', 'hotel'], place: ['areas', 'place'], more: ['check', 'log', 'credits'] };
+// #place/<id>, #area/<key> 처럼 뒤에 값이 붙는 주소 지원
+const route = () => (ROUTES[hashParts().base] ? hashParts().base : 'home');
 
 // ---------- 쓰기 (모든 변경 = 점 경로 update + log 1건) ----------
 export function commit(changes, log) {
@@ -113,7 +118,7 @@ async function loadData() {
     if (r.ok) v = (await r.json()).v || v;
   } catch {}
   S.data.version = v;
-  const names = ['dateCompare', 'flights', 'hotels', 'places', 'checklist', 'photo_credits'];
+  const names = ['dateCompare', 'flights', 'hotels', 'places', 'checklist', 'photo_credits', 'areas', 'details'];
   const vals = await Promise.all(names.map(n => loadJson(n, v)));
   names.forEach((n, i) => (S.data[n] = vals[i]));
   S.dataReady = true;
@@ -134,7 +139,7 @@ export function render(force) {
     const target = SUB[t]?.includes(r) ? r : first;
     return `<a href="#${t === R.tab ? target : first}" class="${t === R.tab ? 'on' : ''}"${t === R.tab ? ' aria-current="page"' : ''}>${label}</a>`;
   }).join('');
-  const sub = SUB[R.tab] ? `<nav class="subtabs">${SUB[R.tab].map(k => `<a href="#${k}" class="${k === r ? 'on' : ''}">${ROUTES[k].title}</a>`).join('')}</nav>` : '';
+  const sub = SUB[R.tab]?.includes(r) && !hashParts().param ? `<nav class="subtabs">${SUB[R.tab].map(k => `<a href="#${k}" class="${k === r ? 'on' : ''}">${ROUTES[k].title}</a>`).join('')}</nav>` : '';
   let body;
   try {
     body = S.dataReady ? R.mod.view() : '<p class="empty">불러오는 중</p>';
@@ -142,9 +147,12 @@ export function render(force) {
     console.error(e);
     body = `<p class="empty">화면을 그리는 중 오류가 났습니다: ${esc(e.message)}</p>`;
   }
+  // 사진 슬라이더·넓은 표의 가로 스크롤 위치는 다시 그려도 유지
+  const keep = [...document.querySelectorAll('[data-keep]')].map(e => [e.dataset.keep, e.scrollLeft]);
   document.getElementById('main').innerHTML = sub + body;
   renderHeader();
   renderModal();
+  for (const [k, x] of keep) { const e = document.querySelector(`[data-keep="${k}"]`); if (e && x) { e.scrollLeft = x; const sl = e.closest('.slider'); if (sl) slideCount(sl); } }
   try { R.mod.after?.(); } catch (e) { console.error(e); }
 }
 document.addEventListener('focusout', () => setTimeout(() => pending && !editing() && render(), 0));
@@ -177,7 +185,7 @@ function renderModal() {
     const mod = Object.values(ROUTES).find(R => R.mod.modal?.[m.type])?.mod;
     try { inner = mod ? mod.modal[m.type](m) : ''; } catch (e) { console.error(e); inner = `<p>열 수 없습니다: ${esc(e.message)}</p><button type="button" class="btn" data-act="closeModal">닫기</button>`; }
   }
-  el.innerHTML = `<div class="sheet ${m.type === 'zh' ? 'full' : ''}" role="dialog" aria-modal="true">${inner}</div>`;
+  el.innerHTML = `<div class="sheet ${m.type === 'zh' ? 'full' : m.type === 'gallery' ? 'gallery' : ''}" role="dialog" aria-modal="true">${inner}</div>`;
   if (m.type === 'share') document.getElementById('shareInput')?.select();
 }
 
@@ -185,6 +193,7 @@ function renderModal() {
 const common = {
   who: openWho,
   closeModal: () => { S.ui.modal = null; render(true); },
+  goBack: el => { location.hash = el.dataset.to; },
   pickMe: el => {
     S.me = el.dataset.m;
     try { localStorage.setItem(ME_KEY, S.me); } catch {}
@@ -246,6 +255,7 @@ document.addEventListener('change', e => {
   if (el.dataset?.draft) S.drafts[el.dataset.draft] = el.type === 'checkbox' ? el.checked : el.value;
   if (el.dataset?.change) allActions()[el.dataset.change]?.(el, e);
 });
+document.addEventListener('toggle', e => { const k = e.target.dataset?.fold; if (k) (S.ui.folds ||= {})[k] = e.target.open; }, true);
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && S.ui.modal && S.me) common.closeModal();
 });
@@ -255,7 +265,16 @@ document.addEventListener('focusout', e => {
   if (el.dataset?.commit && el.value !== el.dataset.orig) allActions()[el.dataset.commit]?.(el);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.dataset?.commit) { e.preventDefault(); e.target.blur(); } });
-addEventListener('hashchange', () => { scrollTo(0, 0); render(true); });
+// 상세 → 목록으로 돌아오면 보던 위치로
+const scrollPos = {};
+let curHash = location.hash;
+addEventListener('hashchange', () => {
+  scrollPos[curHash] = scrollY;
+  curHash = location.hash;
+  S.ui.modal = S.ui.modal?.type === 'who' ? S.ui.modal : null;
+  render(true);
+  scrollTo(0, scrollPos[curHash] || 0);
+});
 
 // 접속 표시: 화면이 보일 때 60초마다 presence 갱신 (log 없음)
 function beat() {
