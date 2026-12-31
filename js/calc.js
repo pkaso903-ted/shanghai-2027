@@ -238,15 +238,23 @@ export function tripFromQuery(search, fallback) {
 }
 
 // 일정 연산 (직렬화 가능한 설명 → 서버 최신 plan에 다시 적용)
-// op: {type:'add',d,item} | {type:'edit',k,field,value} | {type:'move',k,to,beforeK?} | {type:'swap',k,dir} | {type:'del',k}
+// op: {type:'add',d,item} | {type:'edit',k,fields:{time?,memo?}} | {type:'restore',days:{dX:[...]}} | {type:'move',k,to,beforeK?} | {type:'swap',k,dir} | {type:'del',k}
 // → {next:{dX:[...]}, b:블록} | null(대상이 사라짐)
 export function applyPlanOp(plan, op) {
   const day = d => (Array.isArray(plan?.[d]) ? plan[d].filter(b => b && typeof b === 'object').map(b => ({ ...b })) : []);
   if (op.type === 'add') return DAYS.includes(op.d) ? { next: { [op.d]: [...day(op.d).filter(b => b.k !== op.item.k), op.item] }, b: op.item } : null;
+  // 되돌리기: 그날 배열을 옛 값으로 바꾸고, 그 사이 다른 날로 옮겨진 같은 블록은 그쪽에서 뺀다
+  if (op.type === 'restore') {
+    const next = {};
+    for (const x of DAYS) if (Array.isArray(op.days?.[x])) next[x] = op.days[x];
+    const ks = new Set(Object.values(next).flat().map(b => b?.k));
+    for (const x of DAYS) if (!next[x] && day(x).some(b => ks.has(b.k))) next[x] = day(x).filter(b => !ks.has(b.k));
+    return Object.keys(next).length ? { next } : null;
+  }
   const d = DAYS.find(x => day(x).some(b => b.k === op.k));
   if (!d) return null;
   const arr = day(d), i = arr.findIndex(b => b.k === op.k), b = arr[i];
-  if (op.type === 'edit') { arr[i] = { ...b, [op.field]: op.value }; return { next: { [d]: arr }, b }; }
+  if (op.type === 'edit') { arr[i] = { ...b, ...(op.fields || { [op.field]: op.value }) }; return { next: { [d]: arr }, b }; }
   if (op.type === 'del') return { next: { [d]: arr.filter(x => x.k !== op.k) }, b };
   if (op.type === 'swap') {
     const j = i + op.dir;

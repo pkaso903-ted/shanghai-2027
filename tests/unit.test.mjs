@@ -3,6 +3,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as C from '../js/calc.js';
 
+test('일정: 되돌리기는 다른 날로 옮겨진 같은 블록을 겹치지 않게, 시간·메모는 한 번에', () => {
+  const plan = { d1: [], d2: [{ k: 'x' }], d3: [{ k: 'k1' }, { k: 'y' }] };
+  const r = C.applyPlanOp(plan, { type: 'restore', days: { d1: [{ k: 'k1' }, { k: 'k2' }] } });
+  assert.deepEqual(r.next, { d1: [{ k: 'k1' }, { k: 'k2' }], d3: [{ k: 'y' }] });
+  assert.equal(C.applyPlanOp(plan, { type: 'restore', days: null }), null);
+  assert.deepEqual(C.applyPlanOp(plan, { type: 'edit', k: 'x', fields: { time: '10:00', memo: 'm' } }).next.d2, [{ k: 'x', time: '10:00', memo: 'm' }]);
+});
+
 test('정산: 사람별 차액 합 0, 최소 송금', () => {
   const ex = {
     a: { amountKrw: 300000, payer: 'm1', split: ['m1', 'm2', 'm3'] },

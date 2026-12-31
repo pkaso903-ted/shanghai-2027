@@ -19,15 +19,14 @@ export function decide(key, value, labelFn) {
 
 export function view() {
   const d = S.data.dateCompare, k = planDateKey(d, S.data.flights), t = tripDates(), rows = list(d?.rows);
-  if (!t.label && !rows.length) return `<h2>여행 날짜</h2>${empty()}`;
-  return `<h2>여행 날짜</h2>
-  <div class="card hl">
-    <div class="card-h"><h3 class="ct">${d.fixed ? `여행 날짜 확정 ${badge('확정', 'ok')}` : '여행 날짜'}</h3>
-      <p class="big">${esc(t.label)}</p></div>
+  if (!t.label && !rows.length) return empty();
+  return `<div class="card hl">
+    <h3>${d.fixed ? `여행 날짜 확정 ${badge('확정', 'ok')}` : '여행 날짜'}</h3>
+    <p class="big">${esc(t.label)}</p>
     ${info([['숙박', t.nights], ['연차', t.leave], ['확정일', t.decidedAt],
       ...rows.map(r => [r.k, [r[k] && esc(r[k]), r.note && `<small>${esc(r.note)}</small>`].filter(Boolean).join('<br>'), { html: true }])])}
-    ${d.checkedAt ? `<small class="muted">조회일 ${esc(d.checkedAt)}</small>` : ''}
     ${commentsBox('sec:date')}
   </div>
-  ${list(d.sources).length ? `<div class="card"><h3>출처</h3><ul>${list(d.sources).map(s => `<li class="src">${link(s.u, s.t)}</li>`).join('')}</ul></div>` : ''}`;
+  ${list(d.sources).length ? `<div class="card"><h3>출처</h3><ul>${list(d.sources).map(s => `<li class="src">${link(s.u, s.t)}</li>`).join('')}</ul></div>` : ''}
+  ${d.checkedAt ? `<p class="note">조회일 ${esc(d.checkedAt)}</p>` : ''}`;
 }

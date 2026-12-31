@@ -1,5 +1,5 @@
-import { list as arrOf, flightTally, comboPrice, findCombo, md, weekday, outOk, inOk, stayMinutes, fmtDur, won, num, comboFlights, parseCombo, planDateKey, jo } from './calc.js';
-import { S, esc, empty, names, memberName, commentsBox, btn, badge, fold, legend, info } from './ui.js';
+import { list as arrOf, flightTally, comboPrice, findCombo, md, weekday, outOk, inOk, stayMinutes, fmtDur, won, num, comboFlights, planDateKey, jo } from './calc.js';
+import { S, esc, empty, names, memberName, commentsBox, btn, badge, info, chip, avatars, hashParts, ic } from './ui.js';
 import { commit, render } from './app.js';
 import { decide } from './date.js';
 
@@ -12,116 +12,117 @@ export const comboLabel = s => {
 };
 const clabel = Object.assign(comboLabel, { title: '항공 조합' });
 
-const U = () => (S.ui.flight ||= { lcc: false, time: false, airport: 'all', sort: 'dep', out: {}, in: {} });
+const U = () => (S.ui.flight ||= { dir: 'out', lcc: false, time: false, airport: '', sort: 'dep', out: null, in: null });
+const options = () => { const o = S.data.flights?.options; return Object.keys(o && typeof o === 'object' ? o : {}).filter(k => arrOf(o[k]?.out).length || arrOf(o[k]?.in).length); };
+const optNow = () => { const opts = options(), want = planDateKey(S.data.dateCompare, S.data.flights); return opts.includes(want) ? want : opts[0]; };
+const recKey = c => `${optNow()}|${c.outId}|${c.inId}`;
+const recOf = key => arrOf(S.data.flights?.combos).find(c => recKey(c) === key);
+const comboHref = key => '#flight/' + encodeURIComponent(recOf(key)?.id || key);
+// 괄호 안 설명은 상세 화면의 시각·장단점과 겹치므로 제목에서 뺀다
+const title = key => { const r = recOf(key); return r?.title ? String(r.title).replace(/\s*\(.*\)\s*$/, '') : comboLabel(key); };
 
-function row(f, dir, selected) {
-  const diff = num(f.prevPrice) != null && num(f.price) != null ? f.price - f.prevPrice : 0;
-  const ok = dir === 'out' ? outOk(f) && badge('오전 출발', 'ok') : inOk(f) && badge('도착 시간 OK', 'ok');
-  return `<button type="button" class="flt ${selected ? 'sel' : ''}" data-act="pickFlight" data-dir="${dir}" data-id="${esc(f.id)}" aria-pressed="${selected}">
-    <span class="t">${esc(f.dep)} → ${esc(f.arr)}${f.nextDay ? '<small>+1</small>' : ''}</span>
-    <span class="m">${esc(f.airline)}<br><small>${esc(ap(f.from))} → ${esc(ap(f.to))}${f.codeshare ? ` · 공동운항 ${esc(f.codeshare)}` : ''}</small></span>
-    <span class="p">${won(f.price)}${diff ? `<br><small class="${diff > 0 ? 'up' : 'down'}">${diff > 0 ? '▲' : '▼'} ${won(Math.abs(diff))}</small>` : ''}</span>
-    ${f.lcc || ok ? `<span class="b">${f.lcc ? badge('저가', 'pri') : ''} ${ok || ''}</span>` : ''}
-    ${f.bag || f.note ? `<small class="x">${esc([f.bag, f.note].filter(Boolean).join(' · '))}</small>` : ''}
-  </button>`;
-}
+const plus = f => (f.nextDay ? '<sup>+1일</sup>' : '');
+const line = (label, f) => `<p class="fl"><span class="fl-l">${label}</span><b>${esc(f.dep)} → ${esc(f.arr)}${plus(f)}</b><span class="fl-a">${esc(ap(f.from))}→${esc(ap(f.to))}</span></p>`;
+const voteBtn = key => { const on = S.doc?.votes?.flight?.[S.me] === key; return btn(on ? '투표 취소' : '이 조합에 투표', 'voteFlight', { key }, 'grow ' + (on ? 'on' : 'primary')); };
+const decideBtn = key => (S.doc?.decided?.flight === key ? btn('확정 해제', 'decideFlight', { key: '' }, 'danger') : btn('확정', 'decideFlight', { key }));
 
-const stayText = (out, back) => { const m = stayMinutes(out, back); return m != null && m > 0 ? esc(fmtDur(m)) : badge('시간 확인 필요', 'bad'); };
-const three = p => won(p == null ? null : p * 3);
-const voteBtn = (key, my) => btn(my === key ? '내 투표 취소' : '이 조합에 투표', 'voteFlight', { key }, my === key ? 'on' : 'primary');
-const decideBtn = (key, dec) => (dec === key ? btn('확정 해제', 'decideFlight', { key: '' }, 'danger') : btn('확정', 'decideFlight', { key }));
-const leg = f => `<b>${esc(md(f.date))}${md(f.date) ? `(${weekday(f.date)})` : ''} ${esc(f.dep)}</b> ${esc(ap(f.from))} → <b>${f.nextDay ? '다음 날 ' : ''}${esc(f.arr)}</b> ${esc(ap(f.to))} · ${esc(f.airline)}`;
-const points = (arr, cls) => (Array.isArray(arr) && arr.length ? `<ul class="pts ${cls}">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
-
-function comboCard(c, { key, out, back }, { t, my, dec }) {
-  const p = comboPrice(S.data.flights, out, back), ms = t[key];
-  return `<div class="card combo ${dec === key ? 'hl' : ''}">
-    <div class="card-h"><h3 class="ct">${esc(c.title || comboLabel(key))}</h3>
-      <p class="badges">${dec === key ? badge('확정', 'ok') : ''}${c.pick ? badge('추천', 'pri') : ''}${c.meets ? badge('시간 조건 충족', 'ok') : ''}${c.type ? badge(c.type) : ''}</p></div>
-    ${info([['가는 편', leg(out), { html: true }], ['오는 편', leg(back), { html: true }], ['현지 체류', stayText(out, back), { html: true }]])}
-    <p><span class="big">${won(p)}</span> <small>1인</small> · 3인 ${three(p)}</p>
-    ${c.alt ? `<p class="muted">${esc(c.alt)}</p>` : ''}
-    ${points(c.pros, 'good')}${points(c.cons, 'warn')}
-    <div class="card-f row">${voteBtn(key, my)}${decideBtn(key, dec)}<span>${ms?.length || 0}표${ms ? ` (${esc(names(ms))})` : ''}</span></div>
-  </div>`;
+function comboCard(key, t) {
+  const { out, back } = comboFlights(S.data.flights, key), r = recOf(key), fixed = S.doc?.decided?.flight === key;
+  const badges = [fixed && badge('확정', 'ok'), r?.pick && badge('추천', 'pri'), (r ? r.meets : outOk(out) && inOk(back)) && badge('시간 조건 충족', 'ok')].filter(Boolean).slice(0, 2);
+  return `<article class="card combo ${fixed ? 'hl' : ''}">
+    <div class="combo-h"><a class="ct stretch" href="${comboHref(key)}">${esc(title(key))}</a>${badges.join('')}</div>
+    ${line('가는 날', out)}${line('오는 날', back)}
+    <p class="combo-p"><span>1인 <b class="price">${won(comboPrice(S.data.flights, out, back))}</b></span>${avatars(t[key])}</p>
+  </article>`;
 }
 
 export function view() {
-  const F = S.data.flights, u = U();
-  const opts = Object.keys(F?.options && typeof F.options === 'object' ? F.options : {}).filter(k => arrOf(F.options[k]?.out).length || arrOf(F.options[k]?.in).length);
-  if (!opts.length) return `<h2>항공권</h2>${empty()}`;
-  const dec = S.doc?.decided?.flight, want = planDateKey(S.data.dateCompare, F);
-  u.opt = opts.includes(want) ? want : opts[0];
-  const o = F.options[u.opt];
-  const filt = (lst, dir) => arrOf(lst)
-    .filter(f => !u.lcc || f.lcc)
-    .filter(f => !u.time || (dir === 'out' ? outOk(f) : inOk(f)))
-    .filter(f => u.airport === 'all' || (u.airport === 'pvg' ? [f.from, f.to].includes('PVG') : [f.from, f.to].includes('SHA')))
-    .sort((a, b) => (u.sort === 'price' ? (num(a.price) ?? 1e12) - (num(b.price) ?? 1e12) : String(a.dep).localeCompare(String(b.dep))));
-  const outs = filt(o.out, 'out'), ins = filt(o.in, 'in');
-  const selOut = arrOf(o.out).find(f => f.id === u.out[u.opt]), selIn = arrOf(o.in).find(f => f.id === u.in[u.opt]);
-  const t = flightTally(S.doc, F), my = S.doc?.votes?.flight?.[S.me];
-  const list = (arr, dir) => (arr.length ? arr.map(f => row(f, dir, (dir === 'out' ? selOut : selIn)?.id === f.id)).join('') : empty('조건에 맞는 편이 없습니다'));
-
-  let combo = '';
-  if (selOut && selIn) {
-    const key = `${u.opt}|${selOut.id}|${selIn.id}`, per = comboPrice(F, selOut, selIn), rec = findCombo(F, selOut, selIn);
-    const ok = outOk(selOut) && inOk(selIn);
-    combo = `<div class="card hl sticky-combo"><h3>선택한 조합</h3>
-      <p>1인 <b>${won(per)}</b> · 3인 <b>${three(per)}</b> · 현지 체류 ${stayText(selOut, selIn)}</p>
-      <p>${ok ? badge('시간 조건 충족', 'ok') : badge('시간 조건 미충족', 'warn')}${num(rec?.price) != null && rec.type ? badge(`${rec.type} 요금`, 'pri') : ''}</p>
-      <div class="row">${voteBtn(key, my)}${decideBtn(key, dec)}</div></div>`;
-  } else combo = `<p class="muted">가는 편과 오는 편을 하나씩 누르면 조합 합계가 나옵니다.</p>`;
-
-  const votes = Object.entries(t).sort((a, b) => b[1].length - a[1].length);
-  const recs = arrOf(F.combos).map(c => { const key = `${u.opt}|${c.outId}|${c.inId}`, f = comboFlights(F, key); return f && comboCard(c, { key, ...f }, { t, my, dec }); }).filter(Boolean);
-  const prev = md(arrOf(F.history).at(-1)?.checkedAt);
-  const all = `
-  <div class="card">
-    <div class="row">
-      <label class="chk"><input type="checkbox" data-act="flightFilter" data-f="lcc" ${u.lcc ? 'checked' : ''}>저가항공만</label>
-      <label class="chk"><input type="checkbox" data-act="flightFilter" data-f="time" ${u.time ? 'checked' : ''}>시간 조건 맞는 편만</label>
-    </div>
-    <small class="muted">시간 조건: 가는 편 12:00 이전 출발, 오는 편 한국 13:00~16:00 도착</small>
-    <div class="row">
-      <select data-change="flightSel" data-f="airport" aria-label="공항">${[['all', '공항 전체'], ['pvg', '인천-푸둥'], ['sha', '김포-훙차오']].map(([v, l]) => `<option value="${v}"${u.airport === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
-      <select data-change="flightSel" data-f="sort" aria-label="정렬">${[['dep', '출발시간순'], ['price', '가격순']].map(([v, l]) => `<option value="${v}"${u.sort === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
-    </div>
-  </div>
-  <div class="grid two">
-    <div>${fold(`가는 편 <small>${outs.length}편${selOut ? ` · 선택 ${esc(selOut.dep)}` : ''}</small>`, list(outs, 'out'), true, 'fl:out')}</div>
-    <div>${fold(`오는 편 <small>${ins.length}편${selIn ? ` · 선택 ${esc(selIn.dep)}` : ''}</small>`, list(ins, 'in'), true, 'fl:in')}</div>
-  </div>
-  ${combo}
-  ${legend()}
-  ${arrOf(F.history).length ? `<ul>${arrOf(F.history).map(h => `<li><small>${esc(h.checkedAt)} ${esc(h.note)}</small></li>`).join('')}</ul>` : ''}
-  ${F.source ? `<small class="muted">출처: ${esc(F.source)}</small>` : ''}`;
-  return `<h2>항공권</h2>
-  <p class="muted">가격 조회일 ${esc(F.checkedAt || '-')} · 1인 기준${prev ? ` · ${prev} 대비 변동은 각 편에 표시` : ''}</p>
-  ${recs.length ? `<h3>추천 조합</h3><div class="grid two">${recs.join('')}</div>` : ''}
-  <div class="card"><h3>조합 투표 현황</h3>
-    ${dec ? `<div class="row between"><span>${badge('확정', 'ok')}${comboFlights(F, dec) ? esc(comboLabel(dec)) : '지금 자료에 없는 조합입니다. 해제 후 다시 골라 주세요'}</span>${btn('확정 해제', 'decideFlight', { key: '' }, 'danger small')}</div>` : ''}
-    ${votes.map(([k, ms]) => `<div class="row between"><span>${esc(comboLabel(k))} · <b>${ms.length}표</b> (${esc(names(ms))})</span>${btn('보기', 'showCombo', { key: k }, 'small')}</div>`).join('') || '<p class="muted">아직 투표가 없습니다.</p>'}
-    ${commentsBox('sec:flight')}
-  </div>
-  ${fold(`<span>전체 항공편 보기 <small>(가는 편 ${arrOf(o.out).length} · 오는 편 ${arrOf(o.in).length})</small></span>`, all, false, 'fl:all')}`;
+  const F = S.data.flights;
+  if (!options().length) return empty();
+  const dec = S.doc?.decided?.flight, t = flightTally(S.doc, F), known = dec && comboFlights(F, dec);
+  const recs = arrOf(F.combos).map(recKey).filter(k => comboFlights(F, k));
+  const own = Object.keys(t).filter(k => !recs.includes(k) && k !== dec).sort((a, b) => t[b].length - t[a].length);
+  return `<p class="note top-note">1인 왕복 기준${md(F.checkedAt) ? ` · ${md(F.checkedAt)} 조회` : ''}</p>
+  ${dec && !known ? `<div class="box warn"><b>확정한 조합이 지금 자료에 없어요</b><p>해제하고 다시 골라 주세요.</p>${btn('확정 해제', 'decideFlight', { key: '' }, 'danger')}</div>` : ''}
+  ${known ? comboCard(dec, t) : ''}
+  ${recs.filter(k => k !== dec).map(k => comboCard(k, t)).join('')}
+  ${own.length ? `<h3>직접 고른 조합</h3>${own.map(k => comboCard(k, t)).join('')}` : ''}
+  <a class="btn wide" href="#flights-all">전체 항공편에서 직접 고르기</a>`;
 }
 
-export const actions = {
-  flightFilter: el => { const u = U(); u[el.dataset.f] = !u[el.dataset.f]; render(true); },
-  flightSel: el => { U()[el.dataset.f] = el.value; render(true); },
-  pickFlight: el => {
-    const u = U(), m = u[el.dataset.dir];
-    m[u.opt] = m[u.opt] === el.dataset.id ? null : el.dataset.id;
-    render(true);
+const leg = (label, f) => {
+  const diff = num(f.prevPrice) != null && num(f.price) != null ? f.price - f.prevPrice : 0, prev = md(arrOf(S.data.flights.history).at(-1)?.checkedAt);
+  return `<section class="card"><h3>${label} <small>${esc(md(f.date))}${md(f.date) ? `(${weekday(f.date)})` : ''}</small></h3>
+    <div class="legt"><p><b>${esc(f.dep)}</b><span>${esc(ap(f.from))}</span></p>${ic('next', 24)}<p><b>${esc(f.arr)}${plus(f)}</b><span>${esc(ap(f.to))}</span></p></div>
+    ${info([['항공사', f.airline], ['공동운항', f.codeshare], ['수하물', f.bag], ['메모', f.note],
+      ['편도 가격', `${won(f.price)}${diff ? ` <span class="${diff > 0 ? 'up' : 'down'}">${prev ? prev + ' 대비 ' : ''}${diff > 0 ? '▲' : '▼'} ${won(Math.abs(diff))}</span>` : ''}`, { html: true }]])}</section>`;
+};
+const points = (h, arr, cls) => (Array.isArray(arr) && arr.length ? `<section class="card"><h3>${h}</h3><ul class="pts ${cls}">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : '');
+
+const curKey = () => { const { param } = hashParts(), r = arrOf(S.data.flights?.combos).find(c => c.id === param), key = r ? recKey(r) : param; return comboFlights(S.data.flights, key) ? key : null; };
+export const detail = {
+  view() {
+    const key = curKey(), F = S.data.flights;
+    if (!key) return empty('없는 조합입니다');
+    const { out, back } = comboFlights(F, key), r = recOf(key), rate = findCombo(F, out, back), p = comboPrice(F, out, back), ms = flightTally(S.doc, F)[key], stay = stayMinutes(out, back);
+    return `<h2>${esc(title(key))}</h2>
+    <p class="badges">${S.doc?.decided?.flight === key ? badge('확정', 'ok') : ''}${r?.pick ? badge('추천', 'pri') : ''}${(r ? r.meets : outOk(out) && inOk(back)) ? badge('시간 조건 충족', 'ok') : badge('시간 조건 안 맞음', 'warn')}</p>
+    <section class="card pay"><p>1인 <b class="price">${won(p)}</b>${num(rate?.price) != null && rate.type ? ` <small>${esc(rate.type)} 요금</small>` : ''}</p>
+      <p>3인 합계 <b>${won(p == null ? null : p * 3)}</b></p><p>현지 체류 <b>${stay > 0 ? esc(fmtDur(stay)) : '시간 확인 필요'}</b></p>
+      ${rate?.alt ? `<p class="muted">${esc(rate.alt)}</p>` : ''}</section>
+    ${leg('가는 편', out)}${leg('오는 편', back)}
+    ${points('장점', r?.pros, 'good')}${points('단점', r?.cons, 'warn')}
+    <section class="card"><h3>투표한 사람</h3><p class="row">${ms ? `${avatars(ms)} ${esc(names(ms))}` : '<span class="muted">아직 없어요</span>'}</p></section>
+    <section class="card"><h3>항공 의견 <small>모든 조합 공통</small></h3>${commentsBox('sec:flight')}</section>
+    <p class="note">시간 조건: 가는 편 12:00 이전 출발, 오는 편 한국 13:00~16:00 도착${F.source ? ` · 출처: ${esc(F.source)}` : ''}</p>`;
   },
-  showCombo: el => {
-    const { opt, outId, inId } = parseCombo(el.dataset.key), u = U();
-    Object.assign(u, { lcc: false, time: false, airport: 'all' });
-    u.out[opt] = outId; u.in[opt] = inId;
-    (S.ui.folds ||= {})['fl:all'] = true;
+  bar() { const key = curKey(); return key ? voteBtn(key) + decideBtn(key) : ''; },
+};
+
+function row(f, dir, on) {
+  const ok = dir === 'out' ? outOk(f) : inOk(f);
+  return `<button type="button" class="card flt ${on ? 'on' : ''}" data-act="pickFlight" data-dir="${dir}" data-id="${esc(f.id)}" aria-pressed="${on}">
+    <span class="flt-r"><b>${esc(f.dep)} → ${esc(f.arr)}${plus(f)}</b><span>${esc(f.airline)}</span></span>
+    <span class="flt-r"><span>${esc(ap(f.from))}→${esc(ap(f.to))} ${ok ? badge('시간 맞음', 'ok') : ''}${f.lcc ? badge('저가', 'pri') : ''}</span><b class="price">${won(f.price)}</b></span>
+  </button>`;
+}
+const picked = dir => arrOf(S.data.flights?.options?.[optNow()]?.[dir]).find(f => f.id === U()[dir]);
+const pickedKey = () => { const o = picked('out'), i = picked('in'); return o && i ? `${optNow()}|${o.id}|${i.id}` : null; };
+export const all = {
+  view() {
+    if (!options().length) return empty();
+    const u = U(), F = S.data.flights, o = F.options[optNow()], dir = u.dir;
+    const fs = arrOf(o[dir]).filter(f => (!u.lcc || f.lcc) && (!u.time || (dir === 'out' ? outOk(f) : inOk(f))) && (!u.airport || [f.from, f.to].includes(u.airport)))
+      .sort((a, b) => (u.sort === 'price' ? (num(a.price) ?? 1e12) - (num(b.price) ?? 1e12) : 0) || String(a.dep).localeCompare(String(b.dep)));
+    const tab = (d, l) => `<button type="button" class="${dir === d ? 'on' : ''}" data-act="flightSet" data-f="dir" data-v="${d}" aria-pressed="${dir === d}">${l}${picked(d) ? ` ${esc(picked(d).dep)}` : ''}</button>`;
+    return `<div class="stick"><div class="seg">${tab('out', '가는 편')}${tab('in', '오는 편')}</div>
+      <div class="chips" data-keep="flc">${chip(u.sort === 'price' ? '가격순' : '출발시간순', 'flightSet', { f: 'sort', v: u.sort === 'price' ? 'dep' : 'price' }, false)}
+        ${chip('저가항공', 'flightToggle', { f: 'lcc' }, u.lcc)}${chip('시간 조건', 'flightToggle', { f: 'time' }, u.time)}
+        ${chip('인천', 'flightSet', { f: 'airport', v: u.airport === 'ICN' ? '' : 'ICN' }, u.airport === 'ICN')}${chip('김포', 'flightSet', { f: 'airport', v: u.airport === 'GMP' ? '' : 'GMP' }, u.airport === 'GMP')}</div></div>
+    <p class="cnt">${fs.length}편</p>
+    ${fs.map(f => row(f, dir, u[dir] === f.id)).join('') || empty('조건에 맞는 편이 없습니다')}
+    <p class="note">편도 1인 가격. 왕복으로 묶으면 더 쌀 수 있어요.${arrOf(F.history).map(h => ` · ${esc(h.checkedAt)} ${esc(h.note)}`).join('')}</p>`;
+  },
+  bar() {
+    if (!options().length) return '';
+    const key = pickedKey();
+    if (!key) return `<p class="bar-t">${picked('out') ? '오는 편도' : picked('in') ? '가는 편도' : '가는 편과 오는 편을'} 하나 골라 주세요</p>`;
+    const { out, back } = comboFlights(S.data.flights, key), on = S.doc?.votes?.flight?.[S.me] === key;
+    return `<a class="bar-t" href="${comboHref(key)}">선택한 조합 상세<br><b>1인 ${won(comboPrice(S.data.flights, out, back))}</b></a>${btn(on ? '투표 취소' : '투표', 'voteFlight', { key }, on ? 'on' : 'primary')}`;
+  },
+};
+
+export const actions = {
+  flightSet: el => { U()[el.dataset.f] = el.dataset.v; render(true); if (el.dataset.f === 'dir') scrollTo(0, 0); },
+  flightToggle: el => { const u = U(); u[el.dataset.f] = !u[el.dataset.f]; render(true); },
+  pickFlight: el => {
+    const u = U(), { dir, id } = el.dataset, other = dir === 'out' ? 'in' : 'out';
+    u[dir] = u[dir] === id ? null : id;
+    // 한쪽을 고르면 아직 안 고른 반대쪽 탭으로
+    const jump = u[dir] && !picked(other);
+    if (jump) u.dir = other;
     render(true);
-    document.querySelector('.sticky-combo')?.scrollIntoView({ block: 'center' });
+    if (jump) scrollTo(0, 0);
   },
   voteFlight: el => {
     const key = el.dataset.key, before = S.doc?.votes?.flight?.[S.me] ?? null, after = before === key ? undefined : key;

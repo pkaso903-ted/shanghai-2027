@@ -1,6 +1,6 @@
 import { estimate, settle, won, num, parseAmount, MEMBER_IDS, jo } from './calc.js';
 import { S, esc, memberName, btn, dv, clearDrafts, toast } from './ui.js';
-import { commit, render } from './app.js';
+import { commit, canWrite, render } from './app.js';
 import { DEFAULT_BUDGET } from './store.js';
 import * as store from './store.js';
 import { comboLabel } from './flight.js';
@@ -15,8 +15,7 @@ export function view() {
   const st = settle(S.doc?.expenses);
   const total = exps.reduce((a, x) => a + (num(x.amountKrw) || 0), 0);
   const split = dv('ex:split', null) || MEMBER_IDS;
-  return `<h2>경비·정산</h2>
-  <div class="card"><h3>1인 예상 경비</h3>
+  return `<div class="card"><h3>1인 예상 경비</h3>
     <div class="tscroll"><table class="money est"><thead><tr><th>항목</th><th>근거</th><th>금액</th></tr></thead><tbody>
       <tr><td>항공</td><td><small>${esc(e.flightNote)}${e.combo ? ' · ' + esc(comboLabel(`${e.combo.opt}|${e.combo.out.id}|${e.combo.back.id}`)) : ''}</small></td><td>${won(e.flight)}</td></tr>
       <tr><td>숙소</td><td><small>${esc(e.hotelNote || '자료 준비 중')}</small></td><td>${won(e.hotel)}</td></tr>
@@ -26,7 +25,8 @@ export function view() {
       <tr class="sum"><th>1인 합계</th><th></th><th class="big">${won(e.per)}</th></tr>
       <tr class="sum"><th>3인 합계</th><th></th><th>${won(e.all)}</th></tr>
     </tbody></table></div>
-    <h3>예산 기준 (누구나 수정)</h3>
+  </div>
+  <div class="card"><h3>예산 기준 <small>누구나 수정</small></h3>
     <div class="grid two">${BFIELDS.map(([k, l]) => `<label>${l}<br><input type="number" inputmode="numeric" min="0" data-draft="bg:${k}" data-commit="budgetSet" data-k="${k}" data-orig="${esc(b[k])}" value="${esc(dv('bg:' + k, b[k]))}"></label>`).join('')}</div>
   </div>
   <form class="card" data-submit="addExpense"><h3>지출 기록</h3>
@@ -48,7 +48,7 @@ export function view() {
     <div class="tscroll"><table class="money"><thead><tr><th>이름</th><th>낸 돈</th><th>써야 할 돈</th><th>차액</th></tr></thead><tbody>
       ${st.rows.map(r => `<tr><td>${esc(memberName(r.m))}</td><td>${won(r.paid)}</td><td>${won(r.owe)}</td><td class="${r.diff > 0 ? 'down' : r.diff < 0 ? 'up' : ''}">${r.diff > 0 ? '+' : ''}${won(r.diff)}</td></tr>`).join('')}
     </tbody></table></div>
-    <h3>송금</h3>
+    <h4>송금</h4>
     ${st.transfers.length ? `<ul>${st.transfers.map(t => `<li><b>${esc(memberName(t.from))}</b> → <b>${esc(memberName(t.to))}</b> ${won(t.amount)}</li>`).join('')}</ul>` : '<p class="muted">보낼 돈이 없습니다.</p>'}
   </div>`;
 }
@@ -70,7 +70,7 @@ export const actions = {
     render(true);
   },
   addExpense: () => {
-    if (!S.me) return commit([]);
+    if (!canWrite()) return;
     const g = (k, d = '') => String(S.drafts['ex:' + k] ?? d).trim();
     const title = g('title'), amt = parseAmount(g('amt')), cur = g('cur', 'KRW'), split = S.drafts['ex:split'] || [...MEMBER_IDS];
     if (!title) return toast('제목을 입력해 주세요');

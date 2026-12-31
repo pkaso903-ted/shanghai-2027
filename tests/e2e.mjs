@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import { session } from './session.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FIX = path.join(ROOT, 'tests/fixtures');
@@ -17,13 +18,16 @@ const results = [];
 async function step(name, fn) {
   const t = Date.now();
   try { await fn(); results.push(['PASS', name, Date.now() - t]); console.log('PASS', name); }
-  catch (e) { results.push(['FAIL', name, Date.now() - t, e.message]); console.log('FAIL', name, '\n  ', e.message.split('\n')[0]); }
+  catch (e) { results.push(['FAIL', name, Date.now() - t, e.message]); console.log('FAIL', name, '\n  ', e.message.split('\n').slice(0, 14).join(' | ')); }
 }
 
-const server = spawn('python3', ['-m', 'http.server', String(PORT)], { cwd: ROOT, stdio: 'ignore' });
+const server = spawn('python3', ['-c', `from http.server import *
+ThreadingHTTPServer.request_queue_size = 128  # 기본 5라 여러 브라우저가 한꺼번에 열면 연결이 밀린다
+ThreadingHTTPServer(('', ${PORT}), SimpleHTTPRequestHandler).serve_forever()`], { cwd: ROOT, stdio: 'ignore' });
 // 서버가 실제로 응답할 때까지 대기
 for (let i = 0; i < 50; i++) { try { if ((await fetch(BASE)).ok) break; } catch {} await new Promise(r => setTimeout(r, 200)); }
 const browser = await chromium.launch();
+const storageState = await session(browser, BASE).catch(async e => { console.log(e.message); await browser.close(); server.kill(); process.exit(1); });
 
 async function open(ctx, trip, hash = 'home', who = 'm1') {
   const p = await ctx.newPage();
@@ -39,246 +43,338 @@ async function open(ctx, trip, hash = 'home', who = 'm1') {
 const go = async (p, hash) => { await p.evaluate(h => (location.hash = h), hash); await p.waitForTimeout(200); };
 const main = p => p.locator('#main').innerText();
 
-try {
-  const trip = testTrip();
-  console.log('trip =', trip);
+// 보이는 글자 크기(배지·동그라미 13px, 그 밖 14px 이상)와 가로 넘침
+const audit = (p, w) => p.evaluate(w => {
+  const bad = [], walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const t = walk.currentNode, el = t.parentElement;
+    if (!t.data.trim() || el.closest('script, style, option, #conn.ok') || !el.getClientRects().length) continue;
+    const fs = parseFloat(getComputedStyle(el).fontSize);
+    if (fs < (el.closest('.badge, .av') ? 13 : 14)) bad.push(`${fs}px "${t.data.trim().slice(0, 20)}"`);
+  }
+  for (const e of document.querySelectorAll('.card p.fl')) if (e.scrollWidth > e.clientWidth + 1) { bad.push('항공 줄 넘침 ' + e.innerText); break; }
+  const sw = document.documentElement.scrollWidth;
+  if (sw > w) bad.push(`가로 ${sw}px`);
+  // body가 넘침을 가리지 않는지: 스스로 가로로 미는 상자 밖에서 화면을 벗어난 요소
+  for (const e of document.querySelectorAll('#main *, #bar *, #top *, .sheet *')) {
+    const r = e.getBoundingClientRect();
+    if (r.width && (r.right > w + 1 || r.left < -1) && !e.closest('.chips, .rail, .slides, .tscroll, .map')) { bad.push(`넘침 ${e.tagName}.${e.className}`); break; }
+  }
+  // 누를 것은 48px 이상 (글 속 링크·지도 제외)
+  for (const e of document.querySelectorAll('button, .btn, select, .menu-row, .tabbar a')) {
+    const r = e.getBoundingClientRect();
+    if (r.height && r.height < 47.5 && !e.closest('.map')) { bad.push(`높이 ${r.height} ${e.className} ${e.textContent.trim().slice(0, 12)}`); break; }
+  }
+  return bad;
+}, w);
+const json = n => JSON.parse(readFileSync(path.join(ROOT, `data/${n}.json`), 'utf8'));
+const places = json('places'), flights = json('flights'), hotels = json('hotels').hotels, okHotels = hotels.filter(h => h.available3 !== false);
+const shell = { viewport: { width: 375, height: 800 }, storageState };
+const back = async p => { await p.click('[data-act=goBack]'); await p.waitForTimeout(400); };
+const hash = p => p.evaluate(() => location.hash);
+const seen = (p, fn, arg) => p.waitForFunction(fn, arg, { timeout: 5000 });
+const fixtures = (ctx, dir, names) => ctx.route('**/data/*.json*', route => {
+  const name = new URL(route.request().url()).pathname.split('/').pop();
+  return names.includes(name) ? route.fulfill({ body: readFileSync(path.join(FIX, dir, name)), contentType: 'application/json' }) : route.continue();
+});
 
-  await step('(1) 실데이터 로드·렌더 (375px, 가로 스크롤 없음)', async () => {
-    const ctx = await browser.newContext({ viewport: { width: 375, height: 800 } });
-    const p = await open(ctx, trip);
-    const places = JSON.parse(readFileSync(path.join(ROOT, 'data/places.json'), 'utf8'));
-    const flights = JSON.parse(readFileSync(path.join(ROOT, 'data/flights.json'), 'utf8'));
-    const hotels = JSON.parse(readFileSync(path.join(ROOT, 'data/hotels.json'), 'utf8'));
+const solo = [
+  ...[375, 320, 390, 430].map(w => [`(1) 실데이터 전 화면 ${w}px: 내용·글자 크기·가로 넘침·48px`, async () => {
+    const ctx = await browser.newContext({ ...shell, viewport: { width: w, height: 800 } }), p = await open(ctx, testTrip());
+    const n = sel => p.locator(sel).count();
     for (const [h, check] of Object.entries({
-      home: t => t.includes('1인 예상 경비') && /D[-+]\S/.test(t) && t.includes('3/20(토)~3/23(화)'),
-      date: async t => t.includes('여행 날짜 확정') && t.includes('3/20(토)') && !(await p.locator('[data-act=voteDate], [data-act=decideDate]').count()),
-      flight: async t => (await p.locator('.combo').count()) === flights.combos.length && t.includes('416,000원') && (await p.locator('.flt').count()) > 0 && !(await p.locator('.flt').first().isVisible()),
-      hotel: async () => (await p.locator('[data-act=voteHotel]').count()) === hotels.hotels.filter(h => h.available3 !== false).length,
-      place: t => t.includes(`전체 ${places.length}`),
-      areas: t => t.includes('시내') && t.includes('근교'),
-      'area/bund': async () => (await p.locator('.pcard').count()) > 0,
+      home: async t => t.includes('1인 예상 경비') && /D[-+]\S/.test(t) && t.includes('3/20(토) ~ 3/23(화)') && await n('.step') === 4 && await n('.menus .menu-row') === 4,
+      date: t => t.includes('여행 날짜 확정') && t.includes('3/20(토)'),
+      flight: async t => await n('.combo') === flights.combos.length && t.includes('416,000원'),
+      'flight/c1': t => t.includes('1,248,000원') && t.includes('위탁수하물') && t.includes('장점') && t.includes('같은 요금'),
+      'flights-all': async () => await n('.flt') === flights.options.B.out.length,
+      hotel: async t => await n('.hcard') === okHotels.length && t.includes(`${okHotels.length}곳`) && t.includes('3인 객실 없는 곳 7곳'),
+      [`hotel/${okHotels[0].id}`]: t => t.includes('한눈에') && t.includes('11/27 대비') && t.includes('직선거리'),
+      'hotel-compare': async () => await n('.htable tbody tr') === okHotels.length,
+      'hotel-areas': t => t.includes('장점') && t.includes('이 지역에 투표'),
+      places: async t => await n('.pcard') === places.length && t.includes('지역별로 보기') && await n('.acard') === 12,
+      'place-add': t => t.includes('이름 (필수)'),
+      'area/bund': async () => await n('.pcard') > 0,
       [`place/${places[0].id}`]: t => t.includes('한눈에') && t.includes('가는 법'),
-      'place/s14': async () => (await p.locator('.sched tr').count()) >= 5,
-      plan: t => t.includes('1일차 3/20(토)') && t.includes('4일차 3/23(화)') && !t.includes('미확정'),
-      money: t => t.includes('1인 합계'),
-      check: t => t.includes('전체 진행률'),
-      log: t => t.includes('변경 기록'),
-      credits: t => t.includes('CC BY-SA'),
+      'place/s14': async () => await n('.sched tr') >= 5,
+      plan: t => t.includes('1일차') && t.includes('3/23 화'),
+      money: t => t.includes('1인 합계'), check: t => t.includes('전체 진행률'), log: t => t.includes('되돌리기'), credits: t => t.includes('CC BY-SA'),
     })) {
       await go(p, h);
-      const ok = await check(await main(p));
-      assert.ok(ok, `${h} 화면 내용 확인 실패`);
-      const sw = await p.evaluate(() => document.documentElement.scrollWidth);
-      assert.ok(sw <= 375, `${h} 가로 스크롤 ${sw}px`);
+      assert.ok(await check(await main(p)), `${h} 화면 내용`);
+      assert.deepEqual(await audit(p, w), [], h);
     }
-    assert.ok(flights.options.B.out.length > 0);
-    assert.deepEqual(p.errors, []);
-    await ctx.close();
-  });
-
-  await step('(1b) 빈 데이터 / 깨진 JSON → "자료 준비 중"', async () => {
-    const ctx = await browser.newContext({ viewport: { width: 375, height: 800 } });
-    await ctx.route('**/data/*.json*', route => {
-      const name = new URL(route.request().url()).pathname.split('/').pop();
-      if (name === 'version.json') return route.fulfill({ body: '{"v":"t"}', contentType: 'application/json' });
-      if (name === 'flights.json') return route.fulfill({ body: readFileSync(path.join(FIX, 'broken.json')), contentType: 'application/json' });
-      return route.fulfill({ body: readFileSync(path.join(FIX, 'empty', name)), contentType: 'application/json' });
-    });
-    const p = await open(ctx, testTrip());
-    for (const h of ['date', 'flight', 'hotel', 'place', 'areas', 'check', 'credits']) {
+    // 카드 글줄: 숙소·장소 4줄 이하(숙소 이름만 2줄까지)
+    for (const [h, sel] of [['hotel', '.hcard .pic-b'], ['places', '.pcard .pic-b']]) {
       await go(p, h);
-      assert.ok((await main(p)).includes('자료 준비 중'), `${h}에 "자료 준비 중" 없음`);
+      const over = await p.locator(sel).evaluateAll(els => els.filter(e => e.children.length > 4 || [...e.children].slice(1).some(c => !c.matches('.pc-f') && c.offsetHeight > 40)).map(e => e.innerText));
+      assert.deepEqual(over, [], h + ' 카드 줄 수');
     }
-    for (const h of ['home', 'plan', 'money']) { await go(p, h); assert.ok(!(await main(p)).includes('오류'), h); }
-    assert.deepEqual(p.errors, []);
-    await ctx.close();
-  });
+    assert.deepEqual(p.errors, []); await ctx.close();
+  }]),
 
-  await step('(1c) 예시 areas/details + 깨진 항목, 숙소 사진 실패, 비교 3곳 (375px)', async () => {
-    const ctx = await browser.newContext({ viewport: { width: 375, height: 800 } });
-    await ctx.route('**/data/*.json*', route => {
-      const name = new URL(route.request().url()).pathname.split('/').pop();
-      if (name === 'areas.json' || name === 'details.json') return route.fulfill({ body: readFileSync(path.join(FIX, 'sample', name)), contentType: 'application/json' });
-      return route.continue();
-    });
+  ['(1b) 빈 데이터 / 깨진 JSON → "자료 준비 중"', async () => {
+    const ctx = await browser.newContext(shell);
+    await fixtures(ctx, 'empty', ['dateCompare', 'hotels', 'places', 'checklist', 'photo_credits', 'areas', 'details'].map(x => x + '.json'));
+    await ctx.route('**/data/flights.json*', r => r.fulfill({ body: readFileSync(path.join(FIX, 'broken.json')), contentType: 'application/json' }));
+    const p = await open(ctx, testTrip());
+    for (const h of ['date', 'flight', 'flights-all', 'hotel', 'hotel-areas', 'hotel-compare', 'places', 'check', 'credits']) { await go(p, h); assert.ok((await main(p)).includes('자료 준비 중'), h); }
+    for (const h of ['home', 'plan', 'money', 'flight/c1', 'hotel/x', 'place/x', 'area/x', 'nope', 'constructor']) { await go(p, h); assert.ok(!/오류|undefined|NaN/.test(await main(p)), h); }
+    assert.deepEqual(p.errors, []); await ctx.close();
+  }],
+
+  ['(1c) 예시 areas/details + 깨진 항목, 사진 실패, 비교 3곳', async () => {
+    const ctx = await browser.newContext(shell);
+    await fixtures(ctx, 'sample', ['areas.json', 'details.json']);
     await ctx.route(/tripcdn\.com/, r => r.abort());
-    const p = await open(ctx, testTrip());
-    const sw = async h => assert.ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 375, `${h} 가로 넘침`);
-    await go(p, 'areas'); assert.ok((await main(p)).includes('테스트 시내')); await sw('areas');
-    await go(p, 'area/t_city'); await p.waitForTimeout(300);
-    assert.equal(await p.locator('.pcard').count(), 2, '없는 place_id는 빠져야 함'); assert.equal(await p.locator('.sched tr').count(), 3); await sw('area');
-    await go(p, 'area/t_trip'); assert.ok((await main(p)).includes('연결된 장소가 없습니다')); await sw('area2');
-    await go(p, 'place/f01'); await p.waitForTimeout(300);
-    assert.equal(await p.locator('.sched tr').count(), 3, '하루 일정 시간표');
-    assert.ok(await p.locator('mark.wm').count() >= 3, '주의 문구 강조');
-    assert.ok(await p.locator('.pdetail a[href^="#place/"]').count() >= 1, '같이 묶기 링크');
-    assert.equal(await p.locator('.pdetail a[href^="javascript"]').count(), 0);
-    await sw('place/f01');
-    for (const id of ['s01', 's02', 'm04']) { await go(p, 'place/' + id); assert.ok((await main(p)).includes('가는 법'), id); await sw(id); }
+    const p = await open(ctx, testTrip()), ok = async h => assert.deepEqual(await audit(p, 375), [], h);
+    await go(p, 'places'); assert.ok((await main(p)).includes('테스트 시내')); await ok('places');
+    await go(p, 'area/t_city'); assert.equal(await p.locator('.pcard').count(), 2, '없는 place_id는 빠짐'); assert.equal(await p.locator('.sched tr').count(), 3); await ok('area');
+    await go(p, 'area/t_trip'); assert.ok((await main(p)).includes('연결된 장소가 없습니다'));
+    await go(p, 'place/f01');
+    assert.equal(await p.locator('.sched tr').count(), 3, '하루 일정 시간표'); assert.ok(await p.locator('mark.wm').count() >= 3); assert.ok(await p.locator('.pdetail a[href^="#place/"]').count() >= 1); assert.equal(await p.locator('.pdetail a[href^="javascript"]').count(), 0); await ok('f01');
+    for (const id of ['s01', 's02', 'm04']) { await go(p, 'place/' + id); assert.ok((await main(p)).includes('가는 법'), id); await ok(id); }
     await go(p, 'place/없는id'); assert.ok((await main(p)).includes('없는 장소'));
-    await go(p, 'hotel');
-    await p.locator('.hs').first().click();
-    await p.waitForFunction(() => !document.querySelector('.slider, .hs-l img'), null, { timeout: 8000 }).catch(async () => {
-      // 지연 로드: 화면 밖 썸네일은 아직 요청 전이라 첫 카드만 본다
-      assert.equal(await p.locator('.hcard').first().locator('.slider, .hs-l img').count(), 0, '사진 실패 시 숨김');
-    });
-    for (let i = 1; i < 4; i++) await p.locator('.hs').nth(i).click();
-    for (let i = 0; i < 4; i++) await p.locator('[data-act=hotelCmp]').nth(i).click();
-    assert.equal(await p.locator('.fab').innerText(), '비교 (3)', '최대 3곳');
-    await go(p, 'compare'); await p.waitForTimeout(300);
-    assert.equal(await p.locator('.hcmp thead td').count(), 3); assert.ok(await p.locator('.hcmp td.win').count() >= 2); await sw('compare');
-    assert.deepEqual(p.errors, []);
-    await ctx.close();
-  });
+    await go(p, 'hotel'); await seen(p, () => !document.querySelector('.hcard').querySelector('img')); // 화면 밖 사진은 지연 로드라 첫 카드만 assert.ok(await p.locator('.hcard .ph-n').first().isVisible(), '실패하면 회색 바탕에 이름');
+    for (const [i, h] of okHotels.slice(0, 4).entries()) {
+      await go(p, 'hotel/' + h.id); await seen(p, () => !document.querySelector('.slider img'));
+      await p.click('[data-sheet=hmore]'); await p.click('[data-act=hotelCmp]');
+      if (i === 3) assert.ok((await p.locator('#toast').innerText()).includes('최대 3곳'));
+    }
+    await go(p, 'hotel-compare'); assert.equal(await p.locator('.hcmp thead td').count(), 3); assert.ok(await p.locator('.hcmp td.win').count() >= 2); await ok('compare');
+    assert.deepEqual(p.errors, []); await ctx.close();
+  }],
 
-  await step('(1d) 옛 자료 형식(새 필드 없음)에서도 표시 (320px)', async () => {
-    const ctx = await browser.newContext({ viewport: { width: 320, height: 800 } });
-    await ctx.route('**/data/*.json*', route => {
-      const name = new URL(route.request().url()).pathname.split('/').pop();
-      if (['dateCompare.json', 'flights.json', 'hotels.json'].includes(name)) return route.fulfill({ body: readFileSync(path.join(FIX, 'old', name)), contentType: 'application/json' });
-      return route.continue();
-    });
+  ['(1d) 옛 자료 형식(새 필드 없음) 320px', async () => {
+    const ctx = await browser.newContext({ ...shell, viewport: { width: 320, height: 800 } });
+    await fixtures(ctx, 'old', ['dateCompare.json', 'flights.json', 'hotels.json']);
     const p = await open(ctx, testTrip());
-    for (const [h, text] of [['home', 'D'], ['date', '3/19(금)'], ['flight', '전체 항공편 보기'], ['hotel', '옛날 호텔'], ['plan', '1일차 3/19(금)'], ['money', '1인 합계']]) {
-      await go(p, h);
-      const t = await main(p);
-      assert.ok(t.includes(text) && !/오류|undefined|NaN|null/.test(t), h);
-      assert.ok(await p.evaluate(() => document.documentElement.scrollWidth) <= 320, `${h} 가로 넘침`);
+    for (const [h, text] of [['home', 'D'], ['date', '3/19(금)'], ['flight', '전체 항공편에서'], ['flights-all', '시험항공'], ['hotel', '옛날 호텔'], ['hotel/h1', '한눈에'], ['hotel/h2', 'No Fields'], ['hotel-compare', '옛날 호텔'], ['hotel-areas', '와이탄'], ['plan', '3/19 금'], ['money', '1인 합계']]) {
+      await go(p, h); const t = await main(p);
+      assert.ok(t.includes(text) && !/오류|undefined|NaN|null/.test(t), h); assert.deepEqual(await audit(p, 320), [], h);
     }
-    await go(p, 'hotel');
-    for (const i of [0, 1]) await p.locator('.hs').nth(i).click();
-    assert.ok(!/undefined|NaN|null/.test(await main(p)));
-    assert.deepEqual(p.errors, []);
-    await ctx.close();
-  });
+    assert.deepEqual(p.errors, []); await ctx.close();
+  }],
 
-  await step('(1e) 숙소 필터·비교표·3인 객실 없는 곳, 조합 투표 → 경비 반영', async () => {
-    const ctx = await browser.newContext({ viewport: { width: 375, height: 800 } });
-    const p = await open(ctx, testTrip(), 'hotel');
-    const all = JSON.parse(readFileSync(path.join(ROOT, 'data/hotels.json'), 'utf8')).hotels, ok = all.filter(h => h.available3);
+  ['(1e) 라우팅: 상세 진입·뒤로·스크롤 복원·필터 유지·직접 링크·연타·옛 주소', async () => {
+    const ctx = await browser.newContext(shell), p = await open(ctx, testTrip(), 'home');
+    await p.click('#nav a[href="#hotel"]'); await p.click('[data-act=hotelChk][data-f=cancel]');
+    const card = p.locator('.hcard').nth(6); await card.scrollIntoViewIfNeeded(); const y = await p.evaluate(() => scrollY); assert.ok(y > 500);
+    await card.locator('.stretch').click(); await p.waitForTimeout(200);
+    assert.match(await hash(p), /^#hotel\//); assert.equal(await p.evaluate(() => scrollY), 0, '상세는 맨 위부터'); assert.ok(!(await p.locator('#nav').isVisible()) && await p.locator('#bar').isVisible());
+    await back(p); assert.equal(await hash(p), '#hotel'); assert.ok(Math.abs(await p.evaluate(() => scrollY) - y) < 5, '스크롤 복원'); assert.ok(await p.locator('.chip.on[data-f=cancel]').count(), '필터 유지');
+    // 지역 → 장소 → 뒤로 → 지역
+    await go(p, 'places'); await p.locator('.acard').first().click(); await p.waitForTimeout(200); await p.locator('.pcard .stretch').first().click(); await p.waitForTimeout(200);
+    await p.evaluate(() => { for (let i = 0; i < 5; i++) document.querySelector('[data-act=goBack]')?.click(); }); await p.waitForTimeout(400);
+    assert.match(await hash(p), /^#area\//, '연타해도 한 단계만');
+    await back(p); assert.equal(await hash(p), '#places');
+    // 브라우저 뒤로 가기 연타
+    for (const h of ['hotel', `hotel/${okHotels[0].id}`, 'flight', 'flight/c1']) await go(p, h);
+    await p.evaluate(() => { history.back(); history.back(); history.back(); }); await p.waitForTimeout(500);
+    const now = await hash(p); assert.ok((await p.locator('#top h1').innerText()) === (now.startsWith('#hotel/') ? '숙소 상세' : now === '#hotel' ? '숙소' : now === '#flight' ? '항공권' : '항공 조합'), '주소와 화면 일치 ' + now);
+    // 직접 링크: 뒤로 = 목록, 새로고침 뒤에도 앱 안에 머묾
+    for (const [h, list] of [[`hotel/${okHotels[1].id}`, '#hotel'], ['flight/c2', '#flight'], ['place/s01', '#places'], ['area/bund', '#places'], ['money', '#home']]) {
+      const q = await ctx.newPage(); await q.goto(`${BASE}?trip=${testTrip()}#${h}`); await q.click('[data-act=pickMe][data-m=m1]');
+      await back(q); assert.equal(await hash(q), list, h); assert.ok(await q.locator('#nav a.on').count()); await q.close();
+    }
+    for (const [h, title] of [['place', '여행지'], ['areas', '여행지'], ['compare', '표로 비교'], ['', '2027 상하이']]) { await go(p, h); assert.equal(await p.locator('#top h1').innerText(), title); }
+    assert.deepEqual(p.errors, []); await ctx.close();
+  }],
+
+  ['(1f) 숙소 칩·정렬·표, 확정이 틀어진 숙소 해제', async () => {
+    const ctx = await browser.newContext(shell), p = await open(ctx, testTrip(), 'hotel');
     const cards = () => p.locator('.hcard').count(), chk = f => p.click(`[data-act=hotelChk][data-f=${f}]`);
-    await chk('own'); assert.equal(await cards(), ok.filter(h => h.own_bed).length); await chk('own');
-    await chk('cancel'); assert.equal(await cards(), ok.filter(h => h.free_cancel?.includes('무료 취소')).length); await chk('cancel');
-    await chk('bf'); assert.equal(await cards(), ok.filter(h => h.breakfast?.includes('포함') && !h.breakfast.includes('불포함')).length); await chk('bf');
-    await p.selectOption('[data-f=area]', 'hongqiao'); assert.equal(await cards(), 0); assert.ok((await main(p)).includes('조건에 맞는 숙소가 없습니다'));
-    await p.selectOption('[data-f=area]', 'all');
-    await p.locator('.hcard').first().waitFor();
-    assert.ok((await main(p)).includes('11/27 대비'));
-    // 접힌 카드 190px 이내: 그대로일 때와 셋 다 찜했을 때
-    for (const voted of [false, true]) {
-      const over = await p.evaluate(voted => {
-        const { S } = window.__app, ids = S.data.hotels.hotels.map(h => h.id);
-        if (voted) S.doc = { ...S.doc, votes: { hotel: { m1: ids, m2: ids, m3: ids } } };
-        for (let i = 0; i < 2; i++) document.querySelector('[data-act=hotelChk]').click();
-        return [...document.querySelectorAll('.hcard')].map(c => [c.dataset.hotel, c.offsetHeight]).filter(x => x[1] > 190);
-      }, voted);
-      assert.deepEqual(over, [], `카드 높이 초과 (찜 ${voted})`);
+    for (const [f, test] of Object.entries({ pick: h => h.pick, value: h => h.good_for?.includes('가성비'), near: h => h.area === 'bund' || (h.access?.bund?.how === '도보' && h.access.bund.m <= 15), own: h => h.own_bed,
+      bf: h => h.breakfast?.includes('포함') && !h.breakfast.includes('불포함'), cancel: h => h.free_cancel?.includes('무료 취소') })) {
+      await chk(f); const n = okHotels.filter(test).length; assert.ok(n > 0); assert.equal(await cards(), n, f); assert.ok((await main(p)).includes(`${n}곳`)); await chk(f);
     }
-    await p.reload(); await p.locator('.hcard').first().waitFor();
-    await p.waitForFunction(() => document.querySelector('#conn').textContent.includes('연결됨'), null, { timeout: 15000 });
-    const low = Math.min(...ok.map(h => h.per_person_krw));
-    await p.selectOption('[data-f=sort]', 'price');
-    assert.ok((await p.locator('.hcard').first().innerText()).includes(low.toLocaleString('ko-KR') + '원'));
-    await p.locator('summary', { hasText: '비교표' }).click();
-    assert.equal(await p.locator('.htable tbody tr').count(), ok.length);
-    const row = p.locator('.htable tbody tr').nth(6), id = await row.getAttribute('data-id');
-    await row.click();
-    const box = await p.locator(`.hcard[data-hotel=${id}]`).boundingBox();
-    assert.ok(box.y >= 0 && box.y < 400 && await p.locator(`.hcard[data-hotel=${id}] .hx`).isVisible(), '행 → 카드 이동·펼침');
-    assert.equal(await p.evaluate(() => document.activeElement.className), 'hname', '포커스 유지');
-    // 확정 후 3인 객실이 없어진 곳·자료에서 사라진 곳: 홈·숙소에 알리고 해제할 수 있어야 함
-    for (const bad of [all.find(h => h.available3 === false).id, 'zzz']) {
+    const pickOpt = async (sheet, v) => { await p.click(`[data-sheet=${sheet}]`); await p.click(`.opt[data-v="${v}"]`); };
+    await pickOpt('harea', 'hongqiao'); assert.ok((await main(p)).includes('조건에 맞는 숙소가 없습니다')); await pickOpt('harea', 'all');
+    await pickOpt('hsort', 'price');
+    assert.ok((await p.locator('.hcard').first().innerText()).includes(Math.min(...okHotels.map(h => h.per_person_krw)).toLocaleString('ko-KR') + '원'));
+    await go(p, 'hotel-compare'); const row = p.locator('.htable tbody tr').nth(6), id = await row.getAttribute('data-id'); await row.locator('td').nth(1).click(); await p.waitForTimeout(200); assert.equal(await hash(p), '#hotel/' + id);
+    // 확정 → 목록 맨 위
+    await p.click('[data-sheet=hmore]'); p.once('dialog', d => d.accept()); await p.click('.sheet [data-act=decideHotel]');
+    await go(p, 'hotel'); await seen(p, id => document.querySelector('.hcard').dataset.hotel === id && document.querySelector('.hcard .badge').textContent === '확정', id);
+    for (const bad of [hotels.find(h => h.available3 === false).id, 'zzz']) {
       await p.evaluate(id => window.__app.store.write([{ path: ['decided', 'hotel'], value: id }], null), bad);
-      await go(p, 'home'); await p.locator('.stat', { hasText: '다시 정하기' }).waitFor({ timeout: 5000 });
-      await go(p, 'hotel'); p.once('dialog', d => d.accept());
-      await p.locator('.box.warn [data-act=decideHotel]').click();
-      await p.waitForFunction(() => !window.__app.S.doc.decided?.hotel, null, { timeout: 5000 });
+      await go(p, 'home'); await p.locator('.step', { hasText: '다시 정하기' }).waitFor({ timeout: 5000 });
+      await go(p, 'hotel'); p.once('dialog', d => d.accept()); await p.locator('.box.warn [data-act=decideHotel]').click();
+      await seen(p, () => !window.__app.S.doc.decided?.hotel);
     }
-    await go(p, 'flight');
-    // 같은 요금인 다른 가는 편(altOutIds)을 직접 골라도 왕복 요금
-    await p.locator('summary', { hasText: '전체 항공편 보기' }).click();
-    await p.click('[data-id=B-out-ICN-0905]'); await p.click('[data-id=B-in-PVG-1120]');
-    assert.ok((await p.locator('.sticky-combo').innerText()).includes('416,000원'));
-    await p.locator('.combo', { hasText: '355,700원' }).locator('[data-act=voteFlight]').click();
-    await go(p, 'money'); await p.locator('td', { hasText: '355,700원' }).waitFor({ timeout: 5000 });
-    assert.ok((await main(p)).includes('최다 득표 조합'));
-    assert.deepEqual(p.errors, []);
-    await ctx.close();
-  });
+    assert.deepEqual(p.errors, []); await ctx.close();
+  }],
 
-  const A = await browser.newContext(), B = await browser.newContext();
+  ['(1g) 직접 고른 항공 조합(왕복 요금·altOutIds) → 투표 → 확정 → 경비·일정 반영, 정산', async () => {
+    const ctx = await browser.newContext(shell), p = await open(ctx, testTrip(), 'flights-all');
+    await p.click('[data-id=B-out-ICN-0905]'); assert.ok((await p.locator('.seg .on').innerText()).includes('오는 편'), '반대쪽 탭으로');
+    await p.click('[data-id=B-in-PVG-1120]'); assert.ok((await p.locator('#bar').innerText()).includes('416,000원'));
+    await p.click('#bar [data-act=voteFlight]'); await go(p, 'flight'); await p.locator('h3', { hasText: '직접 고른 조합' }).waitFor({ timeout: 5000 });
+    await p.locator('.combo').last().locator('.stretch').click(); await p.waitForTimeout(200); assert.ok((await main(p)).includes('1,248,000원') && (await p.locator('#bar').innerText()).includes('투표 취소'));
+    await go(p, 'flight/c3'); await p.click('#bar [data-act=voteFlight]'); await seen(p, () => document.querySelector('#bar').innerText.includes('투표 취소'));
+    await go(p, 'money'); await p.locator('td', { hasText: '355,700원' }).waitFor({ timeout: 5000 }); assert.ok((await main(p)).includes('최다 득표 조합'));
+    await go(p, 'flight/c1'); p.once('dialog', d => d.accept()); await p.click('#bar [data-act=decideFlight]'); await p.locator('#bar .danger').waitFor({ timeout: 5000 });
+    await go(p, 'flight'); assert.ok((await p.locator('.combo').first().innerText()).includes('확정'));
+    await go(p, 'plan'); assert.ok((await p.locator('.tl').innerText()).includes('도착 푸둥공항')); await p.click('.day[data-d=d4]'); assert.ok(/11:20\s+출발 푸둥공항/.test(await p.locator('.tl').innerText()));
+    await go(p, 'money'); await p.fill('[data-draft="ex:title"]', '저녁'); await p.fill('[data-draft="ex:amt"]', '90000'); await p.click('[data-submit=addExpense] [type=submit]');
+    await seen(p, () => [...document.querySelectorAll('.card')].at(-1).innerText.includes('30,000원')); assert.deepEqual(await audit(p, 375), []);
+    assert.deepEqual(p.errors, []); await ctx.close();
+  }],
+
+  ['(1h) 여행지 검색·분류·직접 추가·의견·체크, 일정 선택창(시간·메모·순서·이동)', async () => {
+    const ctx = await browser.newContext(shell), p = await open(ctx, testTrip(), 'places');
+    await p.click('[data-act=placeFind]'); await p.locator('#pq').pressSequentially('와이탄'); assert.ok(await p.locator('.pcard').count() < places.length && await p.locator('#pq').evaluate(e => e === document.activeElement));
+    await p.click('[data-act=placeFind]'); assert.equal(await p.locator('.pcard').count(), places.length, '검색 닫으면 전체');
+    await p.click('[data-act=placeCat][data-k=shopping]'); assert.equal(await p.locator('.pcard').count(), places.filter(x => x.cat === 'shopping' || x.tags?.includes('shopping')).length);
+    await p.click('a[href="#place-add"]'); await p.fill('[data-draft="np:name"]', '<b>우리 가게</b>'); await p.click('[type=submit]');
+    await p.locator('h2', { hasText: '우리 가게' }).waitFor({ timeout: 5000 }); await p.fill('.comments input', '좋다'); await p.click('.comments [type=submit]'); await p.locator('.comment', { hasText: '좋다' }).waitFor({ timeout: 5000 });
+    for (const d of ['d1', 'd1']) { await p.click('#bar [data-sheet=addPlan]'); await p.click(`[data-act=addPlanDo][data-d=${d}]`); await p.waitForTimeout(700); }
+    await back(p); assert.equal(await hash(p), '#places', '추가 폼으로 돌아가지 않음');
+    await go(p, 'plan'); await seen(p, () => document.querySelectorAll('.blk').length === 2);
+    const k = await p.locator('.blk').nth(1).getAttribute('data-k');
+    await p.locator('.blk .tl-b').nth(1).click(); assert.deepEqual(await audit(p, 375), [], '선택창'); await p.fill('.sheet [type=time]', '18:30'); await p.fill('.sheet [data-draft^="pm:"]', '예약함'); await p.click('.sheet [type=submit]');
+    await seen(p, k => { const t = document.querySelector(`.blk[data-k="${k}"]`).innerText; return t.includes('18:30') && t.includes('예약함'); }, k);
+    await p.click(`.blk[data-k="${k}"] .tl-b`); await p.click('[data-act=planMove][data-dir="-1"]'); await seen(p, k => document.querySelector('.blk').dataset.k === k, k);
+    await p.click('[data-act=planTo][data-d=d3]'); await seen(p, () => document.querySelectorAll('.blk').length === 1); await p.click('.day[data-d=d3]'); assert.equal(await p.locator('.blk').getAttribute('data-k'), k);
+    await go(p, 'check'); await p.locator('[data-act=toggleCheck]').first().click(); await go(p, 'home'); await seen(p, () => /체크리스트\s*2%/.test(document.querySelector('.menus').innerText));
+    assert.deepEqual(p.errors, []); await ctx.close();
+  }],
+
+  ['(1i) 검증 지적 회귀: 연결 실패 시 입력 보존, 찜 후 카드 자리, 중복 추가, 이동 시 메모, 포커스, 긴 이름', async () => {
+    const off = await browser.newContext({ viewport: shell.viewport }); // 저장된 로그인 없이
+    await off.route(/identitytoolkit/, r => r.abort());
+    const q = await off.newPage(); await q.goto(`${BASE}?trip=${testTrip()}#money`); await q.click('[data-act=pickMe][data-m=m1]'); await seen(q, () => document.querySelector('#conn').textContent.includes('연결 실패'));
+    await q.fill('[data-draft="ex:title"]', '저녁'); await q.fill('[data-draft="ex:amt"]', '1000'); await q.click('[data-submit=addExpense] [type=submit]');
+    assert.ok((await q.locator('#toast').innerText()).includes('저장할 수 없습니다')); assert.equal(await q.inputValue('[data-draft="ex:title"]'), '저녁');
+    await go(q, 'place/s01'); await q.click('#bar [data-sheet=addPlan]'); await q.click('[data-act=addPlanDo][data-d=d1]'); assert.ok(!(await q.locator('#toast').innerText()).includes('넣었습니다'));
+    assert.deepEqual(q.errors ?? [], []); await off.close();
+
+    const ctx = await browser.newContext(shell), p = await open(ctx, testTrip(), 'places');
+    const h = p.locator('.pcard .hrt').nth(20), id = await h.getAttribute('data-id'); await h.click(); await seen(p, id => document.querySelector(`.hrt[data-id="${id}"] b`), id);
+    assert.equal(await p.locator('.pcard .hrt').nth(20).getAttribute('data-id'), id, '찜해도 자리 유지'); assert.ok((await h.getAttribute('aria-label')).length > 5);
+    await go(p, 'plan'); await p.click('[data-sheet=liked]'); await p.evaluate(() => { const b = document.querySelector('[data-act=planAddLiked]'); b.click(); b.click(); }); await seen(p, () => document.querySelectorAll('.blk').length === 1); await p.waitForTimeout(1000); assert.equal(await p.locator('.blk').count(), 1, '두 번 눌러도 하나');
+    await p.click('[data-act=closeModal]'); await p.locator('.blk .tl-b').focus(); await p.keyboard.press('Enter'); assert.ok((await p.locator('.sheet').getAttribute('aria-label')).length > 1);
+    await p.keyboard.press('Escape'); assert.equal(await p.evaluate(() => document.activeElement.className), 'tl-b', '닫으면 연 버튼으로 포커스');
+    await p.click('.blk .tl-b'); await p.fill('.sheet [data-draft^="pm:"]', '저장 안 누름'); await p.click('[data-act=planTo][data-d=d2]'); await p.click('.day[data-d=d2]'); await seen(p, () => document.querySelector('.blk')?.innerText.includes('저장 안 누름'));
+    await p.click('#who'); await p.fill('[data-draft="rn:m1"]', '가나다라마바사아자차카타'); await p.click('[data-submit=rename][data-m=m1] [type=submit]'); await p.click('[data-act=closeModal]'); await seen(p, () => document.querySelector('#who').textContent.includes('카타'));
+    assert.deepEqual(await audit(p, 375), []); assert.equal(await p.locator('#who').evaluate(e => getComputedStyle(e).display), 'block');
+    // 새로고침해도 보던 위치
+    await go(p, 'hotel'); await p.evaluate(() => scrollTo(0, 2000)); await p.reload(); await p.locator('.hcard').first().waitFor(); await seen(p, () => Math.abs(scrollY - 2000) < 5);
+    assert.deepEqual(p.errors, []); await ctx.close();
+  }],
+
+  ['(1j) 창이 열린 채 뒤로 가기 = 창만 닫힘, 버튼으로 닫으면 방문 기록이 남지 않음', async () => {
+    const ctx = await browser.newContext(shell), p = await open(ctx, testTrip(), 'home');
+    const bk = async () => { await p.evaluate(() => history.back()); await p.waitForTimeout(300); }, shut = () => p.locator('#modal').isHidden();
+    await go(p, 'hotel'); await p.evaluate(() => scrollTo(0, 900)); await p.click('[data-sheet=hsort]'); await bk();
+    assert.ok(await shut()); assert.equal(await hash(p), '#hotel'); assert.equal(await p.evaluate(() => scrollY), 900, '스크롤 그대로');
+    await p.evaluate(() => history.forward()); await p.waitForTimeout(400); assert.ok(await shut() && !(await p.evaluate(() => history.state.m)), '앞으로 가도 빈 자리에 머물지 않음');
+    // 여러 번 버튼·선택·바깥 누르기·Esc로 닫은 뒤, 뒤로 한 번이면 이전 화면
+    await p.click('[data-sheet=hsort]'); await p.click('.sheet [data-act=closeModal]'); await p.waitForTimeout(150);
+    await p.click('[data-sheet=hsort]'); await p.click('.opt[data-v=price]'); await p.waitForTimeout(150);
+    await p.click('[data-sheet=harea]'); await p.mouse.click(180, 20); await p.waitForTimeout(150);
+    await p.click('#who'); await p.keyboard.press('Escape'); await p.waitForTimeout(150);
+    assert.ok(await shut()); await bk(); assert.equal(await hash(p), '#home', '남은 기록 없음');
+    // 사진 전체 보기
+    await go(p, 'hotel'); await go(p, 'hotel/' + okHotels[0].id); await p.locator('.slide').first().click(); assert.ok(await p.locator('.sheet.gallery').isVisible());
+    await bk(); assert.ok(await shut()); assert.match(await hash(p), /^#hotel\//); await back(p); assert.equal(await hash(p), '#hotel');
+    // 닫자마자 다시 열기, 창 안 링크로 이동, 열린 채 새로고침
+    await p.evaluate(() => { const o = () => document.querySelector('[data-sheet=hsort]').click(); o(); document.querySelector('.sheet [data-act=closeModal]').click(); o(); }); await p.waitForTimeout(300);
+    assert.ok(!(await shut()), '다시 연 창 유지'); await bk(); assert.ok(await shut()); assert.equal(await hash(p), '#hotel');
+    await go(p, 'hotel/' + okHotels[0].id); await p.click('[data-sheet=hmore]'); await p.click('.sheet a[href="#hotel-compare"]'); await p.waitForTimeout(200); assert.equal(await hash(p), '#hotel-compare'); assert.ok(await shut());
+    await back(p); assert.match(await hash(p), /^#hotel\//); assert.ok(!(await p.evaluate(() => history.state.m))); await back(p); assert.equal(await hash(p), '#hotel');
+    await p.click('[data-sheet=hsort]'); await p.reload(); await p.locator('.hcard').first().waitFor(); await p.waitForTimeout(300); assert.ok(await shut()); await bk(); assert.equal(await hash(p), '#home');
+    assert.deepEqual(p.errors, []); await ctx.close();
+  }],
+
+  ['(1k) 일정 수정 창: 바뀐 내용이 있을 때만 닫기 확인', async () => {
+    const ctx = await browser.newContext(shell), p = await open(ctx, testTrip(), 'place/s01'), asked = [];
+    let answer = false; p.on('dialog', d => { asked.push(d.message()); return answer ? d.accept() : d.dismiss(); });
+    await p.click('#bar [data-sheet=addPlan]'); await p.click('[data-act=addPlanDo][data-d=d1]'); await go(p, 'plan'); await p.locator('.blk').waitFor({ timeout: 5000 });
+    const openBlk = () => p.click('.blk .tl-b'), memo = p.locator('.sheet [data-draft^="pm:"]'), close = () => p.click('.sheet [data-act=closeModal]'), isOpen = () => p.locator('.sheet').isVisible();
+    await openBlk(); await close(); assert.equal(asked.length, 0, '안 바꿨으면 안 물음'); await p.waitForTimeout(150);
+    await openBlk(); await memo.fill('메모'); await close(); assert.deepEqual(asked, ['저장하지 않고 닫을까요?']); assert.ok(await isOpen()); assert.equal(await memo.inputValue(), '메모', '취소하면 그대로');
+    await p.evaluate(() => history.back()); await p.waitForTimeout(300); assert.equal(asked.length, 2, '뒤로 가기도 확인'); assert.ok(await isOpen()); assert.equal(await memo.inputValue(), '메모'); assert.equal(await hash(p), '#plan');
+    await p.click('.sheet a'); assert.equal(asked.length, 3, '장소 상세 링크도 확인'); assert.ok(await isOpen());
+    await memo.fill(''); await close(); assert.equal(asked.length, 3, '원래대로 돌리면 안 물음'); await p.waitForTimeout(150);
+    await openBlk(); await memo.fill('버림'); answer = true; await p.evaluate(() => history.back()); await p.waitForTimeout(300); assert.ok(!(await isOpen())); assert.equal(await hash(p), '#plan');
+    await openBlk(); assert.equal(await memo.inputValue(), '', '버린 내용은 안 남음'); await memo.fill('저장'); const n = asked.length; await p.click('.sheet [type=submit]'); await seen(p, () => document.querySelector('.blk').innerText.includes('저장')); assert.equal(asked.length, n, '저장은 안 물음');
+    assert.deepEqual(p.errors, []); await ctx.close();
+  }],
+];
+
+async function sync() {
+  const trip = testTrip(), A = await browser.newContext(shell), B = await browser.newContext(shell);
   const pa = await open(A, trip, 'flight', 'm1'), pb = await open(B, trip, 'flight', 'm2');
-  const seen = (p, fn, arg) => p.waitForFunction(fn, arg, { timeout: 5000 });
+  const blks = d => `.tl[data-drop=${d}] .blk`;
+  const onDay = async (p, d) => { await go(p, 'plan'); await p.click(`.day[data-d=${d}]`); };
+  const count = async (p, d, n) => { await onDay(p, d); await seen(p, ([s, n]) => document.querySelectorAll(s).length === n, [blks(d), n]); };
+  const addSheet = async (p, id) => { await go(p, 'place/' + id); await p.click('#bar [data-sheet=addPlan]'); };
+  const put = (p, d) => p.click(`[data-act=addPlanDo][data-d=${d}]`);
+  const id = i => places[i].id;
 
   await step('(2a) 투표 동기화 5초 이내', async () => {
-    await pa.locator('.combo').nth(1).locator('[data-act=voteFlight]').click();
-    await seen(pb, () => document.querySelectorAll('.combo')[1].innerText.includes('1표 (민희)'));
+    await go(pa, 'flight/c2'); await pa.click('#bar [data-act=voteFlight]');
+    await seen(pb, () => document.querySelectorAll('.combo')[1].querySelector('.avs')?.getAttribute('aria-label') === '민희');
   });
   await step('(2b) 동시 투표 - 서로 덮어쓰지 않음', async () => {
-    await Promise.all([pa, pb].map(p => p.locator('.combo').first().locator('[data-act=voteFlight]').click()));
-    for (const p of [pa, pb]) await seen(p, () => document.querySelector('.combo').innerText.includes('2표'));
+    for (const p of [pa, pb]) await go(p, 'flight/c1');
+    await Promise.all([pa, pb].map(p => p.click('#bar [data-act=voteFlight]')));
+    for (const p of [pa, pb]) await seen(p, () => document.querySelector('#main').innerText.includes('민희, 친구1'));
   });
-  await step('(2c) 찜 동기화 5초 이내', async () => {
-    await go(pa, 'place'); await go(pb, 'place');
-    const id = await pa.locator('[data-act=like]').first().getAttribute('data-id');
-    await pa.click(`[data-act=like][data-id="${id}"]`);
-    await seen(pb, id => document.querySelector(`[data-act=like][data-id="${id}"]`)?.parentElement.innerText.includes('찜 1'), id);
+  await step('(2c) 찜 동기화 + 상대 화면의 스크롤 유지', async () => {
+    for (const p of [pa, pb]) await go(p, 'hotel');
+    await pb.evaluate(() => scrollTo(0, 900));
+    await pa.locator('.hcard [data-act=voteHotel]').first().click();
+    await seen(pb, () => document.querySelector('.hcard .hrt b')?.textContent === '1');
+    assert.equal(await pb.evaluate(() => scrollY), 900);
   });
-  await step('(2d) 일정 추가 동기화 + 서로 다른 날 동시 추가', async () => {
-    const ids = await pa.locator('[data-act=addPlanPick]').evaluateAll(els => els.slice(0, 2).map(e => e.dataset.id));
-    await pa.click(`[data-act=addPlanPick][data-id="${ids[0]}"]`); await pb.click(`[data-act=addPlanPick][data-id="${ids[1]}"]`);
-    await Promise.all([pa.click('[data-act=addPlanDo][data-d=d1]'), pb.click('[data-act=addPlanDo][data-d=d2]')]);
-    await go(pa, 'plan'); await go(pb, 'plan');
-    for (const p of [pa, pb]) await seen(p, () => document.querySelectorAll('.blk[data-d=d1]').length === 1 && document.querySelectorAll('.blk[data-d=d2]').length === 1);
+  await step('(2d) 서로 다른 날 동시 추가', async () => {
+    await addSheet(pa, id(0)); await addSheet(pb, id(1));
+    await Promise.all([put(pa, 'd1'), put(pb, 'd2')]);
+    for (const p of [pa, pb]) { await count(p, 'd1', 1); await count(p, 'd2', 1); }
   });
   await step('(2e) 이름 변경이 상대 화면에 반영', async () => {
-    await pb.click('#who');
-    await pb.fill('[data-draft="rn:m2"]', '테스트이름');
-    await pb.click('[data-submit=rename][data-m=m2] button[type=submit]');
+    await go(pa, 'check'); await pb.click('#who');
+    await pb.fill('[data-draft="rn:m2"]', '테스트이름'); await pb.click('[data-submit=rename][data-m=m2] button[type=submit]');
     await seen(pa, () => document.querySelector('#main').innerText.includes('테스트이름'));
     await pb.click('[data-act=closeModal]');
   });
-  await step('(2f) 변경 기록 + 일정 되돌리기', async () => {
-    pa.once('dialog', d => d.accept());
-    await pa.click('.blk[data-d=d1] [data-act=planDel]');
-    await seen(pb, () => document.querySelectorAll('.blk[data-d=d1]').length === 0);
-    await go(pa, 'log');
-    pa.once('dialog', d => d.accept());
-    await pa.locator('[data-act=revert]').first().click();
-    await go(pa, 'plan');
-    await seen(pb, () => document.querySelectorAll('.blk[data-d=d1]').length === 1);
+  await step('(2f) 삭제 + 변경 기록에서 되돌리기, 열어 둔 선택창은 안내로 바뀜', async () => {
+    await count(pa, 'd1', 1); await count(pb, 'd1', 1);
+    await pb.click(blks('d1') + ' .tl-b'); await pa.click(blks('d1') + ' .tl-b');
+    pa.once('dialog', d => d.accept()); await pa.click('[data-act=planDel]');
+    await seen(pb, () => document.querySelector('.sheet')?.innerText.includes('다른 사람이')); await pb.click('[data-act=closeModal]');
+    await go(pa, 'log'); await pa.locator('.log-item', { hasText: '삭제' }).first().waitFor({ timeout: 5000 });
+    pa.once('dialog', d => d.accept()); await pa.locator('[data-act=revert]').first().click();
+    await count(pb, 'd1', 1);
   });
-  await step('(2g) 같은 날 동시 추가 - 둘 다 남음 (검증 에이전트 지적 1)', async () => {
-    await go(pa, 'place'); await go(pb, 'place');
-    const ids = await pa.locator('[data-act=addPlanPick]').evaluateAll(els => els.slice(2, 4).map(e => e.dataset.id));
-    await pa.click(`[data-act=addPlanPick][data-id="${ids[0]}"]`); await pb.click(`[data-act=addPlanPick][data-id="${ids[1]}"]`);
-    await Promise.all([pa.click('[data-act=addPlanDo][data-d=d3]'), pb.click('[data-act=addPlanDo][data-d=d3]')]);
-    await go(pa, 'plan'); await go(pb, 'plan');
-    for (const p of [pa, pb]) await seen(p, () => document.querySelectorAll('.blk[data-d=d3]').length === 2);
+  await step('(2g) 같은 날 동시 추가 - 둘 다 남음', async () => {
+    await addSheet(pa, id(2)); await addSheet(pb, id(3));
+    await Promise.all([put(pa, 'd3'), put(pb, 'd3')]);
+    for (const p of [pa, pb]) await count(p, 'd3', 2);
   });
-  await step('(2h) 다른 날로 이동 + 상대가 그 날에 추가 - 이동 블록 소실 없음 (지적 2)', async () => {
-    const k = await pa.locator('.blk[data-d=d3]').first().getAttribute('data-k');
-    await go(pb, 'place');
-    const id = await pb.locator('[data-act=addPlanPick]').nth(5).getAttribute('data-id');
-    await pb.click(`[data-act=addPlanPick][data-id="${id}"]`);
-    await Promise.all([pa.selectOption(`.blk[data-k="${k}"] select`, 'd4'), pb.click('[data-act=addPlanDo][data-d=d4]')]);
-    await go(pb, 'plan');
-    for (const p of [pa, pb]) await seen(p, k => document.querySelectorAll('.blk[data-d=d4]').length === 2 && document.querySelectorAll('.blk[data-d=d3]').length === 1 && document.querySelectorAll(`.blk[data-k="${k}"]`).length === 1, k);
+  await step('(2h) 다른 날로 이동 + 상대가 그 날에 추가 - 소실 없음', async () => {
+    await pa.locator(blks('d3') + ' .tl-b').first().click(); await addSheet(pb, id(5));
+    await Promise.all([pa.click('[data-act=planTo][data-d=d4]'), put(pb, 'd4')]);
+    for (const p of [pa, pb]) { await count(p, 'd4', 2); await count(p, 'd3', 1); }
   });
-  await step('(2i) 오프라인 추가 후 재연결 - 상대 온라인 추가와 둘 다 남음 (지적 3)', async () => {
-    await go(pa, 'place'); await go(pb, 'place');
-    const ids = await pa.locator('[data-act=addPlanPick]').evaluateAll(els => els.slice(6, 8).map(e => e.dataset.id));
-    await A.setOffline(true);
-    await pa.waitForFunction(() => document.querySelector('#conn').textContent.includes('오프라인'), null, { timeout: 15000 });
-    await pa.click(`[data-act=addPlanPick][data-id="${ids[0]}"]`); await pa.click('[data-act=addPlanDo][data-d=d1]');
-    await pb.click(`[data-act=addPlanPick][data-id="${ids[1]}"]`); await pb.click('[data-act=addPlanDo][data-d=d1]');
-    await pb.waitForTimeout(1500);
+  await step('(2i) 오프라인 추가 후 재연결 - 상대 추가와 둘 다 남음', async () => {
+    await addSheet(pa, id(6)); await addSheet(pb, id(7));
+    await A.setOffline(true); await pa.waitForFunction(() => document.querySelector('#conn').textContent.includes('오프라인'), null, { timeout: 15000 });
+    await put(pa, 'd1'); await put(pb, 'd1'); await pb.waitForTimeout(1500);
     await A.setOffline(false);
-    await go(pa, 'plan'); await go(pb, 'plan');
-    for (const p of [pa, pb]) await p.waitForFunction(ids => ids.every(id => [...document.querySelectorAll('.blk[data-d=d1]')].some(b => b.innerText.includes(window.__app.S.data.places.find(x => x.id === id).name_ko))), ids, { timeout: 20000 });
+    for (const p of [pa, pb]) { await onDay(p, 'd1'); await p.waitForFunction(s => document.querySelectorAll(s).length === 3, blks('d1'), { timeout: 20000 }); }
   });
-  for (const p of [pa, pb]) assert.deepEqual(p.errors, [], 'pageerror');
+  await step('(2j) 두 화면 스크립트 오류 없음', async () => { for (const p of [pa, pb]) assert.deepEqual(p.errors, []); });
   await A.close(); await B.close();
+}
+
+// node e2e.mjs [이름 일부]: 서로 독립된 시나리오는 3개씩 동시에
+try {
+  const want = process.argv[2], jobs = solo.filter(([n]) => !want || n.includes(want)).map(([n, fn]) => () => step(n, fn));
+  if (!want || want.startsWith('(2')) jobs.unshift(() => step('(2) 두 브라우저 준비·진행', sync));
+  await Promise.all([0, 1, 2].map(async () => { for (let j; (j = jobs.shift());) await j(); }));
 } finally {
   await browser.close();
   server.kill();
