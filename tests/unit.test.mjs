@@ -53,6 +53,8 @@ test('항공: 체류시간·시간조건', () => {
   assert.ok(C.outOk(out)); assert.ok(!C.outOk({ dep: '12:00' }));
   assert.ok(C.inOk({ arr: '16:00' })); assert.ok(!C.inOk(back)); assert.ok(!C.inOk({ arr: '12:59' }));
   assert.equal(C.fmtDur(125), '2시간 5분');
+  const fly = (dep, arr, from, to, nextDay) => C.flyMinutes({ date: '2027-03-20', dep, arr, from, to, nextDay });
+  assert.deepEqual([fly('08:25', '09:45', 'ICN', 'PVG'), fly('11:20', '14:25', 'PVG', 'ICN'), fly('23:30', '00:40', 'ICN', 'PVG', true), fly('08:00', '09:00', 'XXX', 'PVG'), C.flyMinutes({})], [140, 125, 130, null, null]);
 });
 test('휴무 요일 경고', () => {
   assert.ok(C.closedOn('월요일 휴관 (국경일 제외)', '2027-03-22'));

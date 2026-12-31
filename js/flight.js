@@ -1,4 +1,4 @@
-import { list as arrOf, flightTally, comboPrice, findCombo, md, weekday, outOk, inOk, stayMinutes, fmtDur, won, num, comboFlights, planDateKey, jo } from './calc.js';
+import { list as arrOf, flightTally, comboPrice, findCombo, md, weekday, outOk, inOk, stayMinutes, flyMinutes, fmtDur, won, num, comboFlights, planDateKey, jo } from './calc.js';
 import { S, esc, empty, names, memberName, commentsBox, btn, badge, info, link, chip, avatars, hashParts, ic } from './ui.js';
 import { commit, render } from './app.js';
 import { decide } from './date.js';
@@ -24,7 +24,10 @@ const title = key => { const r = recOf(key); return r?.title ? String(r.title).r
 const links = (r, cls) => arrOf(r?.links).map(x => link(x.u, x.t, cls, ic('out'))).filter(Boolean);
 
 const plus = f => (f.nextDay ? '<sup>+1일</sup>' : '');
-const line = (label, f) => `<p class="fl"><span class="fl-l">${label}</span><b>${esc(f.dep)} → ${esc(f.arr)}${plus(f)}</b><span class="fl-a">${esc(ap(f.from))}→${esc(ap(f.to))}</span></p>`;
+// 구간 칸 내용(목록 카드·상세 공용): 라벨 칩 / 시각 / 공항·항공사. 색은 감싸는 .leg.out·.leg.in
+const legBody = (label, f, tag = 'span') => { const m = flyMinutes(f); return `<${tag} class="leg-t">${label}${md(f.date) ? ` ${md(f.date)} ${weekday(f.date)}` : ''}</${tag}>
+    <p class="leg-h"><b>${esc(f.dep)}</b><span class="leg-m"><span class="leg-l">${ic('plane', 20)}${ic('next')}</span>${m ? fmtDur(m) : ''}</span><b>${esc(f.arr)}${plus(f)}</b></p>
+    <p class="leg-a">${esc([`${ap(f.from)} → ${ap(f.to)}`, f.airline].filter(Boolean).join(' · '))}</p>`; };
 const voteBtn = key => { const on = S.doc?.votes?.flight?.[S.me] === key; return btn(on ? '투표 취소' : '이 조합에 투표', 'voteFlight', { key }, 'grow ' + (on ? 'on' : 'primary')); };
 const decideBtn = key => (S.doc?.decided?.flight === key ? btn('확정 해제', 'decideFlight', { key: '' }, 'danger') : btn('확정', 'decideFlight', { key }));
 
@@ -33,7 +36,8 @@ function comboCard(key, t) {
   const badges = [fixed && badge('확정', 'ok'), r?.pick && badge('추천', 'pri'), (r ? r.meets : outOk(out) && inOk(back)) && badge('시간 조건 충족', 'ok')].filter(Boolean).slice(0, 2);
   return `<article class="card combo ${fixed ? 'hl' : ''}">
     <div class="combo-h"><a class="ct stretch" href="${comboHref(key)}">${esc(title(key))}</a>${badges.join('')}</div>
-    ${line('가는 날', out)}${line('오는 날', back)}
+    <div class="leg out">${legBody('가는 편', out)}</div>
+    <div class="leg in">${legBody('오는 편', back)}</div>
     <p class="combo-p"><span>1인 <b class="price">${won(comboPrice(S.data.flights, out, back))}</b></span>${avatars(t[key])}</p>
     ${links(r, 'btn')[0] || ''}
   </article>`;
@@ -53,11 +57,10 @@ export function view() {
   <a class="btn wide" href="#flights-all">전체 항공편에서 직접 고르기</a>`;
 }
 
-const leg = (label, f) => {
+const leg = (label, f, dir) => {
   const diff = num(f.prevPrice) != null && num(f.price) != null ? f.price - f.prevPrice : 0, prev = md(arrOf(S.data.flights.history).at(-1)?.checkedAt);
-  return `<section class="card"><h3>${label} <small>${esc(md(f.date))}${md(f.date) ? `(${weekday(f.date)})` : ''}</small></h3>
-    <div class="legt"><p><b>${esc(f.dep)}</b><span>${esc(ap(f.from))}</span></p>${ic('next', 24)}<p><b>${esc(f.arr)}${plus(f)}</b><span>${esc(ap(f.to))}</span></p></div>
-    ${info([['항공사', f.airline], ['공동운항', f.codeshare], ['수하물', f.bag], ['메모', f.note],
+  return `<section class="card leg ${dir}">${legBody(label, f, 'h3')}
+    ${info([['공동운항', f.codeshare], ['수하물', f.bag], ['메모', f.note],
       ['편도 가격', `${won(f.price)}${diff ? ` <span class="${diff > 0 ? 'up' : 'down'}">${prev ? prev + ' 대비 ' : ''}${diff > 0 ? '▲' : '▼'} ${won(Math.abs(diff))}</span>` : ''}`, { html: true }]])}</section>`;
 };
 const points = (h, arr, cls) => (Array.isArray(arr) && arr.length ? `<section class="card"><h3>${h}</h3><ul class="pts ${cls}">${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul></section>` : '');
@@ -73,7 +76,7 @@ export const detail = {
     <section class="card pay"><p>1인 <b class="price">${won(p)}</b>${num(rate?.price) != null && rate.type ? ` <small>${esc(rate.type)} 요금</small>` : ''}</p>
       <p>3인 합계 <b>${won(p == null ? null : p * 3)}</b></p><p>현지 체류 <b>${stay > 0 ? esc(fmtDur(stay)) : '시간 확인 필요'}</b></p>
       ${rate?.alt ? `<p class="muted">${esc(rate.alt)}</p>` : ''}</section>
-    ${leg('가는 편', out)}${leg('오는 편', back)}
+    ${leg('가는 편', out, 'out')}${leg('오는 편', back, 'in')}
     ${go.length ? `<section class="card"><h3>예약 사이트</h3><div class="opts">${go.join('')}</div>${F.linkNote ? `<p class="muted">${esc(F.linkNote)}</p>` : ''}</section>` : ''}
     ${points('장점', r?.pros, 'good')}${points('단점', r?.cons, 'warn')}
     <section class="card"><h3>투표한 사람</h3><p class="row">${ms ? `${avatars(ms)} ${esc(names(ms))}` : '<span class="muted">아직 없어요</span>'}</p></section>

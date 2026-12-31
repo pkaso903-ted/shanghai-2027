@@ -55,6 +55,12 @@ export function stayMinutes(out, back) {
   const a = stamp(out?.date, out?.arr, out?.nextDay), b = stamp(back?.date, back?.dep, false);
   return a == null || b == null ? null : b - a;
 }
+// 비행 시간(분): 한국이 상하이보다 1시간 빠르다. 모르는 공항이면 null
+export function flyMinutes(f) {
+  const kr = ['ICN', 'GMP'], cn = ['PVG', 'SHA'], a = stamp(f?.date, f?.dep, false), b = stamp(f?.date, f?.arr, f?.nextDay);
+  const tz = kr.includes(f?.from) && cn.includes(f?.to) ? 60 : cn.includes(f?.from) && kr.includes(f?.to) ? -60 : null;
+  return a == null || b == null || tz == null || b - a + tz <= 0 ? null : b - a + tz;
+}
 export const fmtDur = m => (m == null ? '-' : `${Math.floor(m / 60)}시간${m % 60 ? ' ' + (m % 60) + '분' : ''}`);
 
 // 시간 조건: 가는 편 출발 12:00 이전, 오는 편 한국 도착 13:00~16:00

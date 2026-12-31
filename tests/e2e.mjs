@@ -52,7 +52,7 @@ const audit = (p, w) => p.evaluate(w => {
     const fs = parseFloat(getComputedStyle(el).fontSize);
     if (fs < (el.closest('.badge, .av') ? 13 : 14)) bad.push(`${fs}px "${t.data.trim().slice(0, 20)}"`);
   }
-  for (const e of document.querySelectorAll('.card p.fl')) if (e.scrollWidth > e.clientWidth + 1) { bad.push('항공 줄 넘침 ' + e.innerText); break; }
+  for (const e of document.querySelectorAll('.leg-t, .leg-h, .leg-m, .leg-a')) if (e.scrollWidth > e.clientWidth + 1 || e.offsetHeight > 45) { bad.push('항공 줄 넘침 ' + e.innerText); break; }
   const sw = document.documentElement.scrollWidth;
   if (sw > w) bad.push(`가로 ${sw}px`);
   // body가 넘침을 가리지 않는지: 스스로 가로로 미는 상자 밖에서 화면을 벗어난 요소
@@ -235,6 +235,31 @@ const solo = [
     for (const c of flights.combos) { await go(p, 'flight/' + c.id); await same('#main a[target=_blank]', c.links.map(l => [l.t, l.u])); assert.ok((await main(p)).includes(flights.linkNote));
       assert.ok(await p.locator('#main a[href*="google.com/travel"]').count(), c.id + ' 구글 링크');
       for (const w of [320, 375]) { await p.setViewportSize({ width: w, height: 800 }); assert.deepEqual(await audit(p, w), [], `${c.id} ${w}px`); } }
+    assert.deepEqual(p.errors, []); await ctx.close();
+  }],
+
+  ['(1n) 항공 구간 칸: 색 구분·라벨·항공사·대비, 칸을 눌러도 상세로', async () => {
+    const ctx = await browser.newContext(shell), p = await open(ctx, testTrip(), 'flight');
+    const read = sel => p.locator(sel).evaluateAll(els => {
+      const rgb = c => c.match(/[\d.]+/g).slice(0, 3).map(Number), lum = c => rgb(c).map(v => ((v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+      const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+      const bg = e => { for (; e; e = e.parentElement) { const c = getComputedStyle(e).backgroundColor; if (c !== 'rgba(0, 0, 0, 0)') return c; } };
+      return els.map(e => ({ t: e.innerText, bg: getComputedStyle(e).backgroundColor, bar: getComputedStyle(e).borderLeft, label: getComputedStyle(e.querySelector('.leg-t')).color,
+        low: [...e.querySelectorAll('*')].filter(x => [...x.childNodes].some(n => n.nodeType === 3 && n.data.trim())).map(x => [x.textContent, ratio(getComputedStyle(x).color, bg(x))]).filter(x => x[1] < 4.5) }));
+    });
+    const check = (got, c) => {
+      const fs = ['out', 'in'].map((d, i) => flights.options.B[d].find(f => f.id === [c.outId, c.inId][i]));
+      assert.equal(got.length, 2);
+      got.forEach((g, i) => { for (const x of [['가는 편 3/20 토', '오는 편 3/23 화'][i], fs[i].dep, fs[i].arr, fs[i].airline]) assert.ok(g.t.includes(x), `${c.id} ${x}`); assert.match(g.t, /\d시간/); assert.deepEqual(g.low, [], '대비 4.5:1'); assert.equal(g.bar, `4px solid ${g.label}`); });
+      assert.notEqual(got[0].bg, got[1].bg); assert.notEqual(got[0].label, got[1].label);
+    };
+    const all = await read('.combo .leg');
+    for (const [i, c] of flights.combos.entries()) check(all.slice(i * 2, i * 2 + 2), c);
+    for (const part of ['.leg.out .leg-l', '.leg.in .leg-a']) {
+      await go(p, 'flight'); const b = await p.locator('.combo ' + part).first().boundingBox(); await p.mouse.click(b.x + b.width / 2, b.y + b.height / 2); await p.waitForTimeout(200); assert.match(await hash(p), /^#flight\//, part);
+    }
+    for (const c of flights.combos) { await go(p, 'flight/' + c.id); check(await read('.card.leg'), c); }
+    assert.equal(await p.locator('.pay').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(255, 255, 255)');
     assert.deepEqual(p.errors, []); await ctx.close();
   }],
 
