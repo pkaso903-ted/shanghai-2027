@@ -206,6 +206,36 @@ const solo = [
     assert.deepEqual(p.errors, []); await ctx.close();
   }],
 
+  ['(1m) 바깥 링크: 존재·href·새 탭, 눌러도 상세로 안 넘어감', async () => {
+    const ctx = await browser.newContext(shell), p = await open(ctx, testTrip(), 'hotel'), noRoom = hotels.filter(h => h.available3 === false);
+    await ctx.route(/trip\.com|google\.com/, r => r.fulfill({ body: 'ok', contentType: 'text/html' })); // 실제 사이트는 열지 않는다
+    const same = async (sel, want) => {
+      const got = await p.locator(sel).evaluateAll(els => els.map(e => ({ t: e.textContent.trim(), u: e.getAttribute('href'), ok: e.target === '_blank' && e.relList.contains('noopener') && e.offsetHeight >= 48 })));
+      const key = a => a.map(x => JSON.stringify(x)).sort();
+      assert.ok(want.length); assert.deepEqual(key(got), key(want.map(([t, u]) => ({ t, u, ok: true }))), sel);
+    };
+    // 새 탭만 열리고 우리 화면은 그대로. 좌표로 눌러 카드 전체 링크에 가리지 않는지도 본다
+    const tap = async (loc, url) => {
+      const at = await hash(p); await loc.scrollIntoViewIfNeeded(); const b = await loc.boundingBox();
+      const [q] = await Promise.all([ctx.waitForEvent('page', { timeout: 5000 }), p.mouse.click(b.x + b.width / 2, b.y + b.height / 2)]);
+      await q.waitForURL(url); await q.close(); await p.waitForTimeout(200); assert.equal(await hash(p), at, '상세로 안 넘어감');
+    };
+    await same('.hcard > a.btn', okHotels.map(h => ['트립닷컴에서 보기', h.url]));
+    const card = p.locator('.hcard').nth(2), id = await card.getAttribute('data-hotel'), h = hotels.find(x => x.id === id);
+    await tap(card.locator('a.btn'), h.url);
+    await card.locator('.pic-b p').last().click({ force: true }); await p.waitForTimeout(200); assert.equal(await hash(p), '#hotel/' + id, '카드 본문은 상세로');
+    await same('#bar a.btn', [['트립닷컴에서 자세히 보기', h.url]]); await same('#main a[href*="google.com/maps"]', [['구글 지도에서 보기', h.map_url]]);
+    assert.ok((await main(p)).includes('트립닷컴 3/20~23 · 성인 3명 · 객실 1개 조건으로 열립니다. 가격은 바뀔 수 있어요.'));
+    await go(p, 'hotel'); await p.locator('[data-fold="h:none"] summary').click(); await same('.nr a.btn', noRoom.map(h => ['트립닷컴', h.url]));
+    await tap(p.locator('.nr a.btn').first(), noRoom[0].url); assert.deepEqual(await audit(p, 375), []);
+    await p.setViewportSize({ width: 320, height: 800 }); assert.deepEqual(await audit(p, 320), []); await p.setViewportSize(shell.viewport);
+    await go(p, 'flight'); await same('.combo > a.btn', flights.combos.map(c => [c.links[0].t, c.links[0].u]));
+    await tap(p.locator('.combo > a.btn').first(), /google\.com\/travel/);
+    await p.locator('.combo .combo-p').first().click({ force: true }); await p.waitForTimeout(200); assert.match(await hash(p), /^#flight\//, '카드 본문은 상세로');
+    for (const c of flights.combos) { await go(p, 'flight/' + c.id); await same('#main a[target=_blank]', c.links.map(l => [l.t, l.u])); assert.ok((await main(p)).includes(flights.linkNote)); }
+    assert.deepEqual(p.errors, []); await ctx.close();
+  }],
+
   ['(1g) 직접 고른 항공 조합(왕복 요금·altOutIds) → 투표 → 확정 → 경비·일정 반영, 정산', async () => {
     const ctx = await browser.newContext(shell), p = await open(ctx, testTrip(), 'flights-all');
     await p.click('[data-id=B-out-ICN-0905]'); assert.ok((await p.locator('.seg .on').innerText()).includes('오는 편'), '반대쪽 탭으로');

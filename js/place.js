@@ -27,7 +27,7 @@ export function mapLinks(p) {
   const hasLL = num(p.lat) != null && num(p.lng) != null;
   const amap = hasLL ? `https://uri.amap.com/marker?position=${p.lng},${p.lat}&name=${encodeURIComponent(name)}` : `https://uri.amap.com/search?keyword=${encodeURIComponent(name)}`;
   const g = hasLL ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}` : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.name_en || name)}`;
-  return name ? `${link(amap, '고덕지도', 'btn')} ${link(g, '구글지도', 'btn')}` : '';
+  return name ? `${link(amap, '고덕지도', 'btn')} ${link(p.map_url, '구글 지도에서 보기', 'btn') || link(g, '구글지도', 'btn')}` : '';
 }
 // 로컬 사진 경로만 허용 (photos/...)
 export const localPhoto = f => (typeof f === 'string' && /^[\w./-]+$/.test(f) && !f.includes('..') ? f : '');

@@ -70,6 +70,7 @@ function hotelCard(h, { opt, dec, th }) {
       ${spot ? `<p>${esc(spot)}</p>` : ''}
       <p>${per != null ? `1인 <b class="price">${won(per)}</b>${total != null ? ` <small>3박 총 ${won(total)}</small>` : ''}` : '<span class="muted">가격 없음</span>'}</p>
     </div>
+    ${link(h.url, '트립닷컴에서 보기', 'btn', ic('out', 18))}
   </article>`;
 }
 
@@ -98,7 +99,7 @@ export function view() {
   ${ok.length ? `<p class="cnt">${list.length}곳</p>
   ${pinned ? hotelCard(pinned, ctx) : ''}${list.filter(h => h !== pinned).map(h => hotelCard(h, ctx)).join('')}
   ${list.length ? '' : empty('조건에 맞는 숙소가 없습니다')}` : empty()}
-  ${noRoom.length ? fold(`3인 객실 없는 곳 ${noRoom.length}곳`, noRoom.map(h => `<a class="menu-row" href="${hhref(h.id)}"><span class="one">${esc(hname(h))}</span>${ic('next', 20)}</a>`).join(''), false, 'h:none') : ''}
+  ${noRoom.length ? fold(`3인 객실 없는 곳 ${noRoom.length}곳`, noRoom.map(h => `<div class="nr"><a class="menu-row" href="${hhref(h.id)}"><span class="one">${esc(hname(h))}</span>${ic('next', 20)}</a>${link(h.url, '트립닷컴', 'btn small', ic('out'))}</div>`).join(''), false, 'h:none') : ''}
   ${md(H().checkedAt || H().generated) ? `<p class="note">${md(H().checkedAt || H().generated)} 트립닷컴 조회 · 3명 객실 1개, 3박 기준</p>` : ''}`;
 }
 
@@ -116,7 +117,8 @@ export const detail = {
     <p class="row">${fixed ? badge('확정', 'ok') : ''}${h.rating ? `${ic('star', 18)} 평점 ${esc(h.rating)}` : ''}${num(h.stars) != null ? ` · ${h.stars}성` : ''}</p>
     ${hotelOk(h) ? '' : `<div class="box warn"><b>3인 객실 없음</b><p>${esc(h.availability || '')}</p></div>`}
     ${hotelPer(h, opt) == null ? '' : `<section class="card pay"><p>1인 <b class="price">${won(hotelPer(h, opt))}</b></p>
-      ${total != null ? `<p>3박 총액 <b>${won(total)}</b> ${prevDiff(h, opt)}</p>` : ''}${night != null ? `<p>1박 (방 1개) <b>${won(night)}</b></p>` : ''}</section>`}
+      ${total != null ? `<p>3박 총액 <b>${won(total)}</b> ${prevDiff(h, opt)}</p>` : ''}${night != null ? `<p>1박 (방 1개) <b>${won(night)}</b></p>` : ''}</section>
+      ${safeUrl(h.url) ? '<p class="note pay-n">트립닷컴 3/20~23 · 성인 3명 · 객실 1개 조건으로 열립니다. 가격은 바뀔 수 있어요.</p>' : ''}`}
     <section class="card"><h3>한눈에</h3><div class="tri">${cell('침대', h.beds)}${cell('조식', h.breakfast)}${cell('무료취소', h.free_cancel)}</div></section>
     ${h.pick ? `<div class="box good"><b>추천 이유</b><p>${esc(h.pick)}</p></div>` : ''}
     <section class="card"><h3>위치</h3>
@@ -132,7 +134,7 @@ export const detail = {
   },
   bar() {
     const h = cur();
-    return h ? `${hotelOk(h) ? heart('voteHotel', h.id, tallyMulti(S.doc?.votes?.hotel)[h.id], hname(h)) : ''}${link(h.url, '예약 페이지', 'btn primary grow')}${hotelOk(h) ? sheetBtn('더보기', 'hmore', { id: h.id }) : ''}` : '';
+    return h ? `${hotelOk(h) ? heart('voteHotel', h.id, tallyMulti(S.doc?.votes?.hotel)[h.id], hname(h)) : ''}${link(h.url, '트립닷컴에서 자세히 보기', 'btn primary grow')}${hotelOk(h) ? sheetBtn('더보기', 'hmore', { id: h.id }) : ''}` : '';
   },
 };
 
@@ -198,7 +200,7 @@ export const modal = {
   gallery: m => {
     const h = arrOf(H().hotels).find(x => x.id === m.id);
     return `<div class="row between"><b>${esc(h?.name_ko || '')}</b>${btn('닫기', 'closeModal', {}, 'primary')}</div>
-      ${slider('g-' + m.id, h?.photos)}<p class="gal-empty">사진을 불러오지 못했습니다. 예약 페이지에서 확인해 주세요.</p>`;
+      ${slider('g-' + m.id, h?.photos)}<p class="gal-empty">사진을 불러오지 못했습니다. 트립닷컴에서 확인해 주세요.</p>`;
   },
   hsort: () => optSheet('정렬', SORTS, U().sort, 'hotelSet', 'sort'),
   harea: () => optSheet('지역', [['all', '전체 지역'], ...arrOf(H().areas).map(a => [a.key, a.name])], U().area, 'hotelSet', 'area'),

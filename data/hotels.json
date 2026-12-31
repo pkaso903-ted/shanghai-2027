@@ -234,7 +234,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 211000.0
+   "per_person_krw": 211000.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Mercure%20Shanghai%20Yu%20Garden%20On%20the%20Bund%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h02",
@@ -341,7 +343,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 211900.0
+   "per_person_krw": 211900.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Hotel%20Chalet%20Shanghai%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h03",
@@ -450,7 +454,9 @@
    "own_bed": false,
    "bed_count": 2,
    "per_person_krw": 260100.0,
-   "pick": "와이탄 가장 가까움 (도보 10분)"
+   "pick": "와이탄 가장 가까움 (도보 10분)",
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Atour%20Hotel%20Nanjing%20East%20Road%2C%20Shanghai%20on%20the%20Bund%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h04",
@@ -552,7 +558,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 150900.0
+   "per_person_krw": 150900.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=JI%20Hotel%20%28Shanghai%20The%20Bund%20Jinling%20East%20Road%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h05",
@@ -657,7 +665,9 @@
    "available3": false,
    "own_bed": true,
    "bed_count": 3,
-   "per_person_krw": null
+   "per_person_krw": null,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Meta%20Tree%20Hotel%2C%20People%27s%20Square%2C%20City%20Center%20In%20Shanghai%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h06",
@@ -757,7 +767,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 161600.0
+   "per_person_krw": 161600.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Weiting%20Hotel%20%28Shanghai%20People%27s%20Square%20Subway%20Station%20Changzheng%20Hospital%20Branch%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h07",
@@ -861,7 +873,9 @@
    "own_bed": false,
    "bed_count": 2,
    "per_person_krw": 103100.0,
-   "pick": "최저가권 + 조식 포함 (신톈디 도보 15분)"
+   "pick": "최저가권 + 조식 포함 (신톈디 도보 15분)",
+   "map_url": "https://www.google.com/maps/search/?api=1&query=HanTing%20Hotel%20%28Shanghai%20People%27s%20Square%20Dagu%20Road%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h08",
@@ -965,7 +979,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 276100.0
+   "per_person_krw": 276100.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Park%20Hotel%20Shanghai%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h09",
@@ -1068,7 +1084,9 @@
    "available3": false,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": null
+   "per_person_krw": null,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Atour%20Hotel%20Shanghai%20HuangPu%20Xintiandi%20Metro%20Station%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h10",
@@ -1172,7 +1190,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 200900.0
+   "per_person_krw": 200900.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=IntercityHotel%20Shanghai%20Xizang%20South%20Road%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h11",
@@ -1276,7 +1296,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 134400.0
+   "per_person_krw": 134400.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Orange%20Hotel%20%28Shanghai%20Bund%20South%20Zhongshan%20Road%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h12",
@@ -1382,7 +1404,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 138900.0
+   "per_person_krw": 138900.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Jing%27an%20TRUE%20GO%20Hotel%20%28Shanghai%20Jing%27an%20District/West%20Nanjing%20Road%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h13",
@@ -1488,7 +1512,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 126000.0
+   "per_person_krw": 126000.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=HanTing%20Premium%20Hotel%20%28Shanghai%20Henglong%20Plaza%20Nanjing%20West%20Road%20Subway%20Station%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h14",
@@ -1590,7 +1616,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 194900.0
+   "per_person_krw": 194900.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Campanile%20Hotel%20%28Shanghai%20Jing%27an%20Temple%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h15",
@@ -1691,7 +1719,9 @@
    "available3": false,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": null
+   "per_person_krw": null,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Waiting%20Hotel%20%28Shanghai%20Jing%27An%20Temple%20Beijing%20West%20Road%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h16",
@@ -1797,7 +1827,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 152800.0
+   "per_person_krw": 152800.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Novotel%20Shanghai%20Atlantis%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h17",
@@ -1903,7 +1935,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 279300.0
+   "per_person_krw": 279300.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=JOYA%20Hotel%20Shanghai%20Lujiazui%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h18",
@@ -2009,7 +2043,9 @@
    "available3": true,
    "own_bed": true,
    "bed_count": 4,
-   "per_person_krw": 239900.0
+   "per_person_krw": 239900.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=The%20Eton%20Hotel%20Shanghai%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h19",
@@ -2116,7 +2152,9 @@
    "available3": false,
    "own_bed": true,
    "bed_count": 3,
-   "per_person_krw": null
+   "per_person_krw": null,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Dingshiju%20Crystal%20Hotel%20%28Hongqiao%20Railway%20Station%20National%20Convention%20and%20Exhibition%20Center%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h20",
@@ -2218,7 +2256,9 @@
    "own_bed": false,
    "bed_count": 1,
    "per_person_krw": 530300.0,
-   "availability": "3인 투숙 객실 없음 (퀸 1개 객실만, 엑스트라 베드 문의 필요)"
+   "availability": "3인 투숙 객실 없음 (퀸 1개 객실만, 엑스트라 베드 문의 필요)",
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Grand%20Hyatt%20Shanghai%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h21",
@@ -2320,7 +2360,9 @@
    "own_bed": true,
    "bed_count": 3,
    "per_person_krw": 180100.0,
-   "pick": "셋이 각자 침대 (싱글 3개)"
+   "pick": "셋이 각자 침대 (싱글 3개)",
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Howard%20Johnson%20Huaihai%20Hotel%20Shanghai%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h22",
@@ -2424,7 +2466,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 80600.0
+   "per_person_krw": 80600.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Wassim%20R%20Hotel%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h23",
@@ -2525,7 +2569,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 171900.0
+   "per_person_krw": 171900.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Metropolo%20YMCA%20Hotel%2C%20People%27s%20Square%20Shanghai%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h24",
@@ -2628,7 +2674,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 114200.0
+   "per_person_krw": 114200.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Homeinn%20Plus%20Hotel%20%28Shanghai%20Xintiandi%20Lujiabang%20Road%20Subway%20Station%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h25",
@@ -2735,7 +2783,9 @@
    "own_bed": false,
    "bed_count": 2,
    "per_person_krw": 126500.0,
-   "pick": "위치·가격 균형 (난징동루 도보 4분, 1인 12.7만)"
+   "pick": "위치·가격 균형 (난징동루 도보 4분, 1인 12.7만)",
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Hi%20Inn%20%28Shanghai%20The%20Bund%20East%20Nanjing%20Road%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h26",
@@ -2836,7 +2886,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 141900.0
+   "per_person_krw": 141900.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Fairfield%20by%20Marriott%20Shanghai%20Jing%27an%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h27",
@@ -2939,7 +2991,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 150100.0
+   "per_person_krw": 150100.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=%EC%83%81%ED%95%98%EC%9D%B4%20%ED%94%BC%ED%94%8C%20%EC%8A%A4%ED%80%98%EC%96%B4%20%EB%82%9C%EC%A7%95%20%EB%A1%9C%EB%93%9C%20%ED%8E%98%EB%8D%B0%EC%8A%A4%ED%8A%B8%EB%A6%AC%EC%95%88%20%EC%8A%A4%ED%8A%B8%EB%A6%AC%ED%8A%B8%20%EC%88%8D%29%28Yitel%20Premium%20%28Shanghai%20people%27s%20Square%20Nanjing%20Road%20Pedestrian%20Street%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h28",
@@ -3043,7 +3097,9 @@
    "available3": false,
    "own_bed": false,
    "bed_count": 0,
-   "per_person_krw": null
+   "per_person_krw": null,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=%EC%83%81%ED%95%98%EC%9D%B4%20%EC%9D%B8%EB%AF%BC%EA%B4%91%EC%9E%A5%29%28JI%20Hotel%20%28Shanghai%20People%27s%20Square%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h29",
@@ -3144,7 +3200,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 168700.0
+   "per_person_krw": 168700.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=%EC%83%81%ED%95%98%EC%9D%B4%20%ED%9B%99%EC%B0%A8%EC%98%A4%20%ED%97%88%EB%B8%8C%20%EB%82%B4%EC%85%94%EB%84%90%20%EC%9D%B5%EC%8A%A4%EB%B9%84%EC%85%98%20%EC%84%BC%ED%84%B0%29%28Yun%20He%20Ye%20Bo%20Hotel%20%28Shanghai%20Wuning%20Road%20Global%20Harbor%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h30",
@@ -3247,7 +3305,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 154000.0
+   "per_person_krw": 154000.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Atour%20S%20Hotel%20%28Shanghai%20Hongqiao%20Tianshan%20Road%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h31",
@@ -3350,7 +3410,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 189400.0
+   "per_person_krw": 189400.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Atour%20Light%20Hotel%20People%27s%20Square%20East%20Beijing%20Road%2C%20SHANGHAI%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h32",
@@ -3453,7 +3515,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 165500.0
+   "per_person_krw": 165500.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=%EC%99%80%EC%9D%B4%ED%83%84%20%EC%84%B1%ED%99%A9%EB%AC%98%20%EC%A7%80%EC%A0%90%20%EC%83%81%ED%95%98%EC%9D%B4%29%28Qiyu%20Hotel%20%28Waitan%20City%20God%20Temple%20Branch%20Shanghai%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h33",
@@ -3556,7 +3620,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 101000.0
+   "per_person_krw": 101000.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=%EC%83%81%ED%95%98%EC%9D%B4%20%EC%9D%B8%EB%AF%BC%EA%B4%91%EC%9E%A5%20%EC%B0%BD%EC%A0%95%20%EB%B3%91%EC%9B%90%29%28Lechao%20Hotel%20%28Shanghai%20People%27s%20Square%20Changzheng%20Hospital%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h34",
@@ -3662,7 +3728,9 @@
    "own_bed": false,
    "bed_count": 2,
    "per_person_krw": 198600.0,
-   "pick": "난징동루 보행가 바로 앞 (와이탄 도보 12분)"
+   "pick": "난징동루 보행가 바로 앞 (와이탄 도보 12분)",
+   "map_url": "https://www.google.com/maps/search/?api=1&query=%EC%83%81%ED%95%98%EC%9D%B4%20%EB%82%9C%EC%A7%95%EB%A3%A8%20%EB%B3%B4%ED%96%89%EC%9E%90%20%EA%B1%B0%EB%A6%AC%29%28Homeinn%20Plus%20Hotel%20%28Shanghai%20Nanjing%20Road%20Pedestrian%20Street%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h35",
@@ -3765,7 +3833,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 162000.0
+   "per_person_krw": 162000.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Mercure%20Shanghai%20Lujiazui%20Binjiang%20Center%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h36",
@@ -3869,7 +3939,9 @@
    "available3": false,
    "own_bed": false,
    "bed_count": 0,
-   "per_person_krw": null
+   "per_person_krw": null,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=%EB%82%9C%EC%A7%95%EB%A3%A8%20%EB%B3%B4%ED%96%89%EA%B0%80%20%EC%9D%B8%EB%AF%BC%EA%B4%91%EC%9E%A5%EC%97%AD%29%28Weiting%20R%20Hotel%20%28Nanjing%20Road%20Pedestrian%20Street%20People%27s%20Square%20Station%29%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   },
   {
    "id": "h37",
@@ -3973,7 +4045,9 @@
    "available3": true,
    "own_bed": false,
    "bed_count": 2,
-   "per_person_krw": 353000.0
+   "per_person_krw": 353000.0,
+   "map_url": "https://www.google.com/maps/search/?api=1&query=Shanghai%20the%20Bund%20International%20Architecture%20Complex%20Riverside%20Atour%20Hotel%20Shanghai",
+   "link_label": "트립닷컴에서 보기"
   }
  ],
  "picks_note": "추천 표시는 가격·위치(와이탄·난징동루 도보 거리)·평점·침대 구성을 보고 붙인 참고 표시. 최종 선택은 투표로.",

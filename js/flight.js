@@ -1,5 +1,5 @@
 import { list as arrOf, flightTally, comboPrice, findCombo, md, weekday, outOk, inOk, stayMinutes, fmtDur, won, num, comboFlights, planDateKey, jo } from './calc.js';
-import { S, esc, empty, names, memberName, commentsBox, btn, badge, info, chip, avatars, hashParts, ic } from './ui.js';
+import { S, esc, empty, names, memberName, commentsBox, btn, badge, info, link, chip, avatars, hashParts, ic } from './ui.js';
 import { commit, render } from './app.js';
 import { decide } from './date.js';
 
@@ -21,6 +21,8 @@ const comboHref = key => '#flight/' + encodeURIComponent(recOf(key)?.id || key);
 // 괄호 안 설명은 상세 화면의 시각·장단점과 겹치므로 제목에서 뺀다
 const title = key => { const r = recOf(key); return r?.title ? String(r.title).replace(/\s*\(.*\)\s*$/, '') : comboLabel(key); };
 
+const links = (r, cls) => arrOf(r?.links).map(x => link(x.u, x.t, cls, ic('out'))).filter(Boolean);
+
 const plus = f => (f.nextDay ? '<sup>+1일</sup>' : '');
 const line = (label, f) => `<p class="fl"><span class="fl-l">${label}</span><b>${esc(f.dep)} → ${esc(f.arr)}${plus(f)}</b><span class="fl-a">${esc(ap(f.from))}→${esc(ap(f.to))}</span></p>`;
 const voteBtn = key => { const on = S.doc?.votes?.flight?.[S.me] === key; return btn(on ? '투표 취소' : '이 조합에 투표', 'voteFlight', { key }, 'grow ' + (on ? 'on' : 'primary')); };
@@ -33,6 +35,7 @@ function comboCard(key, t) {
     <div class="combo-h"><a class="ct stretch" href="${comboHref(key)}">${esc(title(key))}</a>${badges.join('')}</div>
     ${line('가는 날', out)}${line('오는 날', back)}
     <p class="combo-p"><span>1인 <b class="price">${won(comboPrice(S.data.flights, out, back))}</b></span>${avatars(t[key])}</p>
+    ${links(r, 'btn')[0] || ''}
   </article>`;
 }
 
@@ -64,13 +67,14 @@ export const detail = {
   view() {
     const key = curKey(), F = S.data.flights;
     if (!key) return empty('없는 조합입니다');
-    const { out, back } = comboFlights(F, key), r = recOf(key), rate = findCombo(F, out, back), p = comboPrice(F, out, back), ms = flightTally(S.doc, F)[key], stay = stayMinutes(out, back);
+    const { out, back } = comboFlights(F, key), r = recOf(key), rate = findCombo(F, out, back), p = comboPrice(F, out, back), ms = flightTally(S.doc, F)[key], stay = stayMinutes(out, back), go = links(r, 'btn');
     return `<h2>${esc(title(key))}</h2>
     <p class="badges">${S.doc?.decided?.flight === key ? badge('확정', 'ok') : ''}${r?.pick ? badge('추천', 'pri') : ''}${(r ? r.meets : outOk(out) && inOk(back)) ? badge('시간 조건 충족', 'ok') : badge('시간 조건 안 맞음', 'warn')}</p>
     <section class="card pay"><p>1인 <b class="price">${won(p)}</b>${num(rate?.price) != null && rate.type ? ` <small>${esc(rate.type)} 요금</small>` : ''}</p>
       <p>3인 합계 <b>${won(p == null ? null : p * 3)}</b></p><p>현지 체류 <b>${stay > 0 ? esc(fmtDur(stay)) : '시간 확인 필요'}</b></p>
       ${rate?.alt ? `<p class="muted">${esc(rate.alt)}</p>` : ''}</section>
     ${leg('가는 편', out)}${leg('오는 편', back)}
+    ${go.length ? `<section class="card"><h3>예약 사이트</h3><div class="opts">${go.join('')}</div>${F.linkNote ? `<p class="muted">${esc(F.linkNote)}</p>` : ''}</section>` : ''}
     ${points('장점', r?.pros, 'good')}${points('단점', r?.cons, 'warn')}
     <section class="card"><h3>투표한 사람</h3><p class="row">${ms ? `${avatars(ms)} ${esc(names(ms))}` : '<span class="muted">아직 없어요</span>'}</p></section>
     <section class="card"><h3>항공 의견 <small>모든 조합 공통</small></h3>${commentsBox('sec:flight')}</section>

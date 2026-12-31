@@ -12,7 +12,7 @@ import * as money from './money.js';
 import * as check from './check.js';
 import * as logsec from './log.js';
 
-export const APP_VERSION = '1.3.0';
+export const APP_VERSION = '1.3.2';
 const TRIP_ID = 'sh27-b2yiwx52n136pjcnoa37';
 S.trip = tripFromQuery(location.search, TRIP_ID);
 const ME_KEY = 'sh27-me-' + S.trip;
@@ -149,7 +149,7 @@ const editing = () => {
   return a && a.closest('#main, #modal') && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && a.type !== 'checkbox' && a.type !== 'radio';
 };
 // 다시 그려도 키보드 포커스를 같은 버튼·링크로 돌려놓는다
-const focusKey = e => (e?.matches?.('[data-act], a[href]') ? JSON.stringify([e.getAttribute('href'), { ...e.dataset }, e.closest('#top, #main, #bar, #nav, #modal')?.id]) : null);
+const focusKey = e => (e?.matches?.('[data-act], a[href]') ? JSON.stringify([e.getAttribute('href'), { ...e.dataset }, e.closest('#top, #main, #bar, #nav, #modal')?.id, e.closest('.card')?.querySelector('.stretch')?.getAttribute('href')]) : null);
 const refocus = key => key && document.activeElement === document.body && [...document.querySelectorAll('[data-act], a[href]')].find(e => focusKey(e) === key)?.focus({ preventScroll: true });
 let opener = null; // 선택창을 연 버튼
 // 누르고 있는 동안 다시 그리면 그 클릭이 사라지므로 손을 뗀 뒤로 미룬다
