@@ -38,6 +38,7 @@ const ROUTES = {
   check: { mod: check, title: '준비물 체크리스트', back: 'home' },
   log: { mod: logsec, title: '변경 기록', back: 'home' },
   date: { mod: datesec, title: '날짜 정보', back: 'home' },
+  install: { mod: home.install, title: '홈 화면에 추가', back: 'home' },
   credits: { mod: logsec.credits, title: '사진 출처', back: 'home' },
 };
 const TABS = [['home', '홈', 'home'], ['flight', '항공', 'plane'], ['hotel', '숙소', 'bed'], ['places', '여행지', 'compass'], ['plan', '일정', 'calendar']];

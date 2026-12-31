@@ -10,6 +10,9 @@ const step = (n, href, title, state, text) => `<a class="step ${state}" href="#$
   <span class="step-t"><b>${title}</b><span class="step-s">${esc(text)}</span></span>${ic('next', 20)}</a>`;
 const menu = (href, title, sub = '') => `<a class="menu-row" href="#${href}"><b>${title}</b><span>${esc(sub)}</span>${ic('next', 20)}</a>`;
 
+// 홈 화면 아이콘으로 열었는지 (navigator.standalone은 아이폰)
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
 // 내가 할 일 한 가지: [문구, 버튼, 주소]
 function todo(d, dec, placed) {
   const liked = Object.values(d.likes || {}).some(l => l?.[S.me]);
@@ -52,9 +55,22 @@ export function view() {
   </section>
   <a class="card cost" href="#money"><span>1인 예상 경비</span><b class="big">${won(e.per)}</b><span class="more">자세히 ${ic('next', 18)}</span></a>
   <section class="card menus">
-    ${menu('money', '경비·정산')}${menu('check', '준비물 체크리스트', p.all ? `${p.pct}%` : '')}${menu('log', '변경 기록')}${menu('date', '날짜 정보')}
+    ${menu('money', '경비·정산')}${menu('check', '준비물 체크리스트', p.all ? `${p.pct}%` : '')}${menu('log', '변경 기록')}${menu('date', '날짜 정보')}${standalone() ? '' : menu('install', '홈 화면에 추가하는 법')}
   </section>
   <section class="card"><h3>최근 변경</h3>
     ${S.log.items.slice(0, 3).map(l => logLine(l, false)).join('') || '<p class="muted">아직 변경이 없습니다.</p>'}</section>
   <p class="note">지금 접속 중: ${online.length ? esc(online.map(memberName).join(', ')) : '없음'} · <a href="#credits">사진 출처</a></p>`;
 }
+
+export const install = {
+  view: () => `<p class="top-note">홈 화면에 추가하면 주소창 없이 앱처럼 열립니다. 카카오톡 안에서 열었다면 먼저 사파리나 크롬으로 다시 열어 주세요.</p>
+  <div class="card"><h3>아이폰 (사파리)</h3><ol>
+    <li>공유 버튼(네모에서 위로 나가는 화살표)을 누릅니다. 안 보이면 점 세 개 버튼 안에 있습니다.</li>
+    <li>목록을 내려 "홈 화면에 추가"를 누릅니다.</li>
+    <li>오른쪽 위 "추가"를 누릅니다.</li></ol></div>
+  <div class="card"><h3>안드로이드 (크롬)</h3><ol>
+    <li>오른쪽 위 점 세 개 메뉴를 누릅니다.</li>
+    <li>"홈 화면에 추가"를 누릅니다.</li>
+    <li>"설치" 또는 "추가"를 누릅니다.</li></ol></div>
+  <p class="note">아이콘으로 처음 열면 이름을 다시 골라야 할 수 있습니다. 투표와 일정은 그대로 이어집니다. 인터넷 연결은 필요합니다.</p>`,
+};

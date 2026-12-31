@@ -34,7 +34,7 @@ try {
     return hs[0].id;
   });
   const jobs = [['01-home', 'home'], ['02-flight', 'flight'], ['03-flight-detail', 'flight/c1'], ['04-hotel', 'hotel'], ['05-hotel-detail', 'hotel/' + hotel], ['06-places', 'places'], ['07-place-detail', 'place/s01'], ['08-plan', 'plan'],
-    ['09-flights-all', 'flights-all'], ['10-hotel-compare', 'hotel-compare'], ['11-hotel-areas', 'hotel-areas'], ['12-area', 'area/bund'], ['13-money', 'money'], ['14-check', 'check'], ['15-log', 'log'], ['16-date', 'date'], ['17-place-add', 'place-add'],
+    ['09-flights-all', 'flights-all'], ['10-hotel-compare', 'hotel-compare'], ['11-hotel-areas', 'hotel-areas'], ['12-area', 'area/bund'], ['13-money', 'money'], ['14-check', 'check'], ['15-log', 'log'], ['16-date', 'date'], ['17-place-add', 'place-add'], ['20-install', 'install'],
     ['18-plan-sheet', 'plan', '.blk .tl-b'], ['19-hotel-sort', 'hotel', '[data-sheet=hsort]']];
   await Promise.all([0, 1, 2, 3].map(async () => {
     const page = await ctx.newPage();

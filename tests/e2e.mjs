@@ -83,7 +83,8 @@ const solo = [
     const ctx = await browser.newContext({ ...shell, viewport: { width: w, height: 800 } }), p = await open(ctx, testTrip());
     const n = sel => p.locator(sel).count();
     for (const [h, check] of Object.entries({
-      home: async t => t.includes('1인 예상 경비') && /D[-+]\S/.test(t) && t.includes('3/20(토) ~ 3/23(화)') && await n('.step') === 4 && await n('.menus .menu-row') === 4,
+      home: async t => t.includes('1인 예상 경비') && /D[-+]\S/.test(t) && t.includes('3/20(토) ~ 3/23(화)') && await n('.step') === 4 && await n('.menus .menu-row') === 5 && (await p.locator('.menus .menu-row').last().innerText()).includes('홈 화면에 추가하는 법'),
+      install: t => t.includes('아이폰 (사파리)') && t.includes('안드로이드 (크롬)'),
       date: t => t.includes('여행 날짜 확정') && t.includes('3/20(토)'),
       flight: async t => await n('.combo') === flights.combos.length && t.includes('416,000원'),
       'flight/c1': t => t.includes('1,248,000원') && t.includes('위탁수하물') && t.includes('장점') && t.includes('같은 요금'),
@@ -300,6 +301,33 @@ const solo = [
     await openBlk(); await memo.fill('버림'); answer = true; await p.evaluate(() => history.back()); await p.waitForTimeout(300); assert.ok(!(await isOpen())); assert.equal(await hash(p), '#plan');
     await openBlk(); assert.equal(await memo.inputValue(), '', '버린 내용은 안 남음'); await memo.fill('저장'); const n = asked.length; await p.click('.sheet [type=submit]'); await seen(p, () => document.querySelector('.blk').innerText.includes('저장')); assert.equal(asked.length, n, '저장은 안 물음');
     assert.deepEqual(p.errors, []); await ctx.close();
+  }],
+
+  ['(1l) 홈 화면 앱: manifest·아이콘, 안전 영역, 링크 복사, 안내 줄 숨김', async () => {
+    const m = await (await fetch(BASE + 'manifest.webmanifest')).json(), html = await (await fetch(BASE)).text();
+    assert.deepEqual([m.name, m.short_name, m.start_url, m.scope, m.display], ['2027 상하이 3박4일', '상하이 여행', './', './', 'standalone']);
+    const size = async src => { const b = Buffer.from(await (await fetch(BASE + src)).arrayBuffer()); assert.equal(b.toString('latin1', 1, 4), 'PNG', src); return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`; };
+    for (const i of m.icons) assert.equal(await size(i.src), i.sizes, i.src);
+    assert.deepEqual(m.icons.map(i => i.sizes + (i.purpose || '')), ['192x192', '512x512', '192x192maskable', '512x512maskable']);
+    assert.equal(await size(html.match(/rel="apple-touch-icon"[^>]*href="([^"]+)/)[1]), '180x180');
+    for (const x of ['web-app-capable', 'web-app-status-bar-style', 'web-app-title']) assert.ok(html.includes('apple-mobile-' + x), x);
+    for (const mode of ['ios', 'android']) {
+      const ctx = await browser.newContext({ ...shell, permissions: ['clipboard-read', 'clipboard-write'] });
+      await ctx.addInitScript(mode => {
+        if (mode === 'ios') Object.defineProperty(navigator, 'standalone', { value: true });
+        else { const mm = window.matchMedia.bind(window); window.matchMedia = q => (q.includes('display-mode: standalone') ? { matches: true } : mm(q)); }
+      }, mode);
+      const trip = testTrip(), p = await open(ctx, trip);
+      assert.equal(await p.locator('.menus .menu-row').count(), 4); assert.ok(!(await main(p)).includes('홈 화면에 추가'), mode);
+      await (await ctx.newCDPSession(p)).send('Emulation.setSafeAreaInsetsOverride', { insets: { top: 47, bottom: 34 } });
+      await p.waitForFunction(() => document.querySelector('#top').offsetHeight === 103);
+      assert.ok(await p.evaluate(() => document.querySelector('#top h1').getBoundingClientRect().top >= 47), '제목이 상태 표시줄 아래');
+      await go(p, 'plan'); await p.click('[data-act=share]'); await seen(p, () => document.querySelector('#toast').textContent.includes('복사'));
+      assert.equal(await p.evaluate(() => navigator.clipboard.readText()), `${BASE}?trip=${trip}`);
+      await p.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error('막힘')); }); await p.click('[data-act=share]');
+      assert.equal(await p.locator('#shareInput').inputValue(), `${BASE}?trip=${trip}`, '복사가 막히면 주소를 보여 줌');
+      assert.deepEqual(p.errors, []); await ctx.close();
+    }
   }],
 ];
 
