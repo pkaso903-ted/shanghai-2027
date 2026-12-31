@@ -208,7 +208,7 @@ const solo = [
 
   ['(1m) 바깥 링크: 존재·href·새 탭, 눌러도 상세로 안 넘어감', async () => {
     const ctx = await browser.newContext(shell), p = await open(ctx, testTrip(), 'hotel'), noRoom = hotels.filter(h => h.available3 === false);
-    await ctx.route(/trip\.com|google\.com/, r => r.fulfill({ body: 'ok', contentType: 'text/html' })); // 실제 사이트는 열지 않는다
+    await ctx.route(/trip\.com|google\.com|skyscanner\.co\.kr|flight\.naver\.com/, r => r.fulfill({ body: 'ok', contentType: 'text/html' })); // 실제 사이트는 열지 않는다
     const same = async (sel, want) => {
       const got = await p.locator(sel).evaluateAll(els => els.map(e => ({ t: e.textContent.trim(), u: e.getAttribute('href'), ok: e.target === '_blank' && e.relList.contains('noopener') && e.offsetHeight >= 48 })));
       const key = a => a.map(x => JSON.stringify(x)).sort();
@@ -230,9 +230,11 @@ const solo = [
     await tap(p.locator('.nr a.btn').first(), noRoom[0].url); assert.deepEqual(await audit(p, 375), []);
     await p.setViewportSize({ width: 320, height: 800 }); assert.deepEqual(await audit(p, 320), []); await p.setViewportSize(shell.viewport);
     await go(p, 'flight'); await same('.combo > a.btn', flights.combos.map(c => [c.links[0].t, c.links[0].u]));
-    await tap(p.locator('.combo > a.btn').first(), /google\.com\/travel/);
+    await tap(p.locator('.combo > a.btn').first(), u => u.href === new URL(flights.combos[0].links[0].u).href);
     await p.locator('.combo .combo-p').first().click({ force: true }); await p.waitForTimeout(200); assert.match(await hash(p), /^#flight\//, '카드 본문은 상세로');
-    for (const c of flights.combos) { await go(p, 'flight/' + c.id); await same('#main a[target=_blank]', c.links.map(l => [l.t, l.u])); assert.ok((await main(p)).includes(flights.linkNote)); }
+    for (const c of flights.combos) { await go(p, 'flight/' + c.id); await same('#main a[target=_blank]', c.links.map(l => [l.t, l.u])); assert.ok((await main(p)).includes(flights.linkNote));
+      assert.ok(await p.locator('#main a[href*="google.com/travel"]').count(), c.id + ' 구글 링크');
+      for (const w of [320, 375]) { await p.setViewportSize({ width: w, height: 800 }); assert.deepEqual(await audit(p, w), [], `${c.id} ${w}px`); } }
     assert.deepEqual(p.errors, []); await ctx.close();
   }],
 

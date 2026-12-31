@@ -35,6 +35,14 @@
    ],
    "links": [
     {
+     "t": "스카이스캐너에서 보기",
+     "u": "https://www.skyscanner.co.kr/transport/flights/icn/pvg/270320/270323/?adultsv2=3&cabinclass=economy&rtn=1&stops=!oneStop,!twoPlusStops&departure-times=475-700,650-710"
+    },
+    {
+     "t": "네이버 항공권에서 보기",
+     "u": "https://flight.naver.com/flights/international/ICN-PVG-20270320/PVG-ICN-20270323?adult=3&isDirect=true&fareType=Y"
+    },
+    {
      "t": "구글 항공권에서 왕복 보기",
      "u": "https://www.google.com/travel/flights?hl=ko&curr=KRW&q=Flights%20to%20PVG%20from%20ICN%20on%202027-03-20%20through%202027-03-23%20nonstop"
     }
@@ -57,6 +65,22 @@
    ],
    "meets": false,
    "links": [
+    {
+     "t": "가는 편 스카이스캐너",
+     "u": "https://www.skyscanner.co.kr/transport/flights/icn/pvg/270320/?adultsv2=3&cabinclass=economy&rtn=0&stops=!oneStop,!twoPlusStops&departure-times=475-535"
+    },
+    {
+     "t": "오는 편 스카이스캐너",
+     "u": "https://www.skyscanner.co.kr/transport/flights/pvg/icn/270323/?adultsv2=3&cabinclass=economy&rtn=0&stops=!oneStop,!twoPlusStops&departure-times=800-860"
+    },
+    {
+     "t": "가는 편 네이버 항공권",
+     "u": "https://flight.naver.com/flights/international/ICN-PVG-20270320?adult=3&isDirect=true&fareType=Y"
+    },
+    {
+     "t": "오는 편 네이버 항공권",
+     "u": "https://flight.naver.com/flights/international/PVG-ICN-20270323?adult=3&isDirect=true&fareType=Y"
+    },
     {
      "t": "가는 편 구글 항공권",
      "u": "https://www.google.com/travel/flights?hl=ko&curr=KRW&q=Flights%20to%20PVG%20from%20ICN%20on%202027-03-20%20one%20way%20nonstop"
@@ -85,6 +109,14 @@
    "meets": false,
    "links": [
     {
+     "t": "스카이스캐너에서 보기",
+     "u": "https://www.skyscanner.co.kr/transport/flights/icn/pvg/270320/270323/?adultsv2=3&cabinclass=economy&rtn=1&stops=!oneStop,!twoPlusStops&departure-times=725-785,450-510"
+    },
+    {
+     "t": "네이버 항공권에서 보기",
+     "u": "https://flight.naver.com/flights/international/ICN-PVG-20270320/PVG-ICN-20270323?adult=3&isDirect=true&fareType=Y"
+    },
+    {
      "t": "구글 항공권에서 왕복 보기",
      "u": "https://www.google.com/travel/flights?hl=ko&curr=KRW&q=Flights%20to%20PVG%20from%20ICN%20on%202027-03-20%20through%202027-03-23%20nonstop"
     }
@@ -108,6 +140,14 @@
    "meets": false,
    "links": [
     {
+     "t": "스카이스캐너에서 보기",
+     "u": "https://www.skyscanner.co.kr/transport/flights/icn/pvg/270320/270323/?adultsv2=3&cabinclass=economy&rtn=1&stops=!oneStop,!twoPlusStops&departure-times=1380-1439,90-150"
+    },
+    {
+     "t": "네이버 항공권에서 보기",
+     "u": "https://flight.naver.com/flights/international/ICN-PVG-20270320/PVG-ICN-20270323?adult=3&isDirect=true&fareType=Y"
+    },
+    {
      "t": "구글 항공권에서 왕복 보기",
      "u": "https://www.google.com/travel/flights?hl=ko&curr=KRW&q=Flights%20to%20PVG%20from%20ICN%20on%202027-03-20%20through%202027-03-23%20nonstop"
     }
@@ -129,6 +169,14 @@
    ],
    "meets": true,
    "links": [
+    {
+     "t": "스카이스캐너에서 보기",
+     "u": "https://www.skyscanner.co.kr/transport/flights/gmp/sha/270320/270323/?adultsv2=3&cabinclass=economy&rtn=1&stops=!oneStop,!twoPlusStops&departure-times=475-535,625-685"
+    },
+    {
+     "t": "네이버 항공권에서 보기",
+     "u": "https://flight.naver.com/flights/international/GMP-SHA-20270320/SHA-GMP-20270323?adult=3&isDirect=true&fareType=Y"
+    },
     {
      "t": "구글 항공권에서 왕복 보기",
      "u": "https://www.google.com/travel/flights?hl=ko&curr=KRW&q=Flights%20to%20SHA%20from%20GMP%20on%202027-03-20%20through%202027-03-23%20nonstop"
@@ -807,5 +855,5 @@
    ]
   }
  },
- "linkNote": "구글 항공권에서 해당 날짜 직항 목록이 열립니다. 같은 시각 편을 골라 항공사·여행사 예약 사이트로 넘어가면 됩니다."
+ "linkNote": "스카이스캐너는 이 조합의 날짜·성인 3명·직항·출발 시간대로 걸러진 목록이 열립니다. 네이버·구글은 그날 직항 전체가 열립니다. 가격은 바뀔 수 있어요."
 }
