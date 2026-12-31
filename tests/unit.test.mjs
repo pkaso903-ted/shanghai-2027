@@ -30,10 +30,10 @@ test('정산: 나누어 떨어지지 않는 금액', () => {
   assert.ok(Math.abs(sum - 66667) <= 1, String(sum));
 });
 test('투표 집계·확정 날짜', () => {
-  assert.equal(C.planDateKey({}), 'A');
-  assert.equal(C.planDateKey({ votes: { date: { m1: 'A', m2: 'B' } } }), 'A');
-  assert.equal(C.planDateKey({ votes: { date: { m1: 'B', m2: 'B', m3: 'A' } } }), 'B');
-  assert.equal(C.planDateKey({ votes: { date: { m1: 'B', m2: 'B' } }, decided: { date: 'A' } }), 'A');
+  assert.equal(C.planDateKey({ fixed: { key: 'B' }, options: { A: {}, B: {} } }, { fixedOption: 'A' }), 'B', 'fixed 우선');
+  assert.equal(C.planDateKey(null, { fixedOption: 'B' }), 'B');
+  assert.equal(C.planDateKey({ options: { A: {}, B: {} } }), 'A', '옛 자료는 첫 번째 안');
+  assert.equal(C.planDateKey(null, null), 'B');
   assert.deepEqual(C.tallyMulti({ m1: ['h1', 'h2'], m2: ['h2'], m3: 'bad' }), { h1: ['m1'], h2: ['m1', 'm2'] });
   assert.equal(C.leader({ x: ['m1'], y: ['m1', 'm2'] }), 'y');
 });
@@ -71,9 +71,40 @@ test('경비 추정: 데이터 없을 때도 동작', () => {
   assert.equal(e.flight, null); assert.equal(e.hotel, null);
   assert.equal(e.per, 70000 * 4 + 60000 + 50000);
   const F = { options: { A: { out: [{ id: 'o1', dep: '13:00', price: 100 }, { id: 'o2', dep: '09:00', price: 200 }], in: [{ id: 'i1', arr: '15:00', price: 50 }] } } };
-  assert.equal(C.estimate({}, F, { hotels: [{ id: 'h', priceA_krw: 300 }] }).flight, 250, '시간 조건 충족 편 우선');
-  assert.equal(C.estimate({ votes: { flight: { m1: 'A|o1|i1' } } }, F, null).flight, 150);
-  assert.equal(C.estimate({ decided: { hotel: 'h' } }, F, { hotels: [{ id: 'h', priceA_krw: 300 }, { id: 'g', priceA_krw: 900 }] }).hotel, 100);
+  const D = { fixed: { key: 'A' } };
+  assert.equal(C.estimate({}, F, { hotels: [{ id: 'h', priceA_krw: 300 }] }, D).flight, 250, '시간 조건 충족 편 우선');
+  assert.equal(C.estimate({ votes: { flight: { m1: 'A|o1|i1' } } }, F, null, D).flight, 150);
+  assert.equal(C.estimate({ decided: { hotel: 'h' } }, F, { hotels: [{ id: 'h', priceA_krw: 300 }, { id: 'g', priceA_krw: 900 }] }, D).hotel, 100);
+});
+test('항공가: 추천 조합과 같은 두 편이면 그 요금, 아니면 편도 합', () => {
+  const o1 = { id: 'o1', dep: '09:00', price: 260 }, o2 = { id: 'o2', dep: '09:30', price: 250 }, i1 = { id: 'i1', arr: '15:00', price: 190 }, i2 = { id: 'i2', arr: '20:00', price: null };
+  const F = { fixedOption: 'B', options: { B: { out: [o1, o2], in: [i1, i2] } }, combos: [null, { outId: 'o1', inId: 'i1', price: 400 }, { outId: 'o2', inId: 'i1', price: null }] };
+  assert.equal(C.comboPrice(F, o1, i1), 400);
+  assert.equal(C.comboPrice(F, o2, i1), 440, '조합 가격이 없으면 편도 합');
+  assert.equal(C.comboPrice(F, o1, i2), null, '모르는 가격은 0원으로 치지 않음');
+  assert.equal(C.comboPrice({ ...F, combos: undefined }, o1, i1), 450);
+  const alt = { ...F, combos: [{ outId: 'o1', altOutIds: ['o2'], inId: 'i1', price: 400 }] };
+  assert.equal(C.comboPrice(alt, o2, i1), 400, 'altOutIds도 같은 요금');
+  assert.equal(C.comboPrice(alt, o2, { id: 'i9', price: 10 }), 260, '오는 편이 다르면 편도 합');
+  assert.equal(C.estimate({ decided: { flight: 'B|o2|i1' } }, alt, null, { fixed: { key: 'B' } }).flight, 400);
+  assert.equal(C.comboPrice({ ...alt, combos: [...alt.combos, { outId: 'o2', inId: 'i1', price: 390 }] }, o2, i1), 390, 'outId가 맞는 조합 우선');
+  assert.equal(C.comboPrice({ ...alt, combos: [{ outId: 'o1', altOutIds: 'o2', inId: 'i1', price: 400 }] }, o2, i1), 440, '배열이 아니면 무시');
+  assert.equal(C.md('2026-11-27'), '11/27'); assert.equal(C.md(undefined), '');
+  const D = { fixed: { key: 'B' } };
+  assert.equal(C.estimate({}, F, null, D).flight, 400, '기본값도 왕복 할인까지 따져 최저');
+  assert.equal(C.estimate({ votes: { flight: { m1: 'B|o2|i1' } } }, F, null, D).flight, 440);
+  assert.equal(C.estimate({ votes: { flight: { m1: 'B|o2|i1' } }, decided: { flight: 'B|o1|i1' } }, F, null, D).flight, 400);
+  const old = { votes: { flight: { m1: 'A|x|y', m2: 'A|x|y', m3: 'B|o2|i1' } }, decided: { flight: 'A|x|y', date: 'A' } };
+  assert.deepEqual(C.flightTally(old, F), { 'B|o2|i1': ['m3'] }, '없어진 A안 조합은 집계 제외');
+  assert.equal(C.estimate(old, F, null, D).flight, 440);
+});
+test('숙소 경비: 3인 객실 없는 곳 제외', () => {
+  const H = { hotels: [{ id: 'a', priceB_krw: 300 }, { id: 'b', priceB_krw: 1000, per_person_krw: 330, available3: true }, { id: 'c', priceB_krw: 9000, available3: false }] };
+  const D = { fixed: { key: 'B' } };
+  assert.equal(C.estimate({}, null, H, D).hotel, 215);
+  assert.equal(C.estimate({ decided: { hotel: 'b' } }, null, H, D).hotel, 330);
+  assert.equal(C.estimate({ decided: { hotel: 'c' } }, null, H, D).hotel, 215);
+  assert.match(C.estimate({ decided: { hotel: 'c' } }, null, H, D).hotelNote, /확정 숙소는 3인 가격 없음/);
 });
 test('일정 연산: 서버 최신 값에 재적용', () => {
   const base = { d1: [{ k: 'a', pid: 'p1' }, { k: 'b', pid: 'p2' }], d2: [{ k: 'c', pid: 'p3' }] };

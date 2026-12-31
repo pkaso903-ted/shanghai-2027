@@ -33,12 +33,10 @@ export function leader(t, order = []) {
   return best;
 }
 
-// 날짜안: 확정 > 득표 많은 쪽 > A
-export function planDateKey(doc) {
-  const d = doc?.decided?.date;
-  if (d === 'A' || d === 'B') return d;
-  const t = tally(doc?.votes?.date);
-  return (t.B?.length || 0) > (t.A?.length || 0) ? 'B' : 'A';
+// 날짜안 키: 확정(fixed) > 항공 자료의 fixedOption > 첫 번째 안. Firestore의 votes.date·decided.date는 쓰지 않는다
+export function planDateKey(dateCompare, flights) {
+  const k = dateCompare?.fixed?.key ?? flights?.fixedOption ?? Object.keys(dateCompare?.options || {})[0];
+  return typeof k === 'string' && k ? k : 'B';
 }
 
 export const toMin = hhmm => {
@@ -73,38 +71,50 @@ export function comboFlights(flights, s) {
   const out = list(o?.out).find(f => f.id === outId), back = list(o?.in).find(f => f.id === inId);
   return out && back ? { opt, out, back } : null;
 }
-// 최저가 조합: 시간 조건 충족 편 우선, 없으면 전체 최저
+// 두 편에 맞는 추천 조합(combos): 가는 편이 outId인 것 우선, 없으면 같은 요금인 altOutIds에 있는 것
+export function findCombo(flights, out, back) {
+  const cs = list(flights?.combos).filter(c => c.inId === back?.id);
+  return cs.find(c => c.outId === out?.id) || cs.find(c => Array.isArray(c.altOutIds) && c.altOutIds.includes(out?.id));
+}
+// 1인 항공가: 추천 조합(altOutIds 포함)에 맞으면 그 요금(왕복 할인), 아니면 편도 두 편 합. 모르는 가격이 있으면 null
+export function comboPrice(flights, out, back) {
+  const p = num(findCombo(flights, out, back)?.price);
+  if (p != null) return p;
+  return num(out?.price) != null && num(back?.price) != null ? out.price + back.price : null;
+}
+// 항공 투표 집계: 지금 자료에 없는 조합(예전 A안 등)은 뺀다
+export const flightTally = (doc, flights) => Object.fromEntries(Object.entries(tally(doc?.votes?.flight)).filter(([k]) => comboFlights(flights, k)));
+// 최저가 조합: 시간 조건을 더 많이 지키는 쪽 우선, 그다음 1인 항공가
 export function cheapestCombo(flights, opt) {
   const o = flights?.options?.[opt];
-  const min = (arr, ok) => {
-    const ps = list(arr).filter(f => num(f.price) != null).sort((a, b) => a.price - b.price);
-    return ps.find(ok) || ps[0];
-  };
-  const out = min(o?.out, outOk), back = min(o?.in, inOk);
-  return out && back ? { opt, out, back } : null;
+  let best = null;
+  for (const out of list(o?.out)) for (const back of list(o?.in)) {
+    const price = comboPrice(flights, out, back), ok = outOk(out) + inOk(back);
+    if (price != null && (!best || ok > best.ok || (ok === best.ok && price < best.price))) best = { opt, out, back, ok, price };
+  }
+  return best && { opt, out: best.out, back: best.back };
 }
 
+// 숙소: 3인 객실 없음(available3=false)만 제외, 필드가 없는 옛 자료는 후보로 본다
+export const hotelOk = h => h?.available3 !== false;
+export const hotelTotal = (h, opt) => num(h?.[`price${opt}_krw`]);
+export const hotelPer = (h, opt) => num(h?.per_person_krw) ?? (hotelTotal(h, opt) != null ? hotelTotal(h, opt) / 3 : null);
+
 // 경비 추정 (1인)
-export function estimate(doc, flights, hotels) {
-  const opt = planDateKey(doc);
+export function estimate(doc, flights, hotels, dateCompare) {
+  const opt = planDateKey(dateCompare, flights);
   const b = { foodPerDayKrw: 70000, localTransportKrw: 60000, etcKrw: 50000, ...(doc?.budget || {}) };
   let combo = comboFlights(flights, doc?.decided?.flight), flightNote = '확정 조합';
-  if (!combo) {
-    const lead = leader(tally(doc?.votes?.flight));
-    combo = lead && comboFlights(flights, lead);
-    flightNote = '최다 득표 조합';
-  }
+  if (!combo) { combo = comboFlights(flights, leader(flightTally(doc, flights))); flightNote = '최다 득표 조합'; }
   if (!combo) { combo = cheapestCombo(flights, opt); flightNote = '최저가 조합'; }
-  const flight = combo ? (num(combo.out.price) || 0) + (num(combo.back.price) || 0) : null;
+  const flight = combo ? comboPrice(flights, combo.out, combo.back) : null;
 
-  const hl = list(hotels?.hotels);
-  const total = h => num(h?.['price' + opt + '_krw']);
-  let hotel = null, hotelNote = '';
-  const dh = hl.find(h => h.id === doc?.decided?.hotel);
-  if (dh && total(dh) != null) { hotel = total(dh) / 3; hotelNote = '확정 숙소 총액 / 3'; }
-  else {
-    const ps = hl.map(total).filter(v => v != null);
-    if (ps.length) { hotel = ps.reduce((a, c) => a + c, 0) / ps.length / 3; hotelNote = `후보 ${ps.length}곳 평균 / 3`; }
+  const hl = list(hotels?.hotels).filter(hotelOk);
+  let hotel = hotelPer(hl.find(h => h.id === doc?.decided?.hotel), opt), hotelNote = '확정 숙소 1인당 (3박)';
+  if (hotel == null) {
+    const ps = hl.map(h => hotelPer(h, opt)).filter(v => v != null);
+    hotel = ps.length ? ps.reduce((a, c) => a + c, 0) / ps.length : null;
+    hotelNote = ps.length ? `${doc?.decided?.hotel ? '확정 숙소는 3인 가격 없음 · ' : ''}후보 ${ps.length}곳 1인당 평균 (3박)` : '';
   }
   const food = (num(b.foodPerDayKrw) || 0) * 4, trans = num(b.localTransportKrw) || 0, etc = num(b.etcKrw) || 0;
   const per = (flight || 0) + (hotel || 0) + food + trans + etc;
@@ -159,6 +169,7 @@ export function addDays(iso, n) {
   d.setUTCDate(d.getUTCDate() + n);
   return d.toISOString().slice(0, 10);
 }
+export const md = iso => (/^\d{4}-\d{2}-\d{2}$/.test(iso || '') ? `${+iso.slice(5, 7)}/${+iso.slice(8, 10)}` : '');
 export const weekday = iso => WD[new Date(iso + 'T00:00:00Z').getUTCDay()] || '';
 
 // closed 문자열에 해당 요일이 있는지 ("월요일 휴관", "월·화 휴무", "Mon")

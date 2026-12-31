@@ -1,6 +1,8 @@
 {
- "generated": "2026-11-27",
- "note": "가격은 트립닷컴 검색 목록의 최저가 객실 기준. 예약 시 객실 조건(침대·조식·취소규정) 재확인 필요. 지역 간 이동 시간은 대략치.",
+ "generated": "2026-12-31",
+ "checkedAt": "2026-12-31",
+ "note": "가격은 트립닷컴 3/20(토)~3/23(화) 3박, 성인 3명·객실 1개 최저가(세금 포함, 2026-12-31 조회). 이동 시간은 직선거리로 계산한 대략치라 실제와 5~10분 차이 날 수 있음.",
+ "photoNote": "숙소 사진은 트립닷컴 서버 이미지를 그대로 표시(복사 저장 안 함). 사진이 안 뜨면 예약 링크에서 확인.",
  "areas": [
   {
    "key": "bund",
@@ -18,7 +20,7 @@
    "metro": "2·10호선 난징동루역, 10호선 예원역",
    "to_pvg": "택시 약 45~60분(약 160~200위안) / 2호선 직통 약 70~80분 / 자기부상+2호선 약 50분",
    "to_hongqiao": "2호선 직통 약 35~40분 / 택시 약 30~40분",
-   "price_level": "중상 (3인 3박 약 46~77만원대, 트립닷컴 기준)",
+   "price_level": "3인 3박 37.9~105.9만원 (1인 12.6~35.3만, 후보 9곳, 트립닷컴 12/31)",
    "best_for": "야경·와이탄 중심, 첫 방문"
   },
   {
@@ -36,7 +38,7 @@
    "metro": "1·2·8호선 인민광장역",
    "to_pvg": "2호선 직통 약 70분 / 택시 약 45~60분",
    "to_hongqiao": "2호선 직통 약 30~35분",
-   "price_level": "중 (3인 3박 약 34~84만원, 저가 체인 다수)",
+   "price_level": "3인 3박 30.3~82.8만원 (1인 10.1~27.6만, 후보 6곳, 트립닷컴 12/31)",
    "best_for": "교통 최우선·가성비, 당일치기 병행"
   },
   {
@@ -55,7 +57,7 @@
    "metro": "10·13호선 신톈디역, 1호선 황피난루/산시난루역",
    "to_pvg": "택시 약 45~60분 / 지하철 환승 약 75분",
    "to_hongqiao": "10호선 직통 약 35~40분",
-   "price_level": "중상~상 (3인 3박 약 43~78만원)",
+   "price_level": "3인 3박 34.3~60.3만원 (1인 11.4~20.1만, 후보 4곳, 트립닷컴 12/31)",
    "best_for": "맛집·바·분위기"
   },
   {
@@ -73,7 +75,7 @@
    "metro": "2·7·14호선 징안쓰역, 2·12·13호선 난징시루역",
    "to_pvg": "2호선 직통 약 75분 / 택시 약 50~60분",
    "to_hongqiao": "2호선 직통 약 25~30분 (훙차오 접근 가장 좋은 시내권)",
-   "price_level": "중 (3인 3박 약 23~68만원)",
+   "price_level": "3인 3박 37.8~58.5만원 (1인 12.6~19.5만, 후보 4곳, 트립닷컴 12/31)",
    "best_for": "쇼핑·미식 + 훙차오 당일치기"
   },
   {
@@ -92,7 +94,7 @@
    "metro": "2호선 루자쭈이역, 2·4·6·9호선 세기대도역",
    "to_pvg": "2호선 약 50~60분 / 택시 약 35~45분 / 자기부상+2호선 약 35분",
    "to_hongqiao": "2호선 직통 약 50~55분",
-   "price_level": "중상~최상 (3인 3박 약 48~85만원, 리츠칼튼 등은 수백만원)",
+   "price_level": "3인 3박 24.2~83.8만원 (1인 8.1~27.9만, 후보 5곳, 트립닷컴 12/31)",
    "best_for": "전망·야경 호텔, 공항 접근"
   },
   {
@@ -110,8 +112,25 @@
    "metro": "2·10·17호선 훙차오화처잔역",
    "to_pvg": "2호선 약 90분 / 택시 약 60분 이상",
    "to_hongqiao": "도보",
-   "price_level": "저 (3인 3박 약 24만원)",
+   "price_level": "3인 객실 조회 안 됨 (12/31)",
    "best_for": "당일치기 전날 1박용 (3박 전부는 비추천)"
+  },
+  {
+   "key": "west",
+   "name": "창닝·푸퉈 (시내 서쪽)",
+   "pros": [
+    "평점 높은 신축 체인이 많고 같은 등급 대비 저렴",
+    "훙차오역·훙차오공항과 시내 중간"
+   ],
+   "cons": [
+    "와이탄·난징동루까지 지하철 30~40분",
+    "걸어서 갈 관광지·야경 없음"
+   ],
+   "metro": "2호선 웨이닝루·러우산관루역, 3·4·11·14호선 차오양루역 일대",
+   "to_pvg": "택시 약 60~70분 / 2호선 약 90분",
+   "to_hongqiao": "2호선 약 20~30분 / 택시 약 25분",
+   "price_level": "3인 3박 46.2~50.6만원 (1인 15.4~16.9만, 후보 2곳, 트립닷컴 12/31)",
+   "best_for": "근교 당일치기 비중이 클 때"
   }
  ],
  "hotels": [
@@ -120,23 +139,21 @@
    "area": "bund",
    "name_ko": "머큐어 상하이 위가든 온 더 번드",
    "name_en": "Mercure Shanghai Yu Garden On the Bund",
-   "name_zh": null,
+   "name_zh": "上海外滩豫园美居酒店",
    "stars": null,
-   "rating": "9.6/10 (Trip.com, 10,895)",
+   "rating": "9.6/10 (Trip.com, 11,041)",
    "room": "패밀리룸 (화면 투영+소형 냉장고+스마트 화장실+스마트 게스트 컨트롤) (퀸침대 1개 & 싱글 침대 1개)",
    "max_occupancy_shown": 3,
-   "priceA_krw": 627058,
-   "priceB_krw": 593408,
-   "nightA_krw": 209019,
-   "nightB_krw": 197803,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": 633077,
+   "nightB_krw": 211026,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "예원·와이탄 남쪽, 10호선 예원역/위위안 인근(트립닷컴 위치 태그: 난징루 보행가 부근)",
    "lat": 31.222015,
    "lng": 121.488913,
    "note": "평점·리뷰 수 모두 최상위권, 야경 태그. 3인 패밀리룸(퀸1+싱글1).",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=429722&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=429722&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "No. 789 Fuxing East Road, near Henan South Road, 황푸구, 200010 상하이, 중국",
-   "beds": "큰 침대 1 + 싱글 1 (2명은 한 침대)",
+   "beds": "퀸 1 + 싱글 1 (2명은 한 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/200s1e000001f2q4e86C8_R_960_660_R5_D.jpg",
@@ -164,30 +181,81 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "패밀리룸 · 퀸침대 1개 + 싱글 침대 1개"
+   "room_short": "패밀리룸 · 퀸침대 1개 + 싱글 침대 1개",
+   "priceB_prev_krw": 593408,
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 2.0
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 1.9
+    },
+    "yuyuan": {
+     "how": "도보",
+     "m": 11,
+     "km": 0.7
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 15,
+     "km": 1.4
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 25,
+     "km": 4.1
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 18,
+     "km": 2.2
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 54,
+     "km": 16.2
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 53,
+     "km": 31.6
+    }
+   },
+   "access_note": "예원 도보 11분 · 신톈디 지하철·택시 15분 · 난징동루 지하철·택시 17분",
+   "good_for": [
+    "관광"
+   ],
+   "free_cancel": "3/17 23:00 전 무료 취소",
+   "breakfast": "불포함 (1인 15,634원 추가)",
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 211000.0
   },
   {
    "id": "h02",
    "area": "bund",
    "name_ko": "호텔 샬레 상하이",
    "name_en": "Hotel Chalet Shanghai",
-   "name_zh": null,
+   "name_zh": "上海古象杉丽酒店",
    "stars": null,
-   "rating": "9.5/10 (Trip.com, 15,618)",
+   "rating": "9.4/10 (Trip.com, 15,965)",
    "room": "원더풀 패밀리 룸 (퀸침대 1개 & 싱글 침대 1개)",
    "max_occupancy_shown": 3,
-   "priceA_krw": 665918,
-   "priceB_krw": 641682,
-   "nightA_krw": 221973,
-   "nightB_krw": 213894,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": 635591,
+   "nightB_krw": 211864,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "난징동루 보행가~인민광장 사이(2·10호선 난징동루역권)",
    "lat": 31.234216,
    "lng": 121.47976,
    "note": "리뷰 1.5만 건 9.5. 3인 패밀리룸, 무료취소 특가(40% 할인 표시).",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=72926277&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=72926277&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "No. 558 Hankou Road, 황푸구, 상하이, 중국",
-   "beds": "큰 침대 1 + 싱글 1 (2명은 한 침대)",
+   "beds": "퀸 1 + 싱글 1 (2명은 한 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/0205u120008jdki160C1F_R_960_660_R5_D.jpg",
@@ -219,30 +287,82 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "원더풀 패밀리 룸 · 퀸침대 1개 + 싱글 침대 1개"
+   "room_short": "원더풀 패밀리 룸 · 퀸침대 1개 + 싱글 침대 1개",
+   "priceB_prev_krw": 641682,
+   "access": {
+    "bund": {
+     "how": "도보",
+     "m": 20,
+     "km": 1.2
+    },
+    "nanjingE": {
+     "how": "도보",
+     "m": 7,
+     "km": 0.4
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 15,
+     "km": 1.4
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 16,
+     "km": 1.7
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 22,
+     "km": 3.4
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 2.0
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 53,
+     "km": 15.7
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 55,
+     "km": 32.8
+    }
+   },
+   "access_note": "난징동루 도보 7분 · 와이탄 도보 20분 · 예원 지하철·택시 15분",
+   "good_for": [
+    "관광",
+    "쇼핑"
+   ],
+   "free_cancel": "3/20 12:00 전 무료 취소",
+   "breakfast": "불포함 (1인 7,617원 추가)",
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 211900.0
   },
   {
    "id": "h03",
    "area": "bund",
    "name_ko": "아투어 호텔 난징동루 온 더 번드",
    "name_en": "Atour Hotel Nanjing East Road, Shanghai on the Bund",
-   "name_zh": null,
+   "name_zh": "上海外滩南京东路亚朵酒店",
    "stars": null,
-   "rating": "9.5/10 (Trip.com, 10,090)",
-   "room": "슈페리어 패밀리룸 (싱글 침대 1개 & 퀸침대 1개)",
+   "rating": "9.5/10 (Trip.com, 10,397)",
+   "room": "이그제큐티브룸 침대 2개 (싱글 침대 1개 & 퀸침대 1개)",
    "max_occupancy_shown": 3,
-   "priceA_krw": 737424,
-   "priceB_krw": 712581,
-   "nightA_krw": 245808,
-   "nightB_krw": 237527,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": 780412,
+   "nightB_krw": 260137,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "와이탄 도보권(2·10호선 난징동루역권)",
    "lat": 31.234528,
    "lng": 121.488317,
-   "note": "와이탄 접근 최상, 조식 포함 요금. 3인 패밀리룸.",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=444194&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "note": "와이탄 가장 가까운 편(도보 10분). 3인 이그제큐티브 패밀리룸.",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=444194&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "No. 105-1 Fuzhou Road, 황푸구, 200002 상하이, 중국",
-   "beds": "큰 침대 1 + 싱글 1 (2명은 한 침대)",
+   "beds": "싱글 1 + 퀸 1 (2명은 한 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/1mc6512000tjy0tznD7D5_R_960_660_R5_D.jpg",
@@ -274,30 +394,84 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "슈페리어 패밀리룸 · 싱글 침대 1개 + 퀸침대 1개"
+   "room_short": "이그제큐티브룸 침대 2개 · 싱글 침대 1개 + 퀸침대 1개",
+   "priceB_prev_krw": 712581,
+   "access": {
+    "bund": {
+     "how": "도보",
+     "m": 10,
+     "km": 0.6
+    },
+    "nanjingE": {
+     "how": "도보",
+     "m": 13,
+     "km": 0.7
+    },
+    "yuyuan": {
+     "how": "도보",
+     "m": 15,
+     "km": 0.9
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 2.1
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 25,
+     "km": 4.2
+    },
+    "lujiazui": {
+     "how": "도보",
+     "m": 21,
+     "km": 1.2
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 55,
+     "km": 16.5
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 54,
+     "km": 32.0
+    }
+   },
+   "access_note": "와이탄 도보 10분 · 난징동루 도보 13분 · 예원 도보 15분",
+   "good_for": [
+    "관광",
+    "쇼핑",
+    "야경"
+   ],
+   "free_cancel": "3/20 12:00 전 무료 취소",
+   "breakfast": "불포함 (1인 9,621원 추가)",
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 260100.0,
+   "pick": "와이탄 가장 가까움 (도보 10분)"
   },
   {
    "id": "h04",
    "area": "bund",
    "name_ko": "JI 호텔 상하이 와이탄 진링둥루",
    "name_en": "JI Hotel (Shanghai The Bund Jinling East Road)",
-   "name_zh": null,
+   "name_zh": "全季酒店(上海外滩金陵东路店)",
    "stars": null,
    "rating": "8.9/10 (Trip.com, 8,675)",
    "room": "패밀리룸 (싱글 침대 1개 & 더블 침대 1개)",
    "max_occupancy_shown": 3,
-   "priceA_krw": 521426,
-   "priceB_krw": 462174,
-   "nightA_krw": 173809,
-   "nightB_krw": 154058,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": 452754,
+   "nightB_krw": 150918,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "와이탄 남쪽 진링둥루(10호선 위위안/난징동루역권)",
    "lat": 31.229226,
    "lng": 121.487342,
-   "note": "이 지역 가성비 옵션(8.9). 조식 포함 3인 패밀리룸, B일정이 약 6만원 저렴.",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=18431318&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "note": "이 지역 가성비 옵션(8.9).",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=18431318&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "No. 33 Henan South Road, 황푸구, 상하이, 중국",
-   "beds": "큰 침대 1 + 싱글 1 (2명은 한 침대)",
+   "beds": "싱글 1 + 더블 1 (2명은 한 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/1mc6d12000t8j7a69D27E_R_960_660_R5_D.jpg",
@@ -325,30 +499,81 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "패밀리룸 · 싱글 침대 1개 + 더블 침대 1개"
+   "room_short": "패밀리룸 · 싱글 침대 1개 + 더블 침대 1개",
+   "priceB_prev_krw": 462174,
+   "access": {
+    "bund": {
+     "how": "도보",
+     "m": 21,
+     "km": 1.2
+    },
+    "nanjingE": {
+     "how": "도보",
+     "m": 19,
+     "km": 1.1
+    },
+    "yuyuan": {
+     "how": "도보",
+     "m": 9,
+     "km": 0.5
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 16,
+     "km": 1.6
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 24,
+     "km": 4.0
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 16,
+     "km": 1.7
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 54,
+     "km": 16.2
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 54,
+     "km": 32.0
+    }
+   },
+   "access_note": "예원 도보 9분 · 난징동루 도보 19분 · 와이탄 도보 21분",
+   "good_for": [
+    "관광"
+   ],
+   "free_cancel": "3/17 23:00 전 무료 취소",
+   "breakfast": "조식 2인 포함",
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 150900.0
   },
   {
    "id": "h05",
    "area": "people",
    "name_ko": "24K 인터내셔널(메타트리) 호텔 피플스퀘어",
    "name_en": "Meta Tree Hotel, People's Square, City Center In Shanghai",
-   "name_zh": null,
+   "name_zh": "美利居酒店(上海城市中心人民广场店)",
    "stars": null,
-   "rating": "9.5/10 (Trip.com, 8,492)",
+   "rating": "9.4/10 (Trip.com, 8,689)",
    "room": "비즈니스 트리플룸 (싱글 침대 3개)",
    "max_occupancy_shown": 3,
-   "priceA_krw": 441991,
-   "priceB_krw": 424358,
-   "nightA_krw": 147330,
-   "nightB_krw": 141453,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": null,
+   "nightB_krw": null,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "인민광장역(1·2·8호선) 도보권",
    "lat": 31.227232,
    "lng": 121.468242,
    "note": "싱글침대 3개 트리플룸 → 남자 3명에게 가장 적합. 가성비 우수.",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=431900&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=431900&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "No. 20, Lane 155, Weihai Road, 황푸구, 200003 상하이, 중국",
-   "beds": "3명 각자 침대",
+   "beds": "싱글 3 (각자 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/1mc2612000n5ruq4rBC28_R_960_660_R5_D.jpg",
@@ -380,30 +605,80 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "비즈니스 트리플룸 · 싱글 침대 3개"
+   "room_short": "비즈니스 트리플룸 · 싱글 침대 3개",
+   "priceB_prev_krw": 424358,
+   "availability": "3인 객실 목록에 없음(2026-12-31 조회, 2인실만 표시). 예약 링크에서 재확인 필요",
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 19,
+     "km": 2.5
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 16,
+     "km": 1.7
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 18,
+     "km": 2.3
+    },
+    "xintiandi": {
+     "how": "도보",
+     "m": 18,
+     "km": 1.1
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 18,
+     "km": 2.2
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 22,
+     "km": 3.3
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 49,
+     "km": 14.4
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 56,
+     "km": 33.6
+    }
+   },
+   "access_note": "신톈디 도보 18분 · 난징동루 지하철·택시 16분 · 징안사 지하철·택시 18분",
+   "good_for": [],
+   "free_cancel": null,
+   "breakfast": null,
+   "available3": false,
+   "own_bed": true,
+   "bed_count": 3,
+   "per_person_krw": null
   },
   {
    "id": "h06",
    "area": "people",
    "name_ko": "웨이팅 호텔 피플스퀘어 창정병원점",
    "name_en": "Weiting Hotel (Shanghai People's Square Subway Station Changzheng Hospital Branch)",
-   "name_zh": null,
+   "name_zh": "唯庭酒店(上海人民广场地铁站长征医院店)",
    "stars": null,
-   "rating": "9.5/10 (Trip.com, 4,051)",
+   "rating": "9.5/10 (Trip.com, 4,065)",
    "room": "스마트하고 럭셔리한 패밀리룸 (TV 스크린 미러링 + 미니냉장고 + 스마트 게스트 컨트롤) (더블 침대 1개 & 싱글 침대 1개)",
    "max_occupancy_shown": 3,
-   "priceA_krw": 539979,
-   "priceB_krw": 539979,
-   "nightA_krw": 179993,
-   "nightB_krw": 179993,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": 484656,
+   "nightB_krw": 161552,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "인민광장 지하철역 인근",
    "lat": 31.234416,
    "lng": 121.468718,
-   "note": "3인 패밀리룸(더블1+싱글1), A·B 동일가.",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=99970094&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "note": "3인 패밀리룸(더블1+싱글1)",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=99970094&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "No. 180 Xinchang Road, 황푸구, 상하이, 중국",
-   "beds": "큰 침대 1 + 싱글 1 (2명은 한 침대)",
+   "beds": "더블 1 + 싱글 1 (2명은 한 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/1mc2k12000u1kdgd2CE21_R_960_660_R5_D.jpg",
@@ -431,30 +706,79 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "스마트하고 럭셔리한 패밀리룸 · 더블 침대 1개 + 싱글 침대 1개"
+   "room_short": "스마트하고 럭셔리한 패밀리룸 · 더블 침대 1개 + 싱글 침대 1개",
+   "priceB_prev_krw": 539979,
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 18,
+     "km": 2.1
+    },
+    "nanjingE": {
+     "how": "도보",
+     "m": 22,
+     "km": 1.3
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 18,
+     "km": 2.4
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 16,
+     "km": 1.8
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 19,
+     "km": 2.5
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 21,
+     "km": 3.0
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 50,
+     "km": 14.7
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 56,
+     "km": 33.8
+    }
+   },
+   "access_note": "난징동루 도보 22분 · 신톈디 지하철·택시 16분 · 와이탄 지하철·택시 18분",
+   "good_for": [],
+   "free_cancel": "3/20 18:00 전 무료 취소",
+   "breakfast": "불포함 (1인 7,617원 추가)",
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 161600.0
   },
   {
    "id": "h07",
    "area": "people",
    "name_ko": "한팅 호텔 런민광창 다구루",
    "name_en": "HanTing Hotel (Shanghai People's Square Dagu Road)",
-   "name_zh": null,
+   "name_zh": "汉庭酒店(上海人民广场大沽路店)",
    "stars": null,
-   "rating": "9.2/10 (Trip.com, 906)",
+   "rating": "9.2/10 (Trip.com, 1,008)",
    "room": "가족룸 (스마트 프로젝션) (더블 침대 1개 & 싱글 침대 1개)",
    "max_occupancy_shown": 3,
-   "priceA_krw": 341035,
-   "priceB_krw": 315797,
-   "nightA_krw": 113678,
-   "nightB_krw": 105266,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": 309360,
+   "nightB_krw": 103120,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "인민광장 남서쪽 다구루(인민광장/다스제역권)",
    "lat": 31.226448,
    "lng": 121.470096,
-   "note": "저가 체인, 3인 가족룸. B가 약 2.5만원 저렴.",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=5073118&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "note": "저가 체인, 3인 가족룸.",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=5073118&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "No. 178 Chongqing North Road, 황푸구, 200003 상하이, 중국",
-   "beds": "큰 침대 1 + 싱글 1 (2명은 한 침대)",
+   "beds": "더블 1 + 싱글 1 (2명은 한 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/1mc1712000rqm2rof8DFC_R_960_660_R5_D.jpg",
@@ -482,30 +806,83 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "가족룸 · 더블 침대 1개 + 싱글 침대 1개"
+   "room_short": "가족룸 · 더블 침대 1개 + 싱글 침대 1개",
+   "priceB_prev_krw": 315797,
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 19,
+     "km": 2.4
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 16,
+     "km": 1.6
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 2.1
+    },
+    "xintiandi": {
+     "how": "도보",
+     "m": 15,
+     "km": 0.9
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 18,
+     "km": 2.3
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 21,
+     "km": 3.2
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 50,
+     "km": 14.6
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 56,
+     "km": 33.4
+    }
+   },
+   "access_note": "신톈디 도보 15분 · 난징동루 지하철·택시 16분 · 예원 지하철·택시 17분",
+   "good_for": [
+    "쇼핑",
+    "가성비"
+   ],
+   "free_cancel": "3/17 23:00 전 무료 취소",
+   "breakfast": "조식 포함",
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 103100.0,
+   "pick": "최저가권 + 조식 포함 (신톈디 도보 15분)"
   },
   {
    "id": "h08",
    "area": "people",
    "name_ko": "진장 파크 호텔(파크 호텔 상하이)",
    "name_en": "Park Hotel Shanghai",
-   "name_zh": null,
+   "name_zh": "上海国际饭店",
    "stars": null,
-   "rating": "9.4/10 (Trip.com, 6,338)",
+   "rating": "9.4/10 (Trip.com, 6,413)",
    "room": "패밀리 환영 디럭스룸 더블침대 (킹침대 1개 & 싱글 침대 1개)",
    "max_occupancy_shown": 3,
-   "priceA_krw": 836193,
-   "priceB_krw": 836193,
-   "nightA_krw": 278731,
-   "nightB_krw": 278731,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": 828255,
+   "nightB_krw": 276085,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "난징시루, 인민광장 맞은편(인민광장역 도보권)",
    "lat": 31.233458,
    "lng": 121.471732,
-   "note": "1934년 역사 건물, 3인 패밀리 디럭스(킹1+싱글1). A·B 동일가.",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=387233&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "note": "1934년 역사 건물, 3인 패밀리 디럭스(킹1+싱글1).",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=387233&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "No. 170 Nanjing West Road, 황푸구, 200003 상하이, 중국",
-   "beds": "큰 침대 1 + 싱글 1 (2명은 한 침대)",
+   "beds": "킹 1 + 싱글 1 (2명은 한 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/1mc1v12000ftqiy7wF576_R_960_660_R5_D.jpg",
@@ -537,30 +914,79 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "패밀리 환영 디럭스룸 더블침대 · 킹침대 1개 + 싱글 침대 1개"
+   "room_short": "패밀리 환영 디럭스룸 더블침대 · 킹침대 1개 + 싱글 침대 1개",
+   "priceB_prev_krw": 836193,
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 1.9
+    },
+    "nanjingE": {
+     "how": "도보",
+     "m": 18,
+     "km": 1.0
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 2.1
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 16,
+     "km": 1.6
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 20,
+     "km": 2.7
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 20,
+     "km": 2.8
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 51,
+     "km": 14.9
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 56,
+     "km": 33.5
+    }
+   },
+   "access_note": "난징동루 도보 18분 · 신톈디 지하철·택시 16분 · 와이탄 지하철·택시 17분",
+   "good_for": [],
+   "free_cancel": "3/19 18:00 전 무료 취소",
+   "breakfast": "불포함 (1인 25,656원 추가)",
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 276100.0
   },
   {
    "id": "h09",
    "area": "xintiandi",
    "name_ko": "아투어 호텔 상하이 신톈디 메트로 스테이션",
    "name_en": "Atour Hotel Shanghai HuangPu Xintiandi Metro Station",
-   "name_zh": null,
+   "name_zh": "上海黄浦新天地地铁站亚朵酒店",
    "stars": null,
-   "rating": "9.5/10 (Trip.com, 3,631)",
+   "rating": "9.5/10 (Trip.com, 3,658)",
    "room": "지무 패밀리 트윈룸 (미니 냉장고, 지능형 객실 제어, 화면 캐스팅 및 아투어 딥슬립 필로우 프로) (더블 침대 1개 & 싱글 침대 1개)",
    "max_occupancy_shown": 3,
-   "priceA_krw": 784563,
-   "priceB_krw": 784563,
-   "nightA_krw": 261521,
-   "nightB_krw": 261521,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": null,
+   "nightB_krw": null,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "신톈디역(10·13호선) 인근",
    "lat": 31.214932,
    "lng": 121.476748,
-   "note": "신톈디 중심 3인 패밀리트윈(더블1+싱글1). A·B 동일가.",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=114516981&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "note": "신톈디 중심 3인 패밀리트윈(더블1+싱글1).",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=114516981&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "Building 7, No. 199 Hefei Road, 황푸구, 상하이, 중국",
-   "beds": "큰 침대 1 + 싱글 1 (2명은 한 침대)",
+   "beds": "더블 1 + 싱글 1 (2명은 한 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/0203412000cknfnzxDE67_R_960_660_R5_D.jpg",
@@ -588,30 +1014,82 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "지무 패밀리 트윈룸 · 더블 침대 1개 + 싱글 침대 1개"
+   "room_short": "지무 패밀리 트윈룸 · 더블 침대 1개 + 싱글 침대 1개",
+   "priceB_prev_krw": 784563,
+   "availability": "3인 객실 목록에 없음(2026-12-31 조회, 2인실만 표시). 예약 링크에서 재확인 필요",
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 21,
+     "km": 3.0
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 19,
+     "km": 2.5
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 2.0
+    },
+    "xintiandi": {
+     "how": "도보",
+     "m": 9,
+     "km": 0.5
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 21,
+     "km": 3.1
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 22,
+     "km": 3.5
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 51,
+     "km": 14.9
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 54,
+     "km": 32.5
+    }
+   },
+   "access_note": "신톈디 도보 9분 · 예원 지하철·택시 17분 · 난징동루 지하철·택시 19분",
+   "good_for": [
+    "쇼핑"
+   ],
+   "free_cancel": null,
+   "breakfast": null,
+   "available3": false,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": null
   },
   {
    "id": "h10",
    "area": "xintiandi",
    "name_ko": "인터시티호텔 상하이 시짱난루",
    "name_en": "IntercityHotel Shanghai Xizang South Road",
-   "name_zh": null,
+   "name_zh": "城际上海西藏南路酒店",
    "stars": null,
-   "rating": "9.7/10 (Trip.com, 2,444)",
+   "rating": "9.7/10 (Trip.com, 2,546)",
    "room": "인터시티 패밀리룸 (퀸침대 1개 & 싱글 침대 1개)",
    "max_occupancy_shown": 3,
-   "priceA_krw": 625374,
-   "priceB_krw": 615279,
-   "nightA_krw": 208458,
-   "nightB_krw": 205093,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": 602740,
+   "nightB_krw": 200913,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "시짱난루(신톈디 동쪽, 8·9호선 루자방루/다스제역권)",
    "lat": 31.20697,
    "lng": 121.488464,
    "note": "평점 9.7. 3인 인터시티 패밀리룸(퀸1+싱글1).",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=123687773&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=123687773&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "No. 198 Xietu East Road, 황푸구, 상하이, 중국",
-   "beds": "큰 침대 1 + 싱글 1 (2명은 한 침대)",
+   "beds": "퀸 1 + 싱글 1 (2명은 한 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/1mc6k12000gwwsjrkEF46_R_960_660_R5_D.jpg",
@@ -643,30 +1121,79 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "인터시티 패밀리룸 · 퀸침대 1개 + 싱글 침대 1개"
+   "room_short": "인터시티 패밀리룸 · 퀸침대 1개 + 싱글 침대 1개",
+   "priceB_prev_krw": 615279,
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 23,
+     "km": 3.6
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 22,
+     "km": 3.5
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 18,
+     "km": 2.3
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 1.9
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 26,
+     "km": 4.4
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 23,
+     "km": 3.8
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 53,
+     "km": 15.9
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 53,
+     "km": 31.2
+    }
+   },
+   "access_note": "신톈디 지하철·택시 17분 · 예원 지하철·택시 18분 · 난징동루 지하철·택시 22분",
+   "good_for": [],
+   "free_cancel": "3/17 23:00 전 무료 취소",
+   "breakfast": "불포함 (1인 15,634원 추가)",
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 200900.0
   },
   {
    "id": "h11",
    "area": "xintiandi",
    "name_ko": "오렌지 호텔 상하이 번드 사우스 중산로",
    "name_en": "Orange Hotel (Shanghai Bund South Zhongshan Road)",
-   "name_zh": null,
+   "name_zh": "桔子酒店(上海外滩中山南路店)",
    "stars": null,
-   "rating": "9.6/10 (Trip.com, 4,765)",
+   "rating": "9.6/10 (Trip.com, 4,701)",
    "room": "디럭스 패밀리룸 (퀸침대 1개 & 싱글 침대 1개)",
    "max_occupancy_shown": 3,
-   "priceA_krw": 428524,
-   "priceB_krw": 411699,
-   "nightA_krw": 142841,
-   "nightB_krw": 137233,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": 403307,
+   "nightB_krw": 134436,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "남부 와이탄 중산남로(4호선 난푸다차오역 인근), 신톈디·예원 사이",
    "lat": 31.212689,
    "lng": 121.500098,
    "note": "9.6 가성비. 엄밀히 신톈디보다 남부 와이탄 쪽.",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=83740608&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=83740608&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "No. 118 Nancang Street, 황푸구, 상하이, 중국",
-   "beds": "큰 침대 1 + 싱글 1 (2명은 한 침대)",
+   "beds": "퀸 1 + 싱글 1 (2명은 한 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/0200e120009965n4k395D_R_960_660_R5_D.jpg",
@@ -698,30 +1225,79 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "디럭스 패밀리룸 · 퀸침대 1개 + 싱글 침대 1개"
+   "room_short": "디럭스 패밀리룸 · 퀸침대 1개 + 싱글 침대 1개",
+   "priceB_prev_krw": 411699,
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 21,
+     "km": 3.1
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 22,
+     "km": 3.3
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 16,
+     "km": 1.8
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 19,
+     "km": 2.5
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 29,
+     "km": 5.3
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 21,
+     "km": 3.0
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 56,
+     "km": 17.1
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 51,
+     "km": 30.3
+    }
+   },
+   "access_note": "예원 지하철·택시 16분 · 신톈디 지하철·택시 19분 · 루자쭈이 지하철·택시 21분",
+   "good_for": [],
+   "free_cancel": "3/17 23:00 전 무료 취소",
+   "breakfast": "불포함 (1인 9,621원 추가)",
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 134400.0
   },
   {
    "id": "h12",
    "area": "jingan",
    "name_ko": "징안 트루 고 호텔",
    "name_en": "Jing'an TRUE GO Hotel (Shanghai Jing'an District/West Nanjing Road)",
-   "name_zh": null,
+   "name_zh": "静安·秋果酒店(上海静安寺南京西路店)",
    "stars": null,
-   "rating": "9.6/10 (Trip.com, 4,171)",
+   "rating": "9.6/10 (Trip.com, 4,107)",
    "room": "심플 패밀리룸 (더블 침대 1개 & 싱글 침대 1개)",
    "max_occupancy_shown": 3,
-   "priceA_krw": 468357,
-   "priceB_krw": 452920,
-   "nightA_krw": 156119,
-   "nightB_krw": 150973,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": 416563,
+   "nightB_krw": 138854,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "징안 케리센터 인근(2·7호선 징안쓰역권)",
    "lat": 31.227733,
    "lng": 121.451376,
    "note": "평점 9.6, 3인 심플 패밀리룸.",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=114579024&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=114579024&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "No. 123 Nanyang Road, 징안구, 상하이, 중국",
-   "beds": "큰 침대 1 + 싱글 1 (2명은 한 침대)",
+   "beds": "더블 1 + 싱글 1 (2명은 한 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/1mc4b12000cp5p3bkA59F_R_960_660_R5_D.jpg",
@@ -753,30 +1329,81 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "심플 패밀리룸 · 더블 침대 1개 + 싱글 침대 1개"
+   "room_short": "심플 패밀리룸 · 더블 침대 1개 + 싱글 침대 1개",
+   "priceB_prev_krw": 452920,
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 24,
+     "km": 3.9
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 21,
+     "km": 3.1
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 24,
+     "km": 3.9
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 19,
+     "km": 2.4
+    },
+    "jingan": {
+     "how": "도보",
+     "m": 12,
+     "km": 0.7
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 27,
+     "km": 4.8
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 46,
+     "km": 12.9
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 58,
+     "km": 35.2
+    }
+   },
+   "access_note": "징안사 도보 12분 · 신톈디 지하철·택시 19분 · 난징동루 지하철·택시 21분",
+   "good_for": [
+    "쇼핑"
+   ],
+   "free_cancel": "3/19 12:00 전 무료 취소",
+   "breakfast": "불포함",
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 138900.0
   },
   {
    "id": "h13",
    "area": "jingan",
    "name_ko": "한팅 프리미엄 호텔 상하이 난징시루",
    "name_en": "HanTing Premium Hotel (Shanghai Henglong Plaza Nanjing West Road Subway Station)",
-   "name_zh": null,
+   "name_zh": "汉庭优佳酒店(上海恒隆广场南京西路地铁站店)",
    "stars": null,
-   "rating": "9.3/10 (Trip.com, 3,181)",
+   "rating": "9.2/10 (Trip.com, 3,261)",
    "room": "패밀리룸 (퀸침대 1개 & 싱글 침대 1개)",
    "max_occupancy_shown": 3,
-   "priceA_krw": 352813,
-   "priceB_krw": 327576,
-   "nightA_krw": 117604,
-   "nightB_krw": 109192,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": 378081,
+   "nightB_krw": 126027,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "난징시루역(2·12·13호선) 인근",
    "lat": 31.233078,
    "lng": 121.456154,
-   "note": "가성비 3인 패밀리룸, B가 약 2.5만원 저렴.",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=1487246&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "note": "",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=1487246&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "Tower B, No. 1051 Xinzha Road, 징안구, 200042 상하이, 중국",
-   "beds": "큰 침대 1 + 싱글 1 (2명은 한 침대)",
+   "beds": "퀸 1 + 싱글 1 (2명은 한 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/1mc1612000sh4032gFD1A_R_960_660_R5_D.jpg",
@@ -808,30 +1435,81 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "패밀리룸 · 퀸침대 1개 + 싱글 침대 1개"
+   "room_short": "패밀리룸 · 퀸침대 1개 + 싱글 침대 1개",
+   "priceB_prev_krw": 327576,
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 22,
+     "km": 3.3
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 19,
+     "km": 2.5
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 22,
+     "km": 3.5
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 18,
+     "km": 2.3
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 15,
+     "km": 1.4
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 25,
+     "km": 4.2
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 47,
+     "km": 13.5
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 58,
+     "km": 34.9
+    }
+   },
+   "access_note": "징안사 지하철·택시 15분 · 신톈디 지하철·택시 18분 · 난징동루 지하철·택시 19분",
+   "good_for": [
+    "가성비"
+   ],
+   "free_cancel": "3/20 18:00 전 무료 취소",
+   "breakfast": "조식 1인 포함",
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 126000.0
   },
   {
    "id": "h14",
    "area": "jingan",
    "name_ko": "캄파닐레 상하이 징안",
    "name_en": "Campanile Hotel (Shanghai Jing'an Temple)",
-   "name_zh": null,
+   "name_zh": "康铂酒店(上海静安寺店)",
    "stars": null,
-   "rating": "9.6/10 (Trip.com, 4,726)",
+   "rating": "9.6/10 (Trip.com, 4,889)",
    "room": "슈페리어 패밀리 스위트 (더블 침대 1개 & 싱글 침대 1개)",
    "max_occupancy_shown": 3,
-   "priceA_krw": 679254,
-   "priceB_krw": null,
-   "nightA_krw": 226418,
-   "nightB_krw": null,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": 584580,
+   "nightB_krw": 194860,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "징안쓰역 인근",
    "lat": 31.219324,
    "lng": 121.444107,
-   "note": "평점 9.6. B일정 목록에선 미노출(매진/미표시) → B 가격 확인 필요. B일정(3/20~23) 목록 미노출 → null.",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=21808950&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "note": "평점 9.6.",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=21808950&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "No. 425 Wulumuqi North Road, 징안구, 상하이, 중국",
-   "beds": "큰 침대 1 + 싱글 1 (2명은 한 침대)",
+   "beds": "더블 1 + 싱글 1 (2명은 한 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/1mc6812000cpr2xxk12E5_R_960_660_R5_D.jpg",
@@ -859,30 +1537,81 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "슈페리어 패밀리 스위트 · 더블 침대 1개 + 싱글 침대 1개"
+   "room_short": "슈페리어 패밀리 스위트 · 더블 침대 1개 + 싱글 침대 1개",
+   "priceB_prev_krw": null,
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 27,
+     "km": 4.9
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 25,
+     "km": 4.1
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 26,
+     "km": 4.6
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 20,
+     "km": 2.9
+    },
+    "jingan": {
+     "how": "도보",
+     "m": 9,
+     "km": 0.5
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 30,
+     "km": 5.8
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 43,
+     "km": 12.0
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 59,
+     "km": 35.6
+    }
+   },
+   "access_note": "징안사 도보 9분 · 신톈디 지하철·택시 20분 · 난징동루 지하철·택시 25분",
+   "good_for": [
+    "쇼핑"
+   ],
+   "free_cancel": "무료 취소 가능 (기한은 예약 화면 확인)",
+   "breakfast": "불포함 (1인 13,630원 추가)",
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 194900.0
   },
   {
    "id": "h15",
    "area": "jingan",
    "name_ko": "웨이팅 호텔 상하이 징안사 베이징서로",
    "name_en": "Waiting Hotel (Shanghai Jing'An Temple Beijing West Road)",
-   "name_zh": null,
+   "name_zh": "唯庭酒店(上海梅陇镇广场北京西路店)",
    "stars": null,
    "rating": "9/10 (Trip.com, 5,162)",
    "room": "스마트 라이트 럭셔리 패밀리룸 (55인치 HD TV + 샤오두 관리자 + 스마트 변기) (더블 침대 1개 & 싱글 침대 1개)",
    "max_occupancy_shown": 3,
-   "priceA_krw": 226620,
-   "priceB_krw": 226620,
-   "nightA_krw": 75540,
-   "nightB_krw": 75540,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": null,
+   "nightB_krw": null,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "징안사~인민광장 사이 베이징서로",
    "lat": 31.230709,
    "lng": 121.454539,
-   "note": "가장 저렴한 3인 패밀리룸(9.0), A·B 동일가.",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=119971278&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "note": "가장 저렴한 3인 패밀리룸(9.0)",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=119971278&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "No. 167 Jiangning Road, 징안구, 상하이, 중국",
-   "beds": "큰 침대 1 + 싱글 1 (2명은 한 침대)",
+   "beds": "더블 1 + 싱글 1 (2명은 한 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/1mc4m12000e94mymaF0F9_R_960_660_R5_D.jpg",
@@ -910,30 +1639,80 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "스마트 라이트 럭셔리 패밀리룸 · 더블 침대 1개 + 싱글 침대 1개"
+   "room_short": "스마트 라이트 럭셔리 패밀리룸 · 더블 침대 1개 + 싱글 침대 1개",
+   "priceB_prev_krw": 226620,
+   "availability": "3인 객실 목록에 없음(2026-12-31 조회, 2인실만 표시). 예약 링크에서 재확인 필요",
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 23,
+     "km": 3.5
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 19,
+     "km": 2.7
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 23,
+     "km": 3.6
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 18,
+     "km": 2.3
+    },
+    "jingan": {
+     "how": "도보",
+     "m": 20,
+     "km": 1.1
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 26,
+     "km": 4.4
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 47,
+     "km": 13.3
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 58,
+     "km": 35.0
+    }
+   },
+   "access_note": "징안사 도보 20분 · 신톈디 지하철·택시 18분 · 난징동루 지하철·택시 19분",
+   "good_for": [],
+   "free_cancel": null,
+   "breakfast": null,
+   "available3": false,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": null
   },
   {
    "id": "h16",
    "area": "lujiazui",
    "name_ko": "노보텔 아틀란티스 상하이",
    "name_en": "Novotel Shanghai Atlantis",
-   "name_zh": null,
+   "name_zh": "上海海神雅高诺富特大酒店",
    "stars": null,
-   "rating": "9.3/10 (Trip.com, 6,821)",
+   "rating": "9.3/10 (Trip.com, 6,787)",
    "room": "디럭스 패밀리룸 (퀸침대 2개)",
    "max_occupancy_shown": 4,
-   "priceA_krw": 478536,
-   "priceB_krw": 478536,
-   "nightA_krw": 159512,
-   "nightB_krw": 159512,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": 458542,
+   "nightB_krw": 152847,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "세기대도역(2·4·6·9호선) 인근, 루자쭈이 동쪽",
    "lat": 31.239462,
    "lng": 121.524657,
-   "note": "퀸 2개 디럭스 패밀리룸, A·B 동일가. 푸둥 공항 쪽이라 공항 이동 유리.",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=425938&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "note": "퀸 2개 패밀리룸. 푸둥 쪽이라 공항 이동이 조금 짧음.",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=425938&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "No. 728 Pudong Avenue, 푸동신구, 200120 상하이, 중국",
-   "beds": "퀸 2개 (2명은 한 침대)",
+   "beds": "퀸 2 (2명은 한 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/1mc3d12000csn33z6DB90_R_960_660_R5_D.jpg",
@@ -965,30 +1744,81 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "디럭스 패밀리룸 · 퀸침대 2개"
+   "room_short": "디럭스 패밀리룸 · 퀸침대 2개",
+   "priceB_prev_krw": 478536,
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 22,
+     "km": 3.3
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 25,
+     "km": 4.1
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 22,
+     "km": 3.4
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 29,
+     "km": 5.2
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 37,
+     "km": 7.7
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 18,
+     "km": 2.4
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 64,
+     "km": 20.0
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 50,
+     "km": 29.0
+    }
+   },
+   "access_note": "루자쭈이 지하철·택시 18분 · 와이탄 지하철·택시 22분 · 예원 지하철·택시 22분",
+   "good_for": [
+    "공항"
+   ],
+   "free_cancel": "무료 취소 가능 (기한은 예약 화면 확인)",
+   "breakfast": "불포함 (1인 16,035원 추가)",
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 152800.0
   },
   {
    "id": "h17",
    "area": "lujiazui",
    "name_ko": "JOYA 호텔 상하이 루자쭈이",
    "name_en": "JOYA Hotel Shanghai Lujiazui",
-   "name_zh": null,
+   "name_zh": "上海陆家嘴禧玥酒店",
    "stars": null,
-   "rating": "9.6/10 (Trip.com, 4,775)",
+   "rating": "9.5/10 (Trip.com, 4,739)",
    "room": "디럭스 패밀리룸 (퀸침대 1개 & 싱글 침대 1개)",
    "max_occupancy_shown": 3,
-   "priceA_krw": 852510,
-   "priceB_krw": 845780,
-   "nightA_krw": 284170,
-   "nightB_krw": 281927,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": 837752,
+   "nightB_krw": 279251,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "루자쭈이(와이탄 강 건너편)",
    "lat": 31.220215,
    "lng": 121.512595,
    "note": "평점 9.6, 3인 디럭스 패밀리룸. 와이탄 야경 조망권(트립닷컴은 와이탄 근처로 표시).",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=60182899&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=60182899&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "Building 3, Lane 868, Puming Road, 푸동신구, 상하이, 중국",
-   "beds": "큰 침대 1 + 싱글 1 (2명은 한 침대)",
+   "beds": "퀸 1 + 싱글 1 (2명은 한 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/1mc4e12000brcmr26CB9D_R_960_660_R5_D.jpg",
@@ -1020,30 +1850,81 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "디럭스 패밀리룸 · 퀸침대 1개 + 싱글 침대 1개"
+   "room_short": "디럭스 패밀리룸 · 퀸침대 1개 + 싱글 침대 1개",
+   "priceB_prev_krw": 845780,
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 21,
+     "km": 3.0
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 23,
+     "km": 3.5
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 2.1
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 23,
+     "km": 3.6
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 33,
+     "km": 6.4
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 19,
+     "km": 2.5
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 60,
+     "km": 18.4
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 50,
+     "km": 29.4
+    }
+   },
+   "access_note": "예원 지하철·택시 17분 · 루자쭈이 지하철·택시 19분 · 와이탄 지하철·택시 21분",
+   "good_for": [
+    "공항"
+   ],
+   "free_cancel": "3/17 23:00 전 무료 취소",
+   "breakfast": "불포함 (1인 59,731원 추가)",
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 279300.0
   },
   {
    "id": "h18",
    "area": "lujiazui",
    "name_ko": "디 이튼 호텔 상하이",
    "name_en": "The Eton Hotel Shanghai",
-   "name_zh": null,
+   "name_zh": "上海裕景大饭店",
    "stars": null,
    "rating": "9.2/10 (Trip.com, 5,481)",
    "room": "디럭스 패밀리 다인용룸 B (싱글 침대 4개)",
    "max_occupancy_shown": 4,
-   "priceA_krw": 726519,
-   "priceB_krw": 726519,
-   "nightA_krw": 242173,
-   "nightB_krw": 242173,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": 719622,
+   "nightB_krw": 239874,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "세기대도역 인근",
    "lat": 31.240959,
    "lng": 121.520302,
-   "note": "싱글침대 4개 다인용룸 → 3명 각자 침대. A·B 동일가.",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=385105&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "note": "싱글침대 4개 다인용룸 → 3명 각자 침대.",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=385105&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "No. 535 Pudong Avenue, 푸동신구, 200120 상하이, 중국",
-   "beds": "3명 각자 침대",
+   "beds": "싱글 4 (각자 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/02025120008g08e8wD9CE_R_960_660_R5_D.jpg",
@@ -1075,30 +1956,81 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "디럭스 패밀리 다인용룸 B · 싱글 침대 4개"
+   "room_short": "디럭스 패밀리 다인용룸 B · 싱글 침대 4개",
+   "priceB_prev_krw": 726519,
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 20,
+     "km": 2.9
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 23,
+     "km": 3.7
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 21,
+     "km": 3.1
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 28,
+     "km": 4.9
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 36,
+     "km": 7.3
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 2.0
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 63,
+     "km": 19.6
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 50,
+     "km": 29.4
+    }
+   },
+   "access_note": "루자쭈이 지하철·택시 17분 · 와이탄 지하철·택시 20분 · 예원 지하철·택시 21분",
+   "good_for": [
+    "공항"
+   ],
+   "free_cancel": "환불 불가",
+   "breakfast": "불포함 (1인 35,278원 추가)",
+   "available3": true,
+   "own_bed": true,
+   "bed_count": 4,
+   "per_person_krw": 239900.0
   },
   {
    "id": "h19",
    "area": "hongqiao",
    "name_ko": "딩스지주 크리스탈 호텔 훙차오역",
    "name_en": "Dingshiju Crystal Hotel (Hongqiao Railway Station National Convention and Exhibition Center)",
-   "name_zh": null,
+   "name_zh": "定士居水晶酒店(上海虹桥火车站国家会展中心店)",
    "stars": null,
-   "rating": "9.4/10 (Trip.com, 4,438)",
+   "rating": "9.4/10 (Trip.com, 4,508)",
    "room": "스마트 이노베이션 3 침대 룸 (퀸침대 1개 & 싱글 침대 2개)",
    "max_occupancy_shown": 3,
-   "priceA_krw": 236919,
-   "priceB_krw": 236919,
-   "nightA_krw": 78973,
-   "nightB_krw": 78973,
-   "price_source": "트립닷컴 2026-11-27 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "priceB_krw": null,
+   "nightB_krw": null,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
    "metro": "훙차오 기차역·국가컨벤션센터 인근",
    "lat": 31.181649,
    "lng": 121.285683,
-   "note": "쑤저우·항저우 당일치기 전용. 3침대룸(퀸1+싱글2), 최저가권. 시내·와이탄까지는 2호선 40분 이상.",
-   "url": "https://kr.trip.com/hotels/detail/?hotelId=45976690&checkIn=2027-03-19&checkOut=2027-03-22&adult=3&crn=1&curr=KRW",
+   "note": "쑤저우·항저우 당일치기 전날용. 시내·와이탄까지 2호선 40분 이상.",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=45976690&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
    "address": "No. 108, Lane 308, Xumin Road, 칭푸구, 상하이, 중국",
-   "beds": "침대 3개 (각자 침대)",
+   "beds": "퀸 1 + 싱글 2 (각자 침대)",
    "photos": [
     {
      "u": "https://ak-d.tripcdn.com/images/1mc5812000d6oud3z1FAA_R_960_660_R5_D.jpg",
@@ -1130,9 +2062,1920 @@
     }
    ],
    "photo_credit": "사진: 트립닷컴 호텔 페이지",
-   "room_short": "스마트 이노베이션 3 침대 룸 · 퀸침대 1개 + 싱글 침대 2개"
+   "room_short": "스마트 이노베이션 3 침대 룸 · 퀸침대 1개 + 싱글 침대 2개",
+   "priceB_prev_krw": 236919,
+   "availability": "3인 객실 목록에 없음(2026-12-31 조회, 2인실만 표시). 예약 링크에서 재확인 필요",
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 83,
+     "km": 20.5
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 80,
+     "km": 19.6
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 82,
+     "km": 20.3
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 75,
+     "km": 18.5
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 66,
+     "km": 15.9
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 86,
+     "km": 21.4
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 22,
+     "km": 3.7
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 78,
+     "km": 49.9
+    }
+   },
+   "access_note": "징안사 지하철·택시 66분 · 신톈디 지하철·택시 75분 · 난징동루 지하철·택시 80분",
+   "good_for": [
+    "근교"
+   ],
+   "free_cancel": null,
+   "breakfast": null,
+   "available3": false,
+   "own_bed": true,
+   "bed_count": 3,
+   "per_person_krw": null
+  },
+  {
+   "id": "h20",
+   "area": "lujiazui",
+   "name_ko": "그랜드 하얏트 상하이",
+   "name_en": "Grand Hyatt Shanghai",
+   "name_zh": "上海金茂君悦大酒店",
+   "stars": null,
+   "rating": "9.4/10 (Trip.com, 19,582)",
+   "room": "킹침대 1개 클럽 이용 가능 (퀸침대 1개)",
+   "max_occupancy_shown": 3,
+   "priceB_krw": 1590915,
+   "nightB_krw": 530305,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "metro": "루자주이 370m, 푸둥 남부 길 880m (트립닷컴 표기 거리)",
+   "lat": 31.235151,
+   "lng": 121.506082,
+   "note": "참고용 고급. 진마오타워 53~87층, 와이탄 야경 조망. 3인은 엑스트라 베드 문의 필요(목록은 퀸 1개 객실)",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=346403&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
+   "address": "No. 88 Shiji Avenue (Check-in, 54th Floor), 푸동신구, 200121 상하이, 중국",
+   "beds": "퀸 1 (2명은 한 침대)",
+   "photos": [
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc1u12000unqs1rw5B00_R_960_660_R5_D.jpg",
+     "t": "대표 사진"
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc3f12000dcigeurA23F_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc0c12000g75pxh05316_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/200w0n000000e7n3c9D4A_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/hotel/6000/5603/529dde2c51d6407db7fbd461df33cb25_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/fd/hotel/g5/M09/AE/15/CggYr1cQtk6AFsUzABYmpiehVUI549_R_960_660_R5_D.jpg",
+     "t": ""
+    }
+   ],
+   "photo_credit": "사진: 트립닷컴 호텔 페이지",
+   "room_short": "킹침대 1개 클럽 이용 가능 · 퀸침대 1개",
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 16,
+     "km": 1.6
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 18,
+     "km": 2.4
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 16,
+     "km": 1.6
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 22,
+     "km": 3.5
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 31,
+     "km": 5.9
+    },
+    "lujiazui": {
+     "how": "도보",
+     "m": 14,
+     "km": 0.8
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 59,
+     "km": 18.1
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 52,
+     "km": 30.5
+    }
+   },
+   "access_note": "루자쭈이 도보 14분 · 와이탄 지하철·택시 16분 · 예원 지하철·택시 16분",
+   "good_for": [],
+   "free_cancel": "무료 취소 가능 (기한은 예약 화면 확인)",
+   "breakfast": "불포함 (1인 51,714원 추가)",
+   "trip_hotel_id": "346403",
+   "new": true,
+   "available3": false,
+   "own_bed": false,
+   "bed_count": 1,
+   "per_person_krw": 530300.0,
+   "availability": "3인 투숙 객실 없음 (퀸 1개 객실만, 엑스트라 베드 문의 필요)"
+  },
+  {
+   "id": "h21",
+   "area": "xintiandi",
+   "name_ko": "하워드 존슨 화이하이 호텔 상하이",
+   "name_en": "Howard Johnson Huaihai Hotel Shanghai",
+   "name_zh": "上海嘉豪淮海国际豪生酒店",
+   "stars": null,
+   "rating": "9.0/10 (Trip.com, 4,010)",
+   "room": "컴포트 트리플룸 (싱글 침대 3개)",
+   "max_occupancy_shown": 3,
+   "priceB_krw": 540165,
+   "nightB_krw": 180055,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "metro": "산시난루 300m, 창슈루 480m (트립닷컴 표기 거리)",
+   "lat": 31.215497,
+   "lng": 121.456297,
+   "note": "싱글 침대 3개 = 각자 침대. 화이하이루 쇼핑가",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=427622&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
+   "address": "No. 1 Fenyang Road, 쉬후이구, 200031 상하이, 중국",
+   "beds": "싱글 3 (각자 침대)",
+   "photos": [
+    {
+     "u": "https://ak-d.tripcdn.com/images/0206r120008dfs77e36A3_R_960_660_R5_D.jpg",
+     "t": "대표 사진"
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0202912000921dsv4191F_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0201c120008d5lmqwFDA0_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0200g120008d5lo6j3375_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0205y120008ynui6u7680_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/02015120008ynwza08652_R_960_660_R5_D.jpg",
+     "t": ""
+    }
+   ],
+   "photo_credit": "사진: 트립닷컴 호텔 페이지",
+   "room_short": "컴포트 트리플룸 · 싱글 침대 3개",
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 25,
+     "km": 4.2
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 22,
+     "km": 3.4
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 23,
+     "km": 3.6
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 16,
+     "km": 1.8
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 15,
+     "km": 1.3
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 27,
+     "km": 4.9
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 46,
+     "km": 13.0
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 57,
+     "km": 34.4
+    }
+   },
+   "access_note": "징안사 지하철·택시 15분 · 신톈디 지하철·택시 16분 · 난징동루 지하철·택시 22분",
+   "good_for": [],
+   "free_cancel": "3/20 12:00 전 무료 취소",
+   "breakfast": "불포함 (1인 25,656원 추가)",
+   "trip_hotel_id": "427622",
+   "new": true,
+   "available3": true,
+   "own_bed": true,
+   "bed_count": 3,
+   "per_person_krw": 180100.0,
+   "pick": "셋이 각자 침대 (싱글 3개)"
+  },
+  {
+   "id": "h22",
+   "area": "lujiazui",
+   "name_ko": "상하이 루자쭈이 완신R 호텔",
+   "name_en": "Wassim R Hotel",
+   "name_zh": "上海万信R酒店(陆家嘴金融街区店)",
+   "stars": null,
+   "rating": "9.4/10 (Trip.com, 16,911)",
+   "room": "이그제큐티브 수페리어 스탠다드룸 (더블 침대 2개)",
+   "max_occupancy_shown": 3,
+   "priceB_krw": 241737,
+   "nightB_krw": 80579,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "metro": "더핑루 890m, 베이양징루 920m (트립닷컴 표기 거리)",
+   "lat": 31.239761,
+   "lng": 121.559459,
+   "note": "더블 2개 객실이 3박 24만 원대로 최저가, 리뷰 1.7만 건. 루자쭈이 중심에서 동쪽(6호선 더핑루역 권역)이라 시내 관광은 지하철 30분 이상.",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=441585&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
+   "address": "No. 688 Gushan Road, 푸동신구, 200135 상하이, 중국",
+   "beds": "더블 2 (2명은 한 침대)",
+   "photos": [
+    {
+     "u": "https://ak-d.tripcdn.com/images/20090u000000iva619BE2_R_960_660_R5_D.jpg",
+     "t": "대표 사진"
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0204012000bv9gpkz3CFE_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0203w12000bv99mksCF3F_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/20070u000000j9khzAFAE_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/20070u000000j9khv713A_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/200l0u000000it1q4F11D_R_960_660_R5_D.jpg",
+     "t": ""
+    }
+   ],
+   "photo_credit": "사진: 트립닷컴 호텔 페이지",
+   "room_short": "이그제큐티브 수페리어 스탠다드룸 · 더블 침대 2개",
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 33,
+     "km": 6.6
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 36,
+     "km": 7.4
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 33,
+     "km": 6.6
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 40,
+     "km": 8.4
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 49,
+     "km": 10.9
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 30,
+     "km": 5.7
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 72,
+     "km": 23.2
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 45,
+     "km": 25.9
+    }
+   },
+   "access_note": "루자쭈이 지하철·택시 30분 · 와이탄 지하철·택시 33분 · 예원 지하철·택시 33분",
+   "good_for": [
+    "가성비",
+    "공항"
+   ],
+   "free_cancel": "무료 취소 가능 (기한은 예약 화면 확인)",
+   "breakfast": "불포함 (1인 11,626원 추가)",
+   "trip_hotel_id": "441585",
+   "new": true,
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 80600.0
+  },
+  {
+   "id": "h23",
+   "area": "bund",
+   "name_ko": "진장 메트로폴로 호텔 클래식",
+   "name_en": "Metropolo YMCA Hotel, People's Square Shanghai",
+   "name_zh": "上海人民广场锦江都城青年会宾馆",
+   "stars": null,
+   "rating": "9.6/10 (Trip.com, 3,330)",
+   "room": "패밀리룸 (더블 침대 1개 & 싱글 침대 1개)",
+   "max_occupancy_shown": 3,
+   "priceB_krw": 515559,
+   "nightB_krw": 171853,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "metro": "다스제 <100m, 인민광장 690m (트립닷컴 표기 거리)",
+   "lat": 31.22726,
+   "lng": 121.4796,
+   "note": "난징동루·와이탄 사이 YMCA 역사 건물, 다스제역 바로 앞",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=458349&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
+   "address": "No. 123 Xizang South Road, 황푸구, 200021 상하이, 중국",
+   "beds": "더블 1 + 싱글 1 (2명은 한 침대)",
+   "photos": [
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc0n12000ihuxkmbB623_R_960_660_R5_D.jpg",
+     "t": "대표 사진"
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/200g0t000000iq4zdBED8_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/20020t000000iwih650A0_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/200s0m000000dnqo5CBC6_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/200u0u000000ixxog6016_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/20010u000000jaw5d2F49_R_960_660_R5_D.jpg",
+     "t": ""
+    }
+   ],
+   "photo_credit": "사진: 트립닷컴 호텔 페이지",
+   "room_short": "패밀리룸 · 더블 침대 1개 + 싱글 침대 1개",
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 16,
+     "km": 1.7
+    },
+    "nanjingE": {
+     "how": "도보",
+     "m": 20,
+     "km": 1.2
+    },
+    "yuyuan": {
+     "how": "도보",
+     "m": 21,
+     "km": 1.2
+    },
+    "xintiandi": {
+     "how": "도보",
+     "m": 17,
+     "km": 1.0
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 21,
+     "km": 3.2
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 18,
+     "km": 2.4
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 52,
+     "km": 15.5
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 54,
+     "km": 32.6
+    }
+   },
+   "access_note": "신톈디 도보 17분 · 난징동루 도보 20분 · 예원 도보 21분",
+   "good_for": [],
+   "free_cancel": "3/19 12:00 전 무료 취소",
+   "breakfast": "불포함 (1인 21,648원 추가)",
+   "trip_hotel_id": "458349",
+   "new": true,
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 171900.0
+  },
+  {
+   "id": "h24",
+   "area": "xintiandi",
+   "name_ko": "홈 인 플러스 상하이 신톈디 루자방 로드 메트로 스테이션",
+   "name_en": "Homeinn Plus Hotel (Shanghai Xintiandi Lujiabang Road Subway Station)",
+   "name_zh": "如家精选酒店(上海新天地陆家浜路地铁站店)",
+   "stars": null,
+   "rating": "9.5/10 (Trip.com, 4,102)",
+   "room": "패밀리룸 (더블 침대 1개 & 싱글 침대 1개)",
+   "max_occupancy_shown": 3,
+   "priceB_krw": 342705,
+   "nightB_krw": 114235,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "metro": "마당루 300m, 루자방루 450m (트립닷컴 표기 거리)",
+   "lat": 31.210779,
+   "lng": 121.481087,
+   "note": "신톈디·톈쯔팡 도보권 가성비",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=1413157&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
+   "address": "No. 7 Xujiahui Road, 황푸구, 200023 상하이, 중국",
+   "beds": "더블 1 + 싱글 1 (2명은 한 침대)",
+   "photos": [
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc1612000c7ed39wB5C2_R_960_660_R5_D.jpg",
+     "t": "대표 사진"
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc4s12000c7e9qg7D1F2_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc0o12000c7eifyp8156_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc4a12000c7ed1by16B2_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc2y12000c7efs7678B1_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc1h12000c7efp0o0C28_R_960_660_R5_D.jpg",
+     "t": ""
+    }
+   ],
+   "photo_credit": "사진: 트립닷컴 호텔 페이지",
+   "room_short": "패밀리룸 · 더블 침대 1개 + 싱글 침대 1개",
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 22,
+     "km": 3.3
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 21,
+     "km": 3.0
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 2.1
+    },
+    "xintiandi": {
+     "how": "도보",
+     "m": 20,
+     "km": 1.1
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 23,
+     "km": 3.6
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 23,
+     "km": 3.7
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 52,
+     "km": 15.3
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 54,
+     "km": 32.0
+    }
+   },
+   "access_note": "신톈디 도보 20분 · 예원 지하철·택시 17분 · 난징동루 지하철·택시 21분",
+   "good_for": [
+    "가성비"
+   ],
+   "free_cancel": "3/20 18:00 전 무료 취소",
+   "breakfast": "불포함 (1인 9,621원 추가)",
+   "trip_hotel_id": "1413157",
+   "new": true,
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 114200.0
+  },
+  {
+   "id": "h25",
+   "area": "bund",
+   "name_ko": "하이 인 상하이 이스트 베이징 로드",
+   "name_en": "Hi Inn (Shanghai The Bund East Nanjing Road)",
+   "name_zh": "海友酒店(上海外滩南京东路店)",
+   "stars": null,
+   "rating": "9.5/10 (Trip.com, 5,494)",
+   "room": "디럭스 패밀리룸 (싱글 침대 1개 & 더블 침대 1개)",
+   "max_occupancy_shown": 3,
+   "priceB_krw": 379461,
+   "nightB_krw": 126487,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "metro": "난징동루 360m, 톈통루 660m (트립닷컴 표기 거리)",
+   "lat": 31.239536,
+   "lng": 121.481465,
+   "note": "난징동루역 360m, 1인 조식 포함 최저가",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=2652253&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
+   "address": "4th Floor, Wuzi Building, No. 350 Shanxi South Road, 황푸구, 200001 상하이, 중국",
+   "beds": "싱글 1 + 더블 1 (2명은 한 침대)",
+   "photos": [
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc3z12000cog750l4B94_R_960_660_R5_D.jpg",
+     "t": "대표 사진"
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc4m12000cog6f5u3918_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc0112000cog6iy98A53_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc1o12000cod6wbtBE3C_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc0t12000cod6dtv654E_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc3a12000cod3zemC3C1_R_960_660_R5_D.jpg",
+     "t": ""
+    }
+   ],
+   "photo_credit": "사진: 트립닷컴 호텔 페이지",
+   "room_short": "디럭스 패밀리룸 · 싱글 침대 1개 + 더블 침대 1개",
+   "access": {
+    "bund": {
+     "how": "도보",
+     "m": 14,
+     "km": 0.8
+    },
+    "nanjingE": {
+     "how": "도보",
+     "m": 4,
+     "km": 0.2
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 16,
+     "km": 1.7
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 18,
+     "km": 2.3
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 24,
+     "km": 3.8
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 16,
+     "km": 1.7
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 54,
+     "km": 16.0
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 55,
+     "km": 32.8
+    }
+   },
+   "access_note": "난징동루 도보 4분 · 와이탄 도보 14분 · 예원 지하철·택시 16분",
+   "good_for": [
+    "관광",
+    "쇼핑",
+    "야경",
+    "가성비"
+   ],
+   "free_cancel": "3/17 23:00 전 무료 취소",
+   "breakfast": "조식 포함(1인)",
+   "trip_hotel_id": "2652253",
+   "new": true,
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 126500.0,
+   "pick": "위치·가격 균형 (난징동루 도보 4분, 1인 12.7만)"
+  },
+  {
+   "id": "h26",
+   "area": "jingan",
+   "name_ko": "페어필드 바이 메리어트 상하이 징안",
+   "name_en": "Fairfield by Marriott Shanghai Jing'an",
+   "name_zh": "上海静安万豪万枫酒店",
+   "stars": null,
+   "rating": "9.4/10 (Trip.com, 2,128)",
+   "room": "Family Room (더블 침대 1개 & 싱글 침대 1개)",
+   "max_occupancy_shown": 3,
+   "priceB_krw": 425829,
+   "nightB_krw": 141943,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "metro": "옌창루 500m, 중산베이루 1.1km (트립닷컴 표기 거리)",
+   "lat": 31.267453,
+   "lng": 121.457712,
+   "note": "징안 북쪽(옌창루), 조식 2인 포함, 징안사까지는 지하철",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=13301395&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
+   "address": "No. 1500 Gonghexin Road, 징안구, 상하이, 중국",
+   "beds": "더블 1 + 싱글 1 (2명은 한 침대)",
+   "photos": [
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc2r12000h8bwv7h0C4F_R_960_660_R5_D.jpg",
+     "t": "대표 사진"
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0221k120009l6ip71A372_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/200n0o000000f9jtvD196_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0222r120009l6igl29629_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/200b0n000000emars4D6E_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/200e0o000000fd8hc9C5A_R_960_660_R5_D.jpg",
+     "t": ""
+    }
+   ],
+   "photo_credit": "사진: 트립닷컴 호텔 페이지",
+   "room_short": "Family Room · 더블 침대 1개 + 싱글 침대 1개",
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 25,
+     "km": 4.4
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 24,
+     "km": 4.0
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 30,
+     "km": 5.5
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 30,
+     "km": 5.6
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 28,
+     "km": 5.0
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 28,
+     "km": 5.1
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 52,
+     "km": 15.3
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 59,
+     "km": 36.0
+    }
+   },
+   "access_note": "난징동루 지하철·택시 24분 · 와이탄 지하철·택시 25분 · 징안사 지하철·택시 28분",
+   "good_for": [],
+   "free_cancel": "3/20 18:00 전 무료 취소",
+   "breakfast": "조식 2인 포함",
+   "trip_hotel_id": "13301395",
+   "new": true,
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 141900.0
+  },
+  {
+   "id": "h27",
+   "area": "people",
+   "name_ko": "이텔 프리미엄",
+   "name_en": "상하이 피플 스퀘어 난징 로드 페데스트리안 스트리트 숍)(Yitel Premium (Shanghai people's Square Nanjing Road Pedestrian Street)",
+   "name_zh": "和颐至尊酒店(上海人民广场南京路步行街店)",
+   "stars": null,
+   "rating": "9.4/10 (Trip.com, 12,738)",
+   "room": "Featured Double Bed Room (Sofa Bed + Ai Smart Assistant + Minibar) (퀸침대 1개 & 싱글 침대 1개)",
+   "max_occupancy_shown": 3,
+   "priceB_krw": 450168,
+   "nightB_krw": 150056,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "metro": "난징동루 490m, 인민광장 490m (트립닷컴 표기 거리)",
+   "lat": 31.235839,
+   "lng": 121.478005,
+   "note": "리뷰 1.2만 건, 트립닷컴 글로벌 여행자 추천 2위",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=16197084&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
+   "address": "4th Floor, No. 379 Zhejiang Middle Road, 황푸구, 상하이, 중국",
+   "beds": "퀸 1 + 싱글 1 (2명은 한 침대)",
+   "photos": [
+    {
+     "u": "https://ak-d.tripcdn.com/images/02053120008whtqp29D16_R_960_660_R5_D.jpg",
+     "t": "대표 사진"
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/02012120008whm2y36D50_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0205p120008whvmbmED61_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0200i120008whwztnFB7A_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0203f120008whw994D70A_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/02061120008whwe68AF5B_R_960_660_R5_D.jpg",
+     "t": ""
+    }
+   ],
+   "photo_credit": "사진: 트립닷컴 호텔 페이지",
+   "room_short": "Featured Double Bed Room · 퀸침대 1개 + 싱글 침대 1개",
+   "access": {
+    "bund": {
+     "how": "도보",
+     "m": 21,
+     "km": 1.2
+    },
+    "nanjingE": {
+     "how": "도보",
+     "m": 7,
+     "km": 0.4
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 16,
+     "km": 1.6
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 1.8
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 22,
+     "km": 3.3
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 18,
+     "km": 2.1
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 52,
+     "km": 15.6
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 55,
+     "km": 33.0
+    }
+   },
+   "access_note": "난징동루 도보 7분 · 와이탄 도보 21분 · 예원 지하철·택시 16분",
+   "good_for": [
+    "쇼핑"
+   ],
+   "free_cancel": "3/20 18:00 전 무료 취소",
+   "breakfast": "불포함 (1인 11,626원 추가)",
+   "trip_hotel_id": "16197084",
+   "new": true,
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 150100.0
+  },
+  {
+   "id": "h28",
+   "area": "people",
+   "name_ko": "지 호텔",
+   "name_en": "상하이 인민광장)(JI Hotel (Shanghai People's Square)",
+   "name_zh": "全季酒店(上海人民广场店)",
+   "stars": null,
+   "rating": "9.5/10 (Trip.com, 9,538)",
+   "room": null,
+   "max_occupancy_shown": null,
+   "priceB_krw": null,
+   "nightB_krw": null,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "metro": "인민광장 320m, 신자루 630m (트립닷컴 표기 거리)",
+   "lat": 31.236451,
+   "lng": 121.474419,
+   "note": "인민광장역 320m, 3인 객실 없음(2인실만)",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=36184335&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
+   "address": "Near Fengyang Road, No. 500, Xizang Middle Road, 황푸구, 상하이, 중국",
+   "beds": null,
+   "photos": [
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc6v12000s7xjin8D19C_R_960_660_R5_D.jpg",
+     "t": "대표 사진"
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0201j120009t4xdza2711_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/020561200070uwjq42458_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0AD1912000aypf0x16AA8_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0200m120009ue4nf9E7D1_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0202b120003itzrew5062_R_960_660_R5_D.jpg",
+     "t": ""
+    }
+   ],
+   "photo_credit": "사진: 트립닷컴 호텔 페이지",
+   "room_short": null,
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 15,
+     "km": 1.5
+    },
+    "nanjingE": {
+     "how": "도보",
+     "m": 12,
+     "km": 0.7
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 2.0
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 1.9
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 21,
+     "km": 3.1
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 19,
+     "km": 2.4
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 52,
+     "km": 15.3
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 56,
+     "km": 33.4
+    }
+   },
+   "access_note": "난징동루 도보 12분 · 와이탄 지하철·택시 15분 · 신톈디 지하철·택시 17분",
+   "good_for": [
+    "쇼핑"
+   ],
+   "free_cancel": null,
+   "breakfast": null,
+   "trip_hotel_id": "36184335",
+   "new": true,
+   "availability": "3인 객실 목록에 없음(2026-12-31 조회)",
+   "available3": false,
+   "own_bed": false,
+   "bed_count": 0,
+   "per_person_krw": null
+  },
+  {
+   "id": "h29",
+   "area": "west",
+   "name_ko": "윈허 예보 호텔",
+   "name_en": "상하이 훙차오 허브 내셔널 익스비션 센터)(Yun He Ye Bo Hotel (Shanghai Wuning Road Global Harbor)",
+   "name_zh": "云和夜泊酒店(上海武宁路环球港店)",
+   "stars": null,
+   "rating": "9.8/10 (Trip.com, 9,901)",
+   "room": "이그제큐티브 패밀리 룸 (모바일 스크린 캐스팅 + 작은 냉장고 + 블루투스 스피커) (더블 침대 2개)",
+   "max_occupancy_shown": 3,
+   "priceB_krw": 506184,
+   "nightB_krw": 168728,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "metro": "중닝 길 300m, 차오양루 700m (트립닷컴 표기 거리)",
+   "lat": 31.243987,
+   "lng": 121.415341,
+   "note": "평점 9.8·조식 3인 포함. 푸퉈구 우닝루(시내 서쪽), 와이탄·난징동루까지 지하철 30분대.",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=40357863&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
+   "address": "2nd to 5th Floors, Zone C, 1st Floor, No. 503 Wuning Road, 푸퉈구, 상하이, 중국",
+   "beds": "더블 2 (2명은 한 침대)",
+   "photos": [
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc2512000ohcyah13966_R_960_660_R5_D.jpg",
+     "t": "대표 사진"
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc6p12000ohcug23ED48_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc6j12000ohctf59D07D_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc4n12000oi591cc0EE9_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/200315000000y2bwv0B23_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc3412000oi5d5fi230B_R_960_660_R5_D.jpg",
+     "t": ""
+    }
+   ],
+   "photo_credit": "사진: 트립닷컴 호텔 페이지",
+   "room_short": "이그제큐티브 패밀리 룸 · 더블 침대 2개",
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 35,
+     "km": 7.1
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 32,
+     "km": 6.3
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 37,
+     "km": 7.5
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 32,
+     "km": 6.3
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 23,
+     "km": 3.7
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 39,
+     "km": 8.0
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 39,
+     "km": 10.5
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 63,
+     "km": 39.0
+    }
+   },
+   "access_note": "징안사 지하철·택시 23분 · 난징동루 지하철·택시 32분 · 신톈디 지하철·택시 32분",
+   "good_for": [],
+   "free_cancel": "3/20 18:00 전 무료 취소",
+   "breakfast": "조식 3인 포함",
+   "trip_hotel_id": "40357863",
+   "new": true,
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 168700.0
+  },
+  {
+   "id": "h30",
+   "area": "west",
+   "name_ko": "아투어 S 호텔 상하이 창닝 톈산 로드",
+   "name_en": "Atour S Hotel (Shanghai Hongqiao Tianshan Road)",
+   "name_zh": "上海虹桥天山路亚朵S酒店",
+   "stars": null,
+   "rating": "9.7/10 (Trip.com, 2,752)",
+   "room": "Family Room (Fridge, French Window, TV) (싱글 침대 1개 & 더블 침대 1개)",
+   "max_occupancy_shown": 3,
+   "priceB_krw": 462142,
+   "nightB_krw": 154047,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "metro": "웨이닝루 740m, 루샨관루 750m (트립닷컴 표기 거리)",
+   "lat": 31.212336,
+   "lng": 121.394062,
+   "note": "평점 9.7. 창닝구 톈산루(시내 서쪽), 훙차오역·훙차오공항과 시내 중간.",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=121140634&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
+   "address": "Building 1, No. 23, Lane 585, Tianshan Road, 창닝구, 상하이, 중국",
+   "beds": "싱글 1 + 더블 1 (2명은 한 침대)",
+   "photos": [
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc1i12000tuwkpkjA7CB_R_960_660_R5_D.jpg",
+     "t": "대표 사진"
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc3z12000tuwkkc2DE4B_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc5012000tuwl0mx31EB_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0205f12000emb7bsmABB1_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc6g12000enxh55c0569_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0204f12000emb9wdvB280_R_960_660_R5_D.jpg",
+     "t": ""
+    }
+   ],
+   "photo_credit": "사진: 트립닷컴 호텔 페이지",
+   "room_short": "Family Room · 싱글 침대 1개 + 더블 침대 1개",
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 44,
+     "km": 9.6
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 41,
+     "km": 8.8
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 44,
+     "km": 9.5
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 37,
+     "km": 7.7
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 28,
+     "km": 5.1
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 47,
+     "km": 10.5
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 31,
+     "km": 7.2
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 65,
+     "km": 40.1
+    }
+   },
+   "access_note": "징안사 지하철·택시 28분 · 신톈디 지하철·택시 37분 · 난징동루 지하철·택시 41분",
+   "good_for": [
+    "근교"
+   ],
+   "free_cancel": "3/20 12:00 전 무료 취소",
+   "breakfast": "불포함 (1인 17,639원 추가)",
+   "trip_hotel_id": "121140634",
+   "new": true,
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 154000.0
+  },
+  {
+   "id": "h31",
+   "area": "people",
+   "name_ko": "아투어 라이트 호텔 상하이 피플스 스퀘어 베이징 이스트 로드",
+   "name_en": "Atour Light Hotel People's Square East Beijing Road, SHANGHAI",
+   "name_zh": "上海人民广场北京东路轻居酒店",
+   "stars": null,
+   "rating": "9.6/10 (Trip.com, 4,067)",
+   "room": "스탠다드 패밀리룸 (미니 냉장고 + 편안한 침구 + 휴대폰 화면 투영) (퀸침대 1개 & 싱글 침대 1개)",
+   "max_occupancy_shown": 3,
+   "priceB_krw": 568323,
+   "nightB_krw": 189441,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "metro": "취푸루 770m, 신자루 790m (트립닷컴 표기 거리)",
+   "lat": 31.239018,
+   "lng": 121.476959,
+   "note": "인민광장·난징동루 사이",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=124699205&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
+   "address": "No. 666 Beijing East Road, 황푸구, 상하이, 중국",
+   "beds": "퀸 1 + 싱글 1 (2명은 한 침대)",
+   "photos": [
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc6y12000htvxfvt1035_R_960_660_R5_D.jpg",
+     "t": "대표 사진"
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc4z12000hud7j62B594_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc5l12000sczzbsm96E9_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc5r12000bep0vd443EF_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc1f12000sczz4fmAD6A_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc1e12000sczzauh3379_R_960_660_R5_D.jpg",
+     "t": ""
+    }
+   ],
+   "photo_credit": "사진: 트립닷컴 호텔 페이지",
+   "room_short": "스탠다드 패밀리룸 · 퀸침대 1개 + 싱글 침대 1개",
+   "access": {
+    "bund": {
+     "how": "도보",
+     "m": 22,
+     "km": 1.3
+    },
+    "nanjingE": {
+     "how": "도보",
+     "m": 8,
+     "km": 0.5
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 1.9
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 18,
+     "km": 2.2
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 22,
+     "km": 3.4
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 18,
+     "km": 2.2
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 53,
+     "km": 15.6
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 55,
+     "km": 33.2
+    }
+   },
+   "access_note": "난징동루 도보 8분 · 와이탄 도보 22분 · 예원 지하철·택시 17분",
+   "good_for": [
+    "쇼핑"
+   ],
+   "free_cancel": "3/19 18:00 전 무료 취소",
+   "breakfast": "불포함 (1인 7,617원 추가)",
+   "trip_hotel_id": "124699205",
+   "new": true,
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 189400.0
+  },
+  {
+   "id": "h32",
+   "area": "bund",
+   "name_ko": "치위 호텔",
+   "name_en": "와이탄 성황묘 지점 상하이)(Qiyu Hotel (Waitan City God Temple Branch Shanghai)",
+   "name_zh": "启豫酒店(上海外滩城隍庙店)",
+   "stars": null,
+   "rating": "9.4/10 (Trip.com, 2,129)",
+   "room": "가든 패밀리룸 (소파) (퀸침대 1개 & 싱글 침대 1개)",
+   "max_occupancy_shown": 3,
+   "priceB_krw": 496360,
+   "nightB_krw": 165453,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "metro": "위위안 정원 280m, 다스제 1.3km (트립닷컴 표기 거리)",
+   "lat": 31.228055,
+   "lng": 121.491526,
+   "note": "예원·성황묘 280m",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=127185002&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
+   "address": "No. 76 Fumin Street, 황푸구, 상하이, 중국",
+   "beds": "퀸 1 + 싱글 1 (2명은 한 침대)",
+   "photos": [
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc0u12000j50008p70C9_R_960_660_R5_D.jpg",
+     "t": "대표 사진"
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc3w12000j9qba2tDE78_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc5h12000j9qbl8d74D2_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc2z12000j9qba2bAE10_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc1x12000j9qbkhyE2E2_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc6o12000j9qbq1f6AE6_R_960_660_R5_D.jpg",
+     "t": ""
+    }
+   ],
+   "photo_credit": "사진: 트립닷컴 호텔 페이지",
+   "room_short": "가든 패밀리룸 · 퀸침대 1개 + 싱글 침대 1개",
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 15,
+     "km": 1.3
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 15,
+     "km": 1.4
+    },
+    "yuyuan": {
+     "how": "도보",
+     "m": 3,
+     "km": 0.1
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 1.9
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 25,
+     "km": 4.4
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 15,
+     "km": 1.5
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 55,
+     "km": 16.6
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 53,
+     "km": 31.5
+    }
+   },
+   "access_note": "예원 도보 3분 · 와이탄 지하철·택시 15분 · 난징동루 지하철·택시 15분",
+   "good_for": [
+    "관광"
+   ],
+   "free_cancel": "3/20 18:00 전 무료 취소",
+   "breakfast": "불포함 (1인 19,844원 추가)",
+   "trip_hotel_id": "127185002",
+   "new": true,
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 165500.0
+  },
+  {
+   "id": "h33",
+   "area": "people",
+   "name_ko": "르차오 호텔",
+   "name_en": "상하이 인민광장 창정 병원)(Lechao Hotel (Shanghai People's Square Changzheng Hospital)",
+   "name_zh": "乐巢酒店(上海人民广场长征医院店)",
+   "stars": null,
+   "rating": "9.1/10 (Trip.com, 2,798)",
+   "room": "스마트 컴포트 패밀리룸 (고화질 TV + 샤오두 스마트 어시스턴트 + 스마트 변기) (더블 침대 1개 & 싱글 침대 1개)",
+   "max_occupancy_shown": 3,
+   "priceB_krw": 302964,
+   "nightB_krw": 100988,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "metro": "신자루 160m, 인민광장 640m (트립닷컴 표기 거리)",
+   "lat": 31.237767,
+   "lng": 121.468641,
+   "note": "2025년 오픈, 3인 30만 원대 최저가권",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=128651464&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
+   "address": "No. 333 Huanghe Road, 황푸구, 상하이, 중국",
+   "beds": "더블 1 + 싱글 1 (2명은 한 침대)",
+   "photos": [
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc3312000l787hvc4AF8_R_960_660_R5_D.jpg",
+     "t": "대표 사진"
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc1m12000l78cx1qA8C2_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc5a12000kozjhzz4135_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc4a12000kozirhdBFD2_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc6m12000l787ghy1803_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc1k12000l638mevE366_R_960_660_R5_D.jpg",
+     "t": ""
+    }
+   ],
+   "photo_credit": "사진: 트립닷컴 호텔 페이지",
+   "room_short": "스마트 컴포트 패밀리룸 · 더블 침대 1개 + 싱글 침대 1개",
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 2.1
+    },
+    "nanjingE": {
+     "how": "도보",
+     "m": 21,
+     "km": 1.2
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 19,
+     "km": 2.5
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 2.1
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 20,
+     "km": 2.7
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 21,
+     "km": 3.0
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 50,
+     "km": 14.8
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 56,
+     "km": 33.9
+    }
+   },
+   "access_note": "난징동루 도보 21분 · 와이탄 지하철·택시 17분 · 신톈디 지하철·택시 17분",
+   "good_for": [
+    "가성비"
+   ],
+   "free_cancel": "3/20 20:00 전 무료 취소",
+   "breakfast": "불포함",
+   "trip_hotel_id": "128651464",
+   "new": true,
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 101000.0
+  },
+  {
+   "id": "h34",
+   "area": "bund",
+   "name_ko": "홈 인 플러스 호텔",
+   "name_en": "상하이 난징루 보행자 거리)(Homeinn Plus Hotel (Shanghai Nanjing Road Pedestrian Street)",
+   "name_zh": "如家精选酒店(上海南京路步行街店)",
+   "stars": null,
+   "rating": "9.6/10 (Trip.com, 2,589)",
+   "room": "패밀리룸 (싱글 침대 1개 & 더블 침대 1개)",
+   "max_occupancy_shown": 3,
+   "priceB_krw": 595681,
+   "nightB_krw": 198560,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "metro": "난징동루 <100m, 톈통루 880m (트립닷컴 표기 거리)",
+   "lat": 31.237482,
+   "lng": 121.483646,
+   "note": "난징동루역 100m 이내, 보행가 바로 앞",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=133581280&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
+   "address": "No. 328 Nanjing East Road, 황푸구, 상하이, 중국",
+   "beds": "싱글 1 + 더블 1 (2명은 한 침대)",
+   "photos": [
+    {
+     "u": "https://ak-d.tripcdn.com/images/0203w12000rh1lnj2C256_R_960_660_R5_D.jpg",
+     "t": "대표 사진"
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc5b12000rhmehcu9EB7_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc0a12000rhmc7td9F29_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0206b12000rh1lp4aA979_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0202k12000rh1l6gkA9DC_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/0200512000rh1n5e2BEBB_R_960_660_R5_D.jpg",
+     "t": ""
+    }
+   ],
+   "photo_credit": "사진: 트립닷컴 호텔 페이지",
+   "room_short": "패밀리룸 · 싱글 침대 1개 + 더블 침대 1개",
+   "access": {
+    "bund": {
+     "how": "도보",
+     "m": 12,
+     "km": 0.7
+    },
+    "nanjingE": {
+     "how": "도보",
+     "m": 4,
+     "km": 0.2
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 15,
+     "km": 1.4
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 18,
+     "km": 2.2
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 24,
+     "km": 3.9
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 16,
+     "km": 1.6
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 54,
+     "km": 16.1
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 54,
+     "km": 32.6
+    }
+   },
+   "access_note": "난징동루 도보 4분 · 와이탄 도보 12분 · 예원 지하철·택시 15분",
+   "good_for": [
+    "관광",
+    "쇼핑",
+    "야경"
+   ],
+   "free_cancel": "3/20 18:00 전 무료 취소",
+   "breakfast": "불포함",
+   "trip_hotel_id": "133581280",
+   "new": true,
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 198600.0,
+   "pick": "난징동루 보행가 바로 앞 (와이탄 도보 12분)"
+  },
+  {
+   "id": "h35",
+   "area": "lujiazui",
+   "name_ko": "머큐어 상하이 루자쭈이 빈장 센터",
+   "name_en": "Mercure Shanghai Lujiazui Binjiang Center",
+   "name_zh": "上海陆家嘴滨江中心美居酒店",
+   "stars": null,
+   "rating": "9.8/10 (Trip.com, 1,928)",
+   "room": "패밀리룸 (리버 뷰 + 플로어-투-실링 창문 + 실리 매트리스) (더블 침대 2개)",
+   "max_occupancy_shown": 3,
+   "priceB_krw": 486118,
+   "nightB_krw": 162039,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "metro": "지푸 길 530m, 창이 길 1.2km (트립닷컴 표기 거리)",
+   "lat": 31.250021,
+   "lng": 121.546368,
+   "note": "평점 9.8, 더블 2개. 루자쭈이 중심에서 동쪽 강변(양징)이라 시내 관광은 지하철 25~30분.",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=134281086&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
+   "address": "Block B, Zhongqi Future Century Building, Gushan North Road, Yangjing Subdistrict, 푸동신구, 상하이, 중국",
+   "beds": "더블 2 (2명은 한 침대)",
+   "photos": [
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc4112000urzj7jkAE99_R_960_660_R5_D.jpg",
+     "t": "대표 사진"
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc5y12000urzev0k5938_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc6c12000urzdft6F32F_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc3b12000urz9cjd3F88_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc4o12000urz9u4cB600_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc2c12000urzg6tnF3BB_R_960_660_R5_D.jpg",
+     "t": ""
+    }
+   ],
+   "photo_credit": "사진: 트립닷컴 호텔 페이지",
+   "room_short": "패밀리룸 · 더블 침대 2개",
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 29,
+     "km": 5.5
+    },
+    "nanjingE": {
+     "how": "지하철·택시",
+     "m": 32,
+     "km": 6.3
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 30,
+     "km": 5.7
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 37,
+     "km": 7.6
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 45,
+     "km": 10.0
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 26,
+     "km": 4.6
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 70,
+     "km": 22.3
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 48,
+     "km": 27.5
+    }
+   },
+   "access_note": "루자쭈이 지하철·택시 26분 · 와이탄 지하철·택시 29분 · 예원 지하철·택시 30분",
+   "good_for": [
+    "공항"
+   ],
+   "free_cancel": "3/17 23:00 전 무료 취소",
+   "breakfast": "불포함 (1인 15,634원 추가)",
+   "trip_hotel_id": "134281086",
+   "new": true,
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 162000.0
+  },
+  {
+   "id": "h36",
+   "area": "people",
+   "name_ko": "웨이팅 R 호텔",
+   "name_en": "난징루 보행가 인민광장역)(Weiting R Hotel (Nanjing Road Pedestrian Street People's Square Station)",
+   "name_zh": "唯庭R酒店(南京路步行街人民广场站店)",
+   "stars": null,
+   "rating": "9.3/10 (Trip.com, 914)",
+   "room": null,
+   "max_occupancy_shown": null,
+   "priceB_krw": null,
+   "nightB_krw": null,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "metro": "인민광장 280m, 신자루 600m (트립닷컴 표기 거리)",
+   "lat": 31.235924,
+   "lng": 121.473338,
+   "note": "3인 객실 없음(2인실만)",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=135243084&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
+   "address": "7th Floor, No. 88 Fengyang Road, 황푸구, 상하이, 중국",
+   "beds": null,
+   "photos": [
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc0312000tmtetl0FA86_R_960_660_R5_D.jpg",
+     "t": "대표 사진"
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc2612000tmtewaqE2A2_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc4612000tp24yx9377A_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc3612000tp25d2d2AD0_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc7312000tmu5kst63E0_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc4z12000tmu6dmiB423_R_960_660_R5_D.jpg",
+     "t": ""
+    }
+   ],
+   "photo_credit": "사진: 트립닷컴 호텔 페이지",
+   "room_short": null,
+   "access": {
+    "bund": {
+     "how": "지하철·택시",
+     "m": 16,
+     "km": 1.7
+    },
+    "nanjingE": {
+     "how": "도보",
+     "m": 14,
+     "km": 0.8
+    },
+    "yuyuan": {
+     "how": "지하철·택시",
+     "m": 17,
+     "km": 2.0
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 16,
+     "km": 1.8
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 20,
+     "km": 3.0
+    },
+    "lujiazui": {
+     "how": "지하철·택시",
+     "m": 19,
+     "km": 2.6
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 51,
+     "km": 15.2
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 56,
+     "km": 33.5
+    }
+   },
+   "access_note": "난징동루 도보 14분 · 와이탄 지하철·택시 16분 · 신톈디 지하철·택시 16분",
+   "good_for": [
+    "쇼핑"
+   ],
+   "free_cancel": null,
+   "breakfast": null,
+   "trip_hotel_id": "135243084",
+   "new": true,
+   "availability": "3인 객실 목록에 없음(2026-12-31 조회)",
+   "available3": false,
+   "own_bed": false,
+   "bed_count": 0,
+   "per_person_krw": null
+  },
+  {
+   "id": "h37",
+   "area": "bund",
+   "name_ko": "상하이 와이탄 국제 건축 단지 리버사이드 아투어 호텔",
+   "name_en": "Shanghai the Bund International Architecture Complex Riverside Atour Hotel",
+   "name_zh": "上海外滩万国建筑群江景亚朵酒店",
+   "stars": null,
+   "rating": "9.5/10 (Trip.com, 447)",
+   "room": "이그제큐티브 패밀리 시티 뷰룸 (퀸침대 1개 & 싱글 침대 1개)",
+   "max_occupancy_shown": 3,
+   "priceB_krw": 1059048,
+   "nightB_krw": 353016,
+   "price_source": "트립닷컴 2026-12-31 (성인 3명·객실 1개, 3박 총액, 세금 포함)",
+   "metro": "위위안 정원 540m, 난징동루 1.2km (트립닷컴 표기 거리)",
+   "lat": 31.232788,
+   "lng": 121.491731,
+   "note": "와이탄 건축군 강변, 조식 3인 포함, 가장 비싼 편",
+   "url": "https://kr.trip.com/hotels/detail/?hotelId=135919596&checkIn=2027-03-20&checkOut=2027-03-23&adult=3&crn=1&curr=KRW",
+   "address": "No. 1 Yan'an East Road, 황푸구, 상하이, 중국",
+   "beds": "퀸 1 + 싱글 1 (2명은 한 침대)",
+   "photos": [
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc2b12000tybu4dz0773_R_960_660_R5_D.jpg",
+     "t": "대표 사진"
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc0p12000tycujg7BF86_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc4412000tybvoilD929_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc5m12000tybx9gvB834_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc6212000tybxao67CE6_R_960_660_R5_D.jpg",
+     "t": ""
+    },
+    {
+     "u": "https://ak-d.tripcdn.com/images/1mc6b12000tybxn0x1357_R_960_660_R5_D.jpg",
+     "t": ""
+    }
+   ],
+   "photo_credit": "사진: 트립닷컴 호텔 페이지",
+   "room_short": "이그제큐티브 패밀리 시티 뷰룸 · 퀸침대 1개 + 싱글 침대 1개",
+   "access": {
+    "bund": {
+     "how": "도보",
+     "m": 14,
+     "km": 0.8
+    },
+    "nanjingE": {
+     "how": "도보",
+     "m": 19,
+     "km": 1.1
+    },
+    "yuyuan": {
+     "how": "도보",
+     "m": 11,
+     "km": 0.6
+    },
+    "xintiandi": {
+     "how": "지하철·택시",
+     "m": 18,
+     "km": 2.2
+    },
+    "jingan": {
+     "how": "지하철·택시",
+     "m": 26,
+     "km": 4.5
+    },
+    "lujiazui": {
+     "how": "도보",
+     "m": 19,
+     "km": 1.1
+    },
+    "hongqiao_station": {
+     "how": "지하철·택시",
+     "m": 56,
+     "km": 16.7
+    },
+    "pvg": {
+     "how": "택시",
+     "m": 53,
+     "km": 31.7
+    }
+   },
+   "access_note": "예원 도보 11분 · 와이탄 도보 14분 · 난징동루 도보 19분",
+   "good_for": [
+    "관광",
+    "야경"
+   ],
+   "free_cancel": "3/20 12:00 전 무료 취소",
+   "breakfast": "조식 3인 포함",
+   "trip_hotel_id": "135919596",
+   "new": true,
+   "available3": true,
+   "own_bed": false,
+   "bed_count": 2,
+   "per_person_krw": 353000.0
   }
  ],
- "checkedAt": "2026-11-27",
- "photoNote": "숙소 사진은 트립닷컴 서버 이미지를 그대로 표시(복사 저장 안 함). 사진이 안 뜨면 예약 링크에서 확인."
+ "picks_note": "추천 표시는 가격·위치(와이탄·난징동루 도보 거리)·평점·침대 구성을 보고 붙인 참고 표시. 최종 선택은 투표로.",
+ "prevCheckedAt": "2026-11-27"
 }

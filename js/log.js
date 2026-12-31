@@ -5,7 +5,8 @@ import * as store from './store.js';
 
 const SECTIONS = [['', '전체 섹션'], ['votes.date|decided.date', '날짜'], ['votes.flight|decided.flight', '항공'], ['votes.hotel|decided.hotel', '숙소'],
   ['likes|customPlaces|comments.place', '장소'], ['plan', '일정'], ['expenses|budget', '경비'], ['checks|customChecks', '체크'], ['members|comments', '기타']];
-export const revertable = l => typeof l.target === 'string' && (l.target === 'plan' || /^plan\.d[1-4]$/.test(l.target) || /^decided\.\w+$/.test(l.target));
+// 날짜는 자료(fixed)로 확정돼 decided.date를 쓰지 않으므로 되돌리기 대상이 아니다
+export const revertable = l => typeof l.target === 'string' && (l.target === 'plan' || /^plan\.d[1-4]$/.test(l.target) || /^decided\.(?!date$)\w+$/.test(l.target));
 const U = () => (S.ui.log ||= { by: '', sec: '' });
 
 export const logLine = l => `<div class="log-item"><div class="t">${esc(l.text || `${l.byName || memberName(l.by)} ${l.action}`)}<br><small class="muted">${esc(fmtTime(l.at))}</small></div>

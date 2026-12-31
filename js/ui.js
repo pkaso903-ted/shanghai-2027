@@ -91,8 +91,11 @@ const P = {
 export const ic = n => `<svg class="ic" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${P[n] || ''}</svg>`;
 
 // 사진 슬라이더: 가로 스냅 + "2/7" + 라벨. 실패한 장은 빼고, 다 실패하면 슬라이더째 숨김
+// 한 번 실패한 주소는 기억해 두고 다시 그리지 않는다 (다시 그릴 때마다 화면이 밀리는 것 방지)
+const badImg = new Set();
+export const imgOk = u => !badImg.has(u);
 export function slider(id, photos, act = '') {
-  const ph = (Array.isArray(photos) ? photos : []).filter(x => x && safeUrl(x.u));
+  const ph = (Array.isArray(photos) ? photos : []).filter(x => x && safeUrl(x.u) && imgOk(safeUrl(x.u)));
   if (!ph.length) return '';
   return `<div class="slider" data-slider="${esc(id)}">
     <div class="slides" data-keep="sl-${esc(id)}">${ph.map((x, i) => `<figure class="slide"${act ? ` data-act="${act}" data-id="${esc(id)}" data-i="${i}"` : ''}><img src="${esc(safeUrl(x.u))}" alt="${esc(x.t || '사진 ' + (i + 1))}" loading="lazy" onerror="window.__slideErr(this)">${x.t ? `<span class="slide-t">${esc(x.t)}</span>` : ''}</figure>`).join('')}</div>
@@ -105,6 +108,7 @@ export function slideCount(sl) {
 }
 if (typeof window !== 'undefined') {
   window.__slideErr = img => {
+    badImg.add(img.getAttribute('src'));
     const sl = img.closest('.slider'), fig = img.closest('.slide');
     // 갤러리(전체 화면)·비교표 사진은 해당 칸만 숨김
     if (!sl) { (fig || img).remove(); return; }

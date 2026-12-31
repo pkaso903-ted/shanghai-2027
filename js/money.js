@@ -10,7 +10,7 @@ const CATS = ['항공', '숙소', '식비', '교통', '관광', '쇼핑', '마�
 const BFIELDS = [['foodPerDayKrw', '식비 (1인 1일)'], ['localTransportKrw', '현지 교통 (1인)'], ['etcKrw', '기타 (1인)'], ['cnyRate', '환율 (원/위안)']];
 
 export function view() {
-  const e = estimate(S.doc, S.data.flights, S.data.hotels), b = budget();
+  const e = estimate(S.doc, S.data.flights, S.data.hotels, S.data.dateCompare), b = budget();
   const exps = Object.entries(S.doc?.expenses || {}).map(([id, x]) => ({ id, ...x })).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || (b.at || 0) - (a.at || 0));
   const st = settle(S.doc?.expenses);
   const total = exps.reduce((a, x) => a + (num(x.amountKrw) || 0), 0);

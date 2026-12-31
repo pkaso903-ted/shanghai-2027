@@ -1,14 +1,15 @@
-import { DAYS, planDateKey, addDays, weekday, closedOn, routeKm, comboFlights, num, MEMBER_IDS, jo } from './calc.js';
+import { DAYS, addDays, weekday, closedOn, routeKm, comboFlights, num, MEMBER_IDS, jo } from './calc.js';
 import { S, esc, empty, memberName, btn, badge, dv, toast } from './ui.js';
 import { commitPlan, render } from './app.js';
 import { allPlaces, placeById, catName } from './place.js';
 import { AIRPORT } from './flight.js';
 import { showMap } from './map.js';
+import { tripDates } from './date.js';
 
 const AP_LONG = { PVG: '푸둥공항', SHA: '훙차오공항', ICN: '인천공항', GMP: '김포공항' };
 export function dayDate(d) {
-  const o = S.data.dateCompare?.options?.[planDateKey(S.doc)];
-  return o?.start ? addDays(o.start, DAYS.indexOf(d)) : null;
+  const { start } = tripDates();
+  return start ? addDays(start, DAYS.indexOf(d)) : null;
 }
 export function dayLabel(d) {
   const iso = dayDate(d), n = DAYS.indexOf(d) + 1;
@@ -27,14 +28,13 @@ export function addToDay(pid, d) {
 const blk = k => DAYS.flatMap(d => day(d).map(b => ({ ...b, d }))).find(b => b.k === k);
 
 export function view() {
-  const opt = planDateKey(S.doc), decided = !!S.doc?.decided?.date;
   const combo = comboFlights(S.data.flights, S.doc?.decided?.flight);
   const placed = new Set(DAYS.flatMap(d => day(d).map(b => b.pid)));
   const U = (S.ui.plan ||= { map: {} });
   const cols = DAYS.map((d, i) => {
     const iso = dayDate(d), blocks = day(d), pts = blocks.map(b => placeById(b.pid)).filter(Boolean);
     const km = routeKm(pts);
-    const top = i === 0 && combo ? `<div class="blk fix">도착 ${esc(combo.out.arr)} ${esc(AP_LONG[combo.out.to] || combo.out.to)}</div>` : '';
+    const top = i === 0 && combo ? `<div class="blk fix">도착 ${combo.out.nextDay ? '다음 날 ' : ''}${esc(combo.out.arr)} ${esc(AP_LONG[combo.out.to] || combo.out.to)}</div>` : '';
     const bottom = i === 3 && combo ? `<div class="blk fix">출발 ${esc(combo.back.dep)} ${esc(AP_LONG[combo.back.from] || combo.back.from)}</div>` : '';
     const rows = blocks.map((b, j) => {
       const p = placeById(b.pid), closed = p && closedOn(p.closed, iso);
@@ -63,8 +63,7 @@ export function view() {
 
   const liked = allPlaces().filter(p => MEMBER_IDS.some(m => S.doc?.likes?.[p.id]?.[m]) && !placed.has(p.id));
   return `<h2>일정 짜기</h2>
-  <p>${decided ? badge('날짜 확정', 'ok') : badge('미확정', 'warn')} ${esc(S.data.dateCompare?.options?.[opt]?.label || opt + '안')} 기준 ${decided ? '' : '(득표 많은 쪽, 동률이면 A)'}</p>
-  ${S.data.dateCompare?.options ? '' : empty('날짜 자료 준비 중')}
+  ${tripDates().label ? `<p>${S.data.dateCompare.fixed ? badge('날짜 확정', 'ok') : ''} ${esc(tripDates().label)}</p>` : empty('날짜 자료 준비 중')}
   <div class="days">${cols}</div>
   <div class="card"><h3>아직 안 넣은 찜 (${liked.length})</h3>
     ${liked.length ? liked.map(p => `<div class="row between"><span>${esc(p.name_ko)} <small>${esc(catName(p.cat))}</small></span><span class="row">${DAYS.map((d, i) => btn(`${i + 1}일`, 'planAddLiked', { id: p.id, d }, 'small')).join('')}</span></div>`).join('') : '<p class="muted">장소 탭에서 찜한 곳이 여기에 나옵니다.</p>'}

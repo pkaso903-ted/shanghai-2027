@@ -1,0 +1,61 @@
+{
+ "checkedAt": "2026-11-26",
+ "options": {
+  "A": {
+   "out": [
+    {
+     "id": "A-o",
+     "dir": "out",
+     "date": "2027-03-19",
+     "dep": "09:00",
+     "arr": "10:00",
+     "from": "ICN",
+     "to": "PVG",
+     "airline": "시험항공",
+     "price": 200000
+    }
+   ],
+   "in": [
+    {
+     "id": "A-i",
+     "dir": "in",
+     "date": "2027-03-22",
+     "dep": "12:00",
+     "arr": "15:00",
+     "from": "PVG",
+     "to": "ICN",
+     "airline": "시험항공",
+     "price": 180000
+    }
+   ]
+  },
+  "B": {
+   "out": [
+    {
+     "id": "B-o",
+     "dir": "out",
+     "date": "2027-03-20",
+     "dep": "09:00",
+     "arr": "10:00",
+     "from": "ICN",
+     "to": "PVG",
+     "airline": "시험항공",
+     "price": 200000
+    }
+   ],
+   "in": [
+    {
+     "id": "B-i",
+     "dir": "in",
+     "date": "2027-03-23",
+     "dep": "12:00",
+     "arr": "15:00",
+     "from": "PVG",
+     "to": "ICN",
+     "airline": "시험항공",
+     "price": null
+    }
+   ]
+  }
+ }
+}

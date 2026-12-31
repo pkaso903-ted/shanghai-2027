@@ -1,0 +1,30 @@
+{
+ "areas": [
+  {
+   "key": "bund",
+   "name": "와이탄"
+  }
+ ],
+ "hotels": [
+  {
+   "id": "h1",
+   "area": "bund",
+   "name_ko": "옛날 호텔",
+   "rating": 9,
+   "beds": "싱글 3 (각자 침대)",
+   "priceA_krw": 300000,
+   "priceB_krw": null,
+   "nightA_krw": 100000
+  },
+  {
+   "id": "h2",
+   "name_en": "No Fields",
+   "available3": null,
+   "access": null,
+   "good_for": null,
+   "photos": null,
+   "free_cancel": null,
+   "breakfast": null
+  }
+ ]
+}

@@ -51,11 +51,6 @@ label.chk { display: inline-flex; align-items: center; gap: 6px; min-height: 44p
 .chips .btn { white-space: nowrap; border-radius: 22px; }
 /* 비교표 */
 table { width: 100%; border-collapse: collapse; }
-.cmp th, .cmp td { border-bottom: 1px solid var(--line); padding: 8px 6px; vertical-align: top; text-align: left; font-size: 15px; word-break: keep-all; overflow-wrap: anywhere; }
-.cmp th { width: 26%; color: var(--muted); font-weight: 600; }
-.cmp td.win { background: var(--good-bg); font-weight: 600; }
-.cmp td.tbd { background: var(--warn-bg); }
-.cmp .note td { border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); padding-top: 0; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; font-size: 13px; }
 /* 항공 */
 .flt { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 6px; background: #fff; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; min-height: 44px; }
@@ -230,12 +225,6 @@ table.menu td:first-child { min-width: 104px; } table.menu .r { text-align: righ
 .acard-b { padding: 12px 16px 16px; }
 .acard-b p { margin: 0 0 6px; }
 .vibe { display: flex; flex-wrap: wrap; }
-/* 날짜 비교표 */
-.cmp { table-layout: fixed; }
-.cmp col.lab { width: 28%; }
-.cmp th:first-child { position: sticky; left: 0; background: #fff; }
-.cmp td.win { color: var(--good); }
-.cmp td .badge { margin: 2px 0 0 0; }
 /* 항공 한 줄 카드 */
 .flt { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; padding: 12px; }
 .flt .t { font-size: 18px; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -261,3 +250,44 @@ table.menu td:first-child { min-width: 104px; } table.menu .r { text-align: righ
 .hcmp { min-width: calc(72px + var(--cols, 3) * 150px); }
 .hcmp th { width: 72px; min-width: 72px; max-width: 72px; }
 .hcmp td { width: auto; min-width: 150px; }
+
+/* v1.2 추천 조합 */
+.pts { list-style: none; margin: 8px 0 0; padding: 0; }
+.pts li { position: relative; padding-left: 16px; margin: 4px 0; }
+.pts li::before { content: ""; position: absolute; left: 0; top: .5em; width: 8px; height: 8px; border-radius: 50%; background: var(--good-line); }
+.pts.warn li::before { background: var(--warn-line); }
+/* v1.2 숙소 요약 카드·비교표 */
+.hgrid { align-items: start; gap: 0 12px; }
+.hcard { padding: 8px 12px; scroll-margin-top: 112px; }
+.hs { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 8px; cursor: pointer; }
+.hs-l { display: flex; flex-direction: column; gap: 4px; }
+.hs-l img { width: 92px; height: 52px; object-fit: cover; border-radius: 8px; background: var(--soft); }
+.hs-r { line-height: 1.4; min-width: 0; }
+.hs-b { grid-column: 1 / -1; }
+.hname { display: block; width: 100%; padding: 0; border: 0; background: none; font: inherit; font-size: 16px; font-weight: 700; line-height: 1.3; color: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.hprice { font-size: 19px; }
+.hrate { margin-left: 6px; font-weight: 700; }
+.hbeds { display: block; } .hbeds .ic { margin-right: 3px; } .hbeds.own { color: var(--good); font-weight: 700; }
+.hs-r small { letter-spacing: -.2px; }
+.hs-r .up, .hs-r .down { white-space: nowrap; }
+.hs-b .badge { margin-bottom: 2px; max-width: 100%; }
+.hs-b .hpick { display: block; width: fit-content; padding: 0 8px; }
+.hline { display: flex; gap: 8px; line-height: 1.4; }
+.hline small { min-width: 0; } .hline small:first-child { flex: 1; }
+.hwho { flex: 0 1 auto; max-width: 60%; font-weight: 700; }
+/* 접힌 카드: 이름 2줄, 나머지 줄은 한 줄로 (펼치면 전부 표시) */
+.hcard:not(.open) .hname { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.hcard:not(.open) :is(.hpick, .hbeds, .hline small) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hcard:not(.open) .hchips { white-space: nowrap; overflow: hidden; }
+.hcard.open .badge { white-space: normal; overflow-wrap: anywhere; }
+.hcard.open .hline { flex-wrap: wrap; } .hcard.open .hline small { max-width: 100%; overflow-wrap: anywhere; }
+.hx { border-top: 1px solid var(--soft); margin-top: 8px; padding-top: 12px; }
+.hx .slider { margin: 0 0 12px; border-radius: 12px; }
+.acc th, .acc td, .htable th, .htable td { padding: 7px 6px; border-bottom: 1px solid var(--soft); text-align: left; }
+.acc th, .htable th { font-size: 13px; color: var(--muted); }
+.acc th:last-child, .acc td:last-child, .htable .n { text-align: right; font-variant-numeric: tabular-nums; }
+.htable th, .htable td { white-space: nowrap; font-size: 14px; }
+.htable tbody tr { cursor: pointer; }
+.htable th:first-child, .htable td:first-child { position: sticky; left: 0; background: #fff; box-shadow: 1px 0 0 var(--line); white-space: normal; min-width: 128px; }
+.htable button { min-height: 44px; width: 100%; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: var(--pri); text-align: left; cursor: pointer; }
+.hname:focus-visible, .htable button:focus-visible { outline: 3px solid #7aa7f0; outline-offset: 1px; }
