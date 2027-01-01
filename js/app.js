@@ -12,7 +12,7 @@ import * as money from './money.js';
 import * as check from './check.js';
 import * as logsec from './log.js';
 
-export const APP_VERSION = '1.3.4';
+export const APP_VERSION = '1.3.5';
 const TRIP_ID = 'sh27-b2yiwx52n136pjcnoa37';
 S.trip = tripFromQuery(location.search, TRIP_ID);
 const ME_KEY = 'sh27-me-' + S.trip;

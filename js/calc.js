@@ -198,7 +198,7 @@ export function dday(iso, today = new Date()) {
 }
 
 // rating 값: 숫자 / 문자열 / {score,count}
-const RATING_LABEL = { google: '구글', dianping: '다중뎬핑', tripadvisor: '트립어드바이저', other: '기타' };
+const RATING_LABEL = { google: '구글', trip: '트립닷컴', dianping: '다중뎬핑', tripadvisor: '트립어드바이저', other: '기타' };
 export function fmtCount(n) {
   if (num(n) == null) return String(n ?? '');
   return n >= 10000 ? `${+(n / 10000).toFixed(1)}만` : n.toLocaleString('ko-KR');
@@ -221,7 +221,7 @@ export function ratingText(rating) {
 export function ratingScore(rating) {
   if (rating == null) return -1;
   if (typeof rating !== 'object') return parseFloat(rating) || -1;
-  for (const k of ['google', 'dianping', 'tripadvisor', 'other']) {
+  for (const k of ['google', 'trip', 'dianping', 'tripadvisor', 'other']) {
     const v = rating[k];
     const s = typeof v === 'object' && v ? v.score ?? v.value ?? v.rating : v;
     const n = parseFloat(s);

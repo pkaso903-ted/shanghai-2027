@@ -155,7 +155,8 @@ function listHtml() {
     && (!q || [p.name_ko, p.name_zh, p.name_en, p.oneliner].some(s => String(s || '').toLowerCase().includes(q))));
   const byName = (a, b) => pname(a).localeCompare(pname(b), 'ko');
   const likes = rank('place', () => Object.fromEntries(all.map(p => [p.id, likesOf(p.id).length])));
-  if (u.sort === 'likes') list.sort((a, b) => (likes[b.id] || 0) - (likes[a.id] || 0) || byName(a, b));
+  // 동점은 allPlaces() 순서 유지: 데이터 순서(추천 순) → 직접 추가한 장소
+  if (u.sort === 'likes') list.sort((a, b) => (likes[b.id] || 0) - (likes[a.id] || 0));
   else if (u.sort === 'rating') list.sort((a, b) => ratingScore(b.rating) - ratingScore(a.rating));
   else list.sort(byName);
   const as = u.cat === 'all' && !q && !u.area ? areas() : [];

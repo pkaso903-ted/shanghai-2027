@@ -1,37 +1,291 @@
 [
  {
   "cat": "food",
-  "name_en": "Jia Jia Tang Bao",
-  "branch": "황허루 90호 본점",
-  "hours": "09:00 오픈",
+  "name_en": "Long Time Ago Mutton Chuan",
+  "branch": "난징루 제일백화점점 (B관 6층)",
+  "hours": "심야까지",
+  "closed": "",
+  "reservation": "권장",
+  "queue": "저녁 1~2시간 대기, 위챗·앱 사전 줄서기 필수",
+  "duration_min": 90,
+  "tips": "좌표는 제일백화점 건물 기준(지점 층 확인 필요). 2시간 전 원격 줄서기 / 후기: 제일백화점점은 저녁 대기 길다(평일 14:30에도 30분+). 위챗 원격 줄서기. 가지볶음·옥수수 추천",
+  "sources": [
+   "https://www.google.com/maps/search/Long%20Time%20Ago%20Mutton%20Chuan%20Shanghai",
+   "https://view42.tistory.com/1643",
+   "https://m.blog.naver.com/jadore_yoon/223814952767",
+   "https://www.youtube.com/watch?v=UhRm1eK8Xj4",
+   "https://www.youtube.com/watch?v=6AdJDmlBfUk"
+  ],
+  "id": "f24",
+  "sub": "꼬치·룽샤",
+  "name_ko": "헌지우이치엔 양꼬치",
+  "name_zh": "很久以前羊肉串",
+  "area": "인민광장",
+  "oneliner": "한국 유튜브 20편 최다 언급 양꼬치, 직접 구워줌",
+  "must_order": [
+   "양꼬치",
+   "구운 옥수수·가지",
+   "생맥주"
+  ],
+  "price_cny": "99",
+  "rating": {
+   "trip": "4.5/5 (6)",
+   "google": "4.4 (43) 다푸루점 / 4.8 (25) 창리루점"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 20편·블로그 4건 추천 / 한국 블로그 3곳 이상 추천, 현지인도 대기",
+  "lat": 31.236012,
+  "lng": 121.474516,
+  "photo": "photos/gen_skewer.jpg",
+  "photoGeneric": true
+ },
+ {
+  "cat": "food",
+  "sub": "딤섬·광둥",
+  "name_ko": "점도덕",
+  "name_zh": "点都德",
+  "name_en": "Diandoude",
+  "branch": "中海环宇荟店 (환위후이점)",
+  "area": "신톈디·화이하이루",
+  "oneliner": "한국 후기 유튜브 13편·블로그 5건 · 금사 홍미창펀",
+  "must_order": [
+   "금사 홍미창펀 金莎红米肠",
+   "하가우 虾饺皇",
+   "차슈바오 蜜汁叉烧包"
+  ],
+  "price_cny": "104",
+  "rating": {
+   "trip": "4.4/5 (116)"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 13편·블로그 5건 추천 / 트립 4.4/5 (116)",
+  "hours": "09:00-21:30",
+  "reservation": "예약 불가(한국어 트립 모먼트 후기 기준), 현장 대기",
+  "queue": "따종디엔핑 원격 줄서기 가능(후기). 피크타임 대기 잦음, 주말 점심 약 30분 사례. 주문은 테이블 QR",
+  "tips": "홍미창펀+하가우에 오이무침 조합이 흔한 주문. 한국 여권 제시 시 메뉴 1개 무료 이벤트 후기 있음(유효기간 2025-08-31로 안내된 적 있어 현재 여부 미확인). 쇼핑몰 안이라 화장실 깨끗 / 후기: 홍미창펀(새우튀김 창펀) 필수. 지점 여러 곳, 가까운 곳으로",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/restaurant-55901155",
+   "https://kr.trip.com/moments/detail/shanghai-2-140329716",
+   "https://hk.trip.com/moments/poi-diandoude-55901155",
+   "https://www.youtube.com/watch?v=PA_xN0dz09M",
+   "https://www.youtube.com/watch?v=6AdJDmlBfUk"
+  ],
+  "lat": 31.211541,
+  "lng": 121.476469,
+  "photo": "photos/gen_dimsum.jpg",
+  "photoGeneric": true,
+  "id": "f29"
+ },
+ {
+  "cat": "food",
+  "sub": "꼬치·룽샤",
+  "name_ko": "홍쿠이지아",
+  "name_zh": "红盔甲·小龙虾",
+  "name_en": "Hongkuijia Crayfish",
+  "branch": "人民广场店 (亚龙国际广场 2F)",
+  "area": "인민광장",
+  "oneliner": "한국 후기 유튜브 12편·블로그 1건 · 마늘 룽샤",
+  "must_order": [
+   "마늘 룽샤 蒜蓉/蒜香小龙虾",
+   "경전 십삼향 룽샤 经典十三香",
+   "냉장 룽샤 精品冰镇龙虾"
+  ],
+  "price_cny": "187",
+  "rating": {
+   "trip": "4.8/5 (102)"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 12편·블로그 1건 추천 / 트립 4.8/5 (102)",
+  "hours": "11:00-14:00, 16:30-익일 02:30",
+  "queue": "온라인 사전 번호표(线上取号) 가능하다는 후기(트립 모먼트). 따종디엔핑 '상하이 룽샤 인기 1위' 표기",
+  "tips": "직원이 껍질 까주는 서비스(剥虾) 있음. 장갑·앞치마 제공. 남은 십삼향 소스에 면(公仔面)이나 볶음밥 비벼 먹는 조합 인기. 늦게까지 영업해 야식용 / 후기: 마늘 룽샤 추천, 새벽 2시 반까지. 배달보다 매장이 낫다는 후기",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/restaurant-29956012",
+   "https://hk.trip.com/moments/poi-city-29956012",
+   "https://kr.trip.com/moments/detail/shanghai-2-138958528",
+   "https://you.ctrip.com/food/2/15157834.html",
+   "https://www.youtube.com/watch?v=PA_xN0dz09M",
+   "https://www.youtube.com/watch?v=UhRm1eK8Xj4"
+  ],
+  "lat": 31.227087,
+  "lng": 121.480296,
+  "photo": "photos/gen_skewer.jpg",
+  "photoGeneric": true,
+  "id": "f30"
+ },
+ {
+  "cat": "food",
+  "name_en": "Jesse (Lao Ji Shi)",
+  "branch": "싱예타이구후이(兴业太古汇) L2 지점 권장 / 톈핑루 원조점은 구글 3.5",
+  "hours": "",
+  "closed": "",
+  "reservation": "권장",
+  "queue": "저녁 대기 길어 따종디엔핑 줄서기/예약",
+  "duration_min": 90,
+  "tips": "3인이면 4~5요리. 달고 기름진 맛이라 채소 1개 추가 / 후기: 김부경: 홍소육 \"이제껏 먹은 중국식 삼겹살 중 원탑\". 웨이팅 있음",
+  "sources": [
+   "https://www.google.com/maps/search/Laojishi%20%E7%9F%B3%E9%97%A8%E4%B8%80%E8%B7%AF288%20Shanghai",
+   "https://www.google.com/maps/search/Jesse%20restaurant%20Tianping%20Road",
+   "https://www.youtube.com/watch?v=6AdJDmlBfUk",
+   "https://www.youtube.com/watch?v=832-7C04crk"
+  ],
+  "id": "f06",
+  "sub": "상하이요리",
+  "name_ko": "라오지스",
+  "name_zh": "老吉士",
+  "area": "징안사",
+  "oneliner": "홍샤오러우·대추찰밥 등 정통 본방차이 명가",
+  "must_order": [
+   "홍샤오러우(동파육 스타일)",
+   "총유 생선(葱烤鲫鱼)",
+   "대추 찹쌀(心太软)"
+  ],
+  "price_cny": "150~250",
+  "rating": {
+   "google": "4.6 (38) 타이구후이점 / 3.5 (98) 톈핑루점",
+   "trip": "4.6/5 (761)"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 9편·블로그 1건 추천 / 상하이 본방차이 대표 브랜드로 한국 블로그 필수 맛집 단골, 타이구후이점 구글 4.6",
+  "lat": 31.22833,
+  "lng": 121.46323,
+  "photo": "photos/gen_food4.jpg",
+  "photoGeneric": true
+ },
+ {
+  "cat": "food",
+  "sub": "매운요리",
+  "name_ko": "페이다추 라자오차오러우",
+  "name_zh": "费大厨辣椒炒肉",
+  "name_en": "Fei Da Chu",
+  "branch": "人广来福士店 (래플스시티 7층)",
+  "area": "인민광장",
+  "oneliner": "한국 후기 유튜브 3편 · 페이다추 고추돼지고기볶음",
+  "must_order": [
+   "페이다추 고추돼지고기볶음 费大厨辣椒炒肉",
+   "피단 청고추 가지무침 皮蛋青椒擂茄子",
+   "뚝배기 연두부 大厨砂锅嫩豆腐"
+  ],
+  "price_cny": "82",
+  "rating": {
+   "trip": "5.0/5 (1)"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 3편 추천 / 트립 5.0/5 (1)",
+  "hours": "11:00-21:00 (트립). 난징동루 悦荟广场店은 11:00-14:30, 17:00-21:00 후기",
+  "reservation": "따종디엔핑 예약 가능(한국어 블로그, 悦荟广场店 기준)",
+  "queue": "따종디엔핑 원격 줄서기·위챗 웨이팅 가능(블로그)",
+  "tips": "직영 운영이라 배달 없음(블로그). 대안 지점: 悦荟广场店(南京东路353号 悦荟广场 5층, 고덕 좌표 31.236652,121.483525), 따종디엔핑 4.7·1인 78위안. 추천 메뉴는 따종디엔핑 悦荟广场店 추천 순위 기준 / 후기: 또떠남: \"일행 다 박수 친 맛\" 피단 가지무침. 트립 리뷰는 적음",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/restaurant-136418432",
+   "https://m.blog.naver.com/tjdgur119/224270603186",
+   "http://m.dianping.com/shop/1551323402?msource=applemaps",
+   "https://www.youtube.com/watch?v=OrNvBu26NQo",
+   "https://www.youtube.com/watch?v=UhRm1eK8Xj4"
+  ],
+  "lat": 31.232254,
+  "lng": 121.476652,
+  "photo": "photos/gen_food3.jpg",
+  "photoGeneric": true,
+  "id": "f37"
+ },
+ {
+  "cat": "food",
+  "sub": "훠궈",
+  "name_ko": "훙지에라오 훠궈",
+  "name_zh": "鸿姐老火锅",
+  "branch": "静安店",
+  "area": "징안사",
+  "oneliner": "한국 후기 유튜브 1편 · 연한 소고기",
+  "must_order": [
+   "嫩牛肉(연한 소고기)",
+   "鲜鸭血(오리선지)",
+   "鲜鹅肠(거위창자)"
+  ],
+  "price_cny": "120",
+  "rating": {
+   "trip": "4.5/5 (59)"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 1편 추천 / 트립 4.5/5 (59)",
+  "hours": "월 11:00-14:00,16:00-02:00 / 화~일 11:00-02:00 (트립)",
+  "reservation": "따종디엔핑 원격 줄서기 가능(블로그)",
+  "tips": "디저트 醪糟冰汤圆 인기",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/restaurant-31018931",
+   "https://mkyungs2.tistory.com/100",
+   "https://www.youtube.com/watch?v=OrNvBu26NQo"
+  ],
+  "lat": 31.226377,
+  "lng": 121.449116,
+  "photo": "photos/gen_food3.jpg",
+  "photoGeneric": true,
+  "id": "f45"
+ },
+ {
+  "cat": "food",
+  "name_en": "Yang's Fried-Dumpling",
+  "branch": "닝보루 178호점(난징동루 인근), 시내 곳곳",
+  "hours": "~21:00",
   "closed": "",
   "reservation": "불필요",
-  "queue": "점심 피크 15~30분, 오전 일찍 가면 짧음",
-  "duration_min": 45,
-  "tips": "인기 메뉴는 오후에 품절되기도 함. 황허루 미식거리와 묶기",
+  "queue": "거의 없음, QR 주문",
+  "duration_min": 30,
+  "tips": "육즙 뜨거우니 살짝 물어 구멍 내고 먹기",
   "sources": [
-   "https://www.google.com/maps/search/Jia%20Jia%20Tang%20Bao%20Shanghai",
-   "https://suyakaya.tistory.com/210"
+   "https://www.google.com/maps/search/Yang's%20Fried%20Dumpling%20Ningbo%20Road%20Shanghai",
+   "https://m.blog.naver.com/PostView.naver?blogId=ppugiya&logNo=223786164085",
+   "https://www.youtube.com/watch?v=OrNvBu26NQo"
   ],
-  "id": "f01",
-  "sub": "샤오롱바오",
-  "name_ko": "자자탕바오(가가탕포)",
-  "name_zh": "佳家汤包",
-  "area": "인민광장",
-  "oneliner": "구글 리뷰 1,200개+ 상하이 대표 탕바오집",
+  "id": "f04",
+  "sub": "샤오롱바오·만두",
+  "name_ko": "샤오양셩지엔(양스덤플링)",
+  "name_zh": "小杨生煎",
+  "area": "와이탄·난징동루",
+  "oneliner": "바닥 바삭 육즙 폭발 셩지엔빠오 대표 체인",
   "must_order": [
-   "게살돼지고기 탕바오",
-   "파기름 비빔면",
-   "게살국수"
+   "셩지엔(새우·돼지고기)",
+   "우육 당면탕"
   ],
-  "price_cny": "40~100",
+  "price_cny": "20~40",
   "rating": {
-   "google": "4.3 (1,231)"
+   "google": "4.4 (406)"
   },
-  "evidence": "구글 1,231리뷰, 한국 블로그 단골 코스(황허루)",
-  "lat": 31.234577,
-  "lng": 121.470821,
-  "photo": "photos/gen_food1.jpg",
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 3편·블로그 1건 추천 / 구글 406리뷰(닝보루점), 한국 블로그 상하이 필수 리스트 상위",
+  "lat": 31.2392629,
+  "lng": 121.4836005,
+  "photo": "photos/gen_food2.jpg",
+  "photoGeneric": true
+ },
+ {
+  "cat": "food",
+  "name_en": "Dahuchun",
+  "branch": "쓰촨중루(四川南路 11호) 본점",
+  "hours": "~21:00",
+  "closed": "",
+  "reservation": "불필요",
+  "queue": "아침·점심 짧은 줄",
+  "duration_min": 30,
+  "tips": "샤오양과 비교 시식 추천(피 스타일이 다름) / 후기: 피가 두꺼운 발효피 셩젠. 새우 셩젠 추천(김부경)",
+  "sources": [
+   "https://www.google.com/maps/search/Dahuchun%20Sichuan%20Road%20Shanghai",
+   "https://www.youtube.com/watch?v=832-7C04crk",
+   "https://www.youtube.com/watch?v=okeVojccJsI"
+  ],
+  "id": "f05",
+  "sub": "샤오롱바오·만두",
+  "name_ko": "다후춘",
+  "name_zh": "大壶春",
+  "area": "와이탄·난징동루",
+  "oneliner": "1932년 노포, 두툼한 발효피 셩지엔 원조파",
+  "must_order": [
+   "셩지엔",
+   "우육탕"
+  ],
+  "price_cny": "20~40",
+  "rating": {
+   "google": "4.3 (205)",
+   "trip": "4.7/5 (884)",
+   "other": "미쉐린 빕구르망 2026"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 5편 추천 / 구글 205리뷰, 상하이 셩지엔 양대 노포",
+  "lat": 31.231913,
+  "lng": 121.490477,
+  "photo": "photos/gen_food2.jpg",
   "photoGeneric": true
  },
  {
@@ -48,10 +302,11 @@
    "https://www.google.com/maps/search/Lailai%20Snack%20Dumpling%20Shanghai",
    "https://guide.michelin.com/en/cn/shanghai-municipality/shanghai/restaurants/bib-gourmand",
    "https://m.blog.naver.com/nyam_theworld/223738253663",
-   "https://m.blog.naver.com/jadore_yoon/223814952767"
+   "https://m.blog.naver.com/jadore_yoon/223814952767",
+   "https://www.youtube.com/watch?v=6AdJDmlBfUk"
   ],
   "id": "f02",
-  "sub": "샤오롱바오",
+  "sub": "샤오롱바오·만두",
   "name_ko": "라이라이샤오롱",
   "name_zh": "莱莱小笼",
   "area": "와이탄·난징동루",
@@ -64,9 +319,10 @@
   "price_cny": "30~70",
   "rating": {
    "google": "4.4 (559)",
-   "other": "Michelin Bib Gourmand"
+   "other": "미쉐린 빕구르망 2026",
+   "trip": "4.4/5 (223)"
   },
-  "evidence": "미쉐린 빕구르망 + 구글 559리뷰 + 한국 블로그 다수 \"또 가고 싶은 집\"",
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 3편 추천 / 미쉐린 빕구르망 + 구글 559리뷰 + 한국 블로그 다수 \"또 가고 싶은 집\"",
   "lat": 31.236185,
   "lng": 121.477313,
   "photo": "photos/gen_food1.jpg",
@@ -74,178 +330,108 @@
  },
  {
   "cat": "food",
-  "name_en": "Nanxiang Steamed Bun",
-  "branch": "예원 본점(위위안 연못 앞)",
-  "hours": "",
+  "name_en": "Jia Jia Tang Bao",
+  "branch": "황허루 90호 본점",
+  "hours": "09:00 오픈",
   "closed": "",
   "reservation": "불필요",
-  "queue": "1층 테이크아웃 줄 김, 2~3층 착석은 비싸지만 빠름",
+  "queue": "점심 피크 15~30분, 오전 일찍 가면 짧음",
   "duration_min": 45,
-  "tips": "관광지 가격·평점 3.8로 맛 자체는 호불호. 예원 관광 겸 1번만",
+  "tips": "인기 메뉴는 오후에 품절되기도 함. 황허루 미식거리와 묶기 / 후기: 김부경: 라이라이보다 약간 낫고 게살국수도 장씨네보다 낫다",
   "sources": [
-   "https://www.google.com/maps/search/%E5%8D%97%E7%BF%94%E9%A6%92%E5%A4%B4%E5%BA%97%20%E8%B1%AB%E5%9B%AD",
-   "https://guide.michelin.com/en/cn/shanghai-municipality/shanghai/restaurants/bib-gourmand",
-   "https://m.blog.naver.com/PostView.naver?blogId=ppugiya&logNo=223786164085"
+   "https://www.google.com/maps/search/Jia%20Jia%20Tang%20Bao%20Shanghai",
+   "https://suyakaya.tistory.com/210",
+   "https://www.youtube.com/watch?v=OrNvBu26NQo",
+   "https://www.youtube.com/watch?v=6AdJDmlBfUk"
   ],
-  "id": "f03",
-  "sub": "샤오롱바오",
-  "name_ko": "난샹만터우뎬(남상만두점)",
-  "name_zh": "南翔馒头店",
-  "area": "예원",
-  "oneliner": "예원 원조 샤오롱바오, 미쉐린 빕구르망",
+  "id": "f01",
+  "sub": "샤오롱바오·만두",
+  "name_ko": "자자탕바오(가가탕포)",
+  "name_zh": "佳家汤包",
+  "area": "인민광장",
+  "oneliner": "구글 리뷰 1,200개+ 상하이 대표 탕바오집",
   "must_order": [
-   "게살 샤오롱바오",
-   "돼지고기 샤오롱바오"
+   "게살돼지고기 탕바오",
+   "파기름 비빔면",
+   "게살국수"
   ],
-  "price_cny": "50~120",
+  "price_cny": "40~100",
   "rating": {
-   "google": "3.8 (759)",
-   "other": "Michelin Bib Gourmand"
+   "google": "4.3 (1,231)",
+   "trip": "4.4/5 (224)"
   },
-  "evidence": "미쉐린 빕구르망 + 구글 759리뷰, 한국 상하이 맛집 리스트 단골",
-  "lat": 31.2267213,
-  "lng": 121.4915495,
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 3편 추천 / 구글 1,231리뷰, 한국 블로그 단골 코스(황허루)",
+  "lat": 31.234577,
+  "lng": 121.470821,
   "photo": "photos/gen_food1.jpg",
   "photoGeneric": true
  },
  {
   "cat": "food",
-  "name_en": "Yang's Fried-Dumpling",
-  "branch": "닝보루 178호점(난징동루 인근), 시내 곳곳",
-  "hours": "~21:00",
-  "closed": "",
-  "reservation": "불필요",
-  "queue": "거의 없음, QR 주문",
-  "duration_min": 30,
-  "tips": "육즙 뜨거우니 살짝 물어 구멍 내고 먹기",
-  "sources": [
-   "https://www.google.com/maps/search/Yang's%20Fried%20Dumpling%20Ningbo%20Road%20Shanghai",
-   "https://m.blog.naver.com/PostView.naver?blogId=ppugiya&logNo=223786164085"
-  ],
-  "id": "f04",
-  "sub": "셩지엔",
-  "name_ko": "샤오양셩지엔(양스덤플링)",
-  "name_zh": "小杨生煎",
-  "area": "와이탄·난징동루",
-  "oneliner": "바닥 바삭 육즙 폭발 셩지엔빠오 대표 체인",
+  "sub": "카페·디저트",
+  "name_ko": "릴리안 에그타르트",
+  "name_zh": "莉莲蛋挞",
+  "name_en": "Lillian Bakery",
+  "branch": "新世界店 (신세계성 B1)",
+  "area": "인민광장",
+  "oneliner": "한국 후기 유튜브 7편·블로그 1건 · 에그타르트",
   "must_order": [
-   "셩지엔(새우·돼지고기)",
-   "우육 당면탕"
+   "에그타르트 蛋挞",
+   "6인치 치즈케이크 芝士蛋糕"
   ],
-  "price_cny": "20~40",
+  "price_cny": "26",
   "rating": {
-   "google": "4.4 (406)"
+   "trip": "4.5/5 (351)"
   },
-  "evidence": "구글 406리뷰(닝보루점), 한국 블로그 상하이 필수 리스트 상위",
-  "lat": 31.2392629,
-  "lng": 121.4836005,
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 7편·블로그 1건 추천 / 트립 4.5/5 (351)",
+  "hours": "10:00-22:00",
+  "reservation": "해당 없음(포장 위주)",
+  "tips": "난징동루 보행가 건너편 신세계성 B1(에스컬레이터 이용). 포장해 가는 손님이 대부분. 치즈케이크는 트립 리뷰 언급 기준",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/restaurant-50506963",
+   "https://www.trip.com/moments/detail/shanghai-2-147042772",
+   "https://www.youtube.com/watch?v=OrNvBu26NQo"
+  ],
+  "lat": 31.234742,
+  "lng": 121.473481,
   "photo": "photos/gen_food2.jpg",
-  "photoGeneric": true
+  "photoGeneric": true,
+  "id": "f31"
  },
  {
   "cat": "food",
-  "name_en": "Dahuchun",
-  "branch": "쓰촨중루(四川南路 11호) 본점",
-  "hours": "~21:00",
-  "closed": "",
-  "reservation": "불필요",
-  "queue": "아침·점심 짧은 줄",
-  "duration_min": 30,
-  "tips": "샤오양과 비교 시식 추천(피 스타일이 다름)",
-  "sources": [
-   "https://www.google.com/maps/search/Dahuchun%20Sichuan%20Road%20Shanghai"
-  ],
-  "id": "f05",
-  "sub": "셩지엔",
-  "name_ko": "다후춘",
-  "name_zh": "大壶春",
-  "area": "와이탄·난징동루",
-  "oneliner": "1932년 노포, 두툼한 발효피 셩지엔 원조파",
+  "sub": "길거리",
+  "name_ko": "산둥잡곡전병",
+  "name_zh": "山东杂粮煎饼",
+  "name_en": "Shandong Zaliang Jianbing",
+  "branch": "德仁里店 (广西北路430号)",
+  "area": "인민광장",
+  "oneliner": "한국 후기 유튜브 6편·블로그 1건 · 잡곡 젠빙",
   "must_order": [
-   "셩지엔",
-   "우육탕"
+   "잡곡 젠빙 杂粮煎饼",
+   "매운맛 젠빙",
+   "소시지 추가 젠빙"
   ],
-  "price_cny": "20~40",
-  "rating": {
-   "google": "4.3 (205)"
-  },
-  "evidence": "구글 205리뷰, 상하이 셩지엔 양대 노포",
-  "lat": 31.231913,
-  "lng": 121.490477,
+  "price_cny": "6~38",
+  "rating": {},
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 6편·블로그 1건 추천",
+  "hours": "06:00-18:00 (2026 블로그)",
+  "reservation": "해당 없음(포장)",
+  "queue": "아침 8~9시 방문 시 한국인 줄 10~20분 대기 사례",
+  "tips": "난징동루에서 도보 약 10분, 공사 중인 골목 안. 소시지 향이 강하다는 평도 있음. 좌표는 고덕지도(GCJ-02)",
+  "sources": [
+   "https://www.amap.com/place/B0FFJCZH54",
+   "https://m.blog.naver.com/melog00/224365812070",
+   "https://kr.trip.com/blog/shanghai-restaurant-recommendation-best10",
+   "https://shuniu.travel/place/294/shandong-zaling-jinbng-derenli-store",
+   "https://www.youtube.com/watch?v=XEfkGYfi49Q",
+   "https://www.youtube.com/watch?v=832-7C04crk"
+  ],
+  "lat": 31.236264,
+  "lng": 121.476833,
   "photo": "photos/gen_food2.jpg",
-  "photoGeneric": true
- },
- {
-  "cat": "food",
-  "name_en": "Jesse (Lao Ji Shi)",
-  "branch": "싱예타이구후이(兴业太古汇) L2 지점 권장 / 톈핑루 원조점은 구글 3.5",
-  "hours": "",
-  "closed": "",
-  "reservation": "권장",
-  "queue": "저녁 대기 길어 따종디엔핑 줄서기/예약",
-  "duration_min": 90,
-  "tips": "3인이면 4~5요리. 달고 기름진 맛이라 채소 1개 추가",
-  "sources": [
-   "https://www.google.com/maps/search/Laojishi%20%E7%9F%B3%E9%97%A8%E4%B8%80%E8%B7%AF288%20Shanghai",
-   "https://www.google.com/maps/search/Jesse%20restaurant%20Tianping%20Road"
-  ],
-  "id": "f06",
-  "sub": "본방차이",
-  "name_ko": "라오지스",
-  "name_zh": "老吉士",
-  "area": "징안사",
-  "oneliner": "홍샤오러우·대추찰밥 등 정통 본방차이 명가",
-  "must_order": [
-   "홍샤오러우(동파육 스타일)",
-   "총유 생선(葱烤鲫鱼)",
-   "대추 찹쌀(心太软)"
-  ],
-  "price_cny": "150~250",
-  "rating": {
-   "google": "4.6 (38) 타이구후이점 / 3.5 (98) 톈핑루점"
-  },
-  "evidence": "상하이 본방차이 대표 브랜드로 한국 블로그 필수 맛집 단골, 타이구후이점 구글 4.6",
-  "lat": 31.22833,
-  "lng": 121.46323,
-  "photo": "photos/gen_food4.jpg",
-  "photoGeneric": true
- },
- {
-  "cat": "food",
-  "name_en": "Lan Xin (Jinxian Road)",
-  "branch": "진셴루 130호",
-  "hours": "10:00 오픈",
-  "closed": "",
-  "reservation": "권장",
-  "queue": "좁은 가게라 피크 30분+",
-  "duration_min": 75,
-  "tips": "오픈 직후 방문 추천, 현금·알리페이 준비",
-  "sources": [
-   "https://www.google.com/maps/search/Lanxin%20Restaurant%20Jinxian%20Road",
-   "https://guide.michelin.com/en/cn/shanghai-municipality/shanghai/restaurants/bib-gourmand",
-   "https://m.blog.naver.com/nyam_theworld/223738253663"
-  ],
-  "id": "f07",
-  "sub": "본방차이",
-  "name_ko": "란신찬팅",
-  "name_zh": "兰心餐厅",
-  "area": "신톈디·화이하이루",
-  "oneliner": "미쉐린 빕구르망 작은 노포 상하이 가정식",
-  "must_order": [
-   "홍샤오러우",
-   "유폭하(油爆虾)",
-   "총유 생선"
-  ],
-  "price_cny": "100~150",
-  "rating": {
-   "google": "4.1 (71)",
-   "other": "Michelin Bib Gourmand"
-  },
-  "evidence": "미쉐린 빕구르망 + 한국 블로그 빕구르망 맛집 소개",
-  "lat": 31.221671,
-  "lng": 121.459856,
-  "photo": "photos/gen_food4.jpg",
-  "photoGeneric": true
+  "photoGeneric": true,
+  "id": "f33"
  },
  {
   "cat": "food",
@@ -261,7 +447,7 @@
    "https://www.google.com/maps/search/Guangming%20Cun%20Huaihai%20Road%20Shanghai"
   ],
   "id": "f08",
-  "sub": "본방차이",
+  "sub": "상하이요리",
   "name_ko": "광밍춘",
   "name_zh": "光明邨大酒家",
   "area": "신톈디·화이하이루",
@@ -272,7 +458,8 @@
   ],
   "price_cny": "20~80",
   "rating": {
-   "google": "4.3 (71)"
+   "google": "4.3 (71)",
+   "trip": "4.7/5 (622)"
   },
   "evidence": "상하이 현지인 줄서기 명물 노포, 구글 4.3",
   "lat": 31.2205026,
@@ -282,106 +469,104 @@
  },
  {
   "cat": "food",
-  "name_en": "Shanghai Lao Fan Dian",
-  "branch": "예원 본점",
-  "hours": "",
-  "closed": "",
-  "reservation": "권장",
-  "queue": "점심 단체 많음",
-  "duration_min": 90,
-  "tips": "관광지 가격. 예원 일정과 묶을 때만",
-  "sources": [
-   "https://www.google.com/maps/search/%E4%B8%8A%E6%B5%B7%E8%80%81%E9%A5%AD%E5%BA%97%20%E8%B1%AB%E5%9B%AD"
-  ],
-  "id": "f09",
-  "sub": "본방차이",
-  "name_ko": "상하이라오판뎬",
-  "name_zh": "上海老饭店",
-  "area": "예원",
-  "oneliner": "1875년 창업, 예원 안 정통 본방차이 노포",
-  "must_order": [
-   "팔보오리(八宝鸭)",
-   "홍샤오러우",
-   "새우볶음(清炒虾仁)"
-  ],
-  "price_cny": "200~350",
-  "rating": {
-   "google": "4.1 (118)"
-  },
-  "evidence": "150년 노포, 구글 118리뷰",
-  "lat": 31.227672,
-  "lng": 121.490738,
-  "photo": "photos/gen_food4.jpg",
-  "photoGeneric": true
- },
- {
-  "cat": "food",
-  "name_en": "Fu 1088",
-  "branch": "전닝루 375호 양옥",
-  "hours": "",
-  "closed": "",
-  "reservation": "필수",
-  "queue": "예약제",
-  "duration_min": 120,
-  "tips": "최소 소비 있음. 특별한 저녁 1회용",
-  "sources": [
-   "https://www.google.com/maps/search/Fu%201088%20Shanghai"
-  ],
-  "id": "f10",
-  "sub": "본방차이",
-  "name_ko": "푸1088",
-  "name_zh": "福1088",
-  "area": "기타",
-  "oneliner": "1930년대 양옥 룸에서 먹는 고급 상하이요리",
-  "must_order": [
-   "훈제생선(熏鱼)",
-   "홍샤오러우",
-   "게살두부"
-  ],
-  "price_cny": "400~600",
-  "rating": {
-   "google": "4.3 (96)"
-  },
-  "evidence": "구글 96리뷰, 외국인 대상 고급 본방차이 대표",
-  "lat": 31.2219363,
-  "lng": 121.4358949,
-  "photo": "photos/gen_food4.jpg",
-  "photoGeneric": true
- },
- {
-  "cat": "food",
-  "name_en": "Shanghai Grandmother Restaurant",
-  "branch": "푸저우루 70호점",
-  "hours": "11:00~22:00",
-  "closed": "",
-  "reservation": "권장",
-  "queue": "따종디엔핑 원격 줄서기 가능",
-  "duration_min": 60,
-  "tips": "호불호 있음. 와이탄 야경 전 무난한 저녁용",
-  "sources": [
-   "https://www.google.com/maps/search/Shanghai%20Grandmother%20Restaurant%20Fuzhou%20Road",
-   "https://mkyungs2.tistory.com/100"
-  ],
-  "id": "f11",
-  "sub": "본방차이",
-  "name_ko": "상하이 그랜드마더(라오라오)",
-  "name_zh": "上海姥姥家常饭馆",
+  "sub": "게요리",
+  "name_ko": "장씨네 게살국수",
+  "name_zh": "庄氏隆兴·非遗蟹点",
+  "name_en": "Zhuang Shi Long Xing",
+  "branch": "南京东路店 (浙江中路441号)",
   "area": "와이탄·난징동루",
-  "oneliner": "와이탄 옆 가성비 중국 가정식, 한국인 다수",
+  "oneliner": "한국 후기 유튜브 4편·블로그 1건 · 게살 황금 비빔면",
   "must_order": [
-   "홍샤오러우",
-   "꿔바로우",
-   "마파두부"
+   "게살 황금 비빔면 蟹粉黄金捞面",
+   "게살 샤오롱바오 蟹粉小笼",
+   "게살 춘권 蟹粉春卷"
   ],
-  "price_cny": "60~100",
+  "price_cny": "108",
   "rating": {
-   "google": "4.0 (874)"
+   "trip": "4.2/5 (19)"
   },
-  "evidence": "구글 874리뷰, 한국 블로그 다수 언급(일부 \"비추\" 후기도)",
-  "lat": 31.23578,
-  "lng": 121.48247,
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 4편·블로그 1건 추천 / 트립 4.2/5 (19)",
+  "hours": "월~목 10:30-14:30, 17:00-21:00 / 금~일 10:30-21:30",
+  "queue": "식사 시간 대기 있음. 오픈(10:30) 직후 방문 시 대기 없이 입장한 2026 후기 다수",
+  "tips": "주문은 테이블 QR. 따종디엔핑 세트 구매 시 단품보다 저렴. 비빔면+샤오롱바오 2가지 226위안 사례(2026-12 블로그). 면에 식초 넣으면 더 산뜻. 신세계 다이마루·신세계 신완 지점도 있음 / 후기: 김부경: 게살국수 한 그릇 약 3만5천원으로 비싼 편",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/restaurant-78225260",
+   "https://m.blog.naver.com/luckyjinhee_/224499814256",
+   "https://m.blog.naver.com/route-n-mood/224425860218",
+   "https://hk.trip.com/moments/detail/shanghai-2-145366537",
+   "https://www.youtube.com/watch?v=PA_xN0dz09M",
+   "https://www.youtube.com/watch?v=6AdJDmlBfUk"
+  ],
+  "lat": 31.236762,
+  "lng": 121.477417,
   "photo": "photos/gen_food4.jpg",
-  "photoGeneric": true
+  "photoGeneric": true,
+  "id": "f35"
+ },
+ {
+  "cat": "food",
+  "sub": "동북요리",
+  "name_ko": "동북인가",
+  "name_zh": "东北人家",
+  "name_en": "Dongbei Renjia",
+  "branch": "中外运大厦店 (福建中路)",
+  "area": "와이탄·난징동루",
+  "oneliner": "한국 후기 유튜브 5편·블로그 2건 · 꿔바로우",
+  "must_order": [
+   "꿔바로우 锅包肉",
+   "토마토 계란볶음 西红柿炒鸡蛋",
+   "홍소육 红烧肉"
+  ],
+  "rating": {},
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 5편·블로그 2건 추천",
+  "hours": "10:00-23:00 (고덕지도 정보, 2026-11 블로그)",
+  "tips": "가게 밖 메뉴판에 한국어 표기 있음. 트립에는 이 지점 페이지가 없고 인근 广西北路430号 지점(트립 ID 443478, 평점 미표시·리뷰 28)만 있음 / 후기: 호불호: 규리·윤이든은 \"인생 맛집\", 김부경은 \"꿔바로우 튀김옷 두껍다\" 혹평",
+  "sources": [
+   "https://m.blog.naver.com/rhakdk33/224489793938",
+   "https://surl.amap.com/1KUxEDQ1d1Ho",
+   "https://kr.trip.com/restaurant/china/shanghai/detail/restaurant-443478",
+   "https://www.youtube.com/watch?v=t74z78xLghk",
+   "https://www.youtube.com/watch?v=6AdJDmlBfUk"
+  ],
+  "lat": 31.234259,
+  "lng": 121.481512,
+  "photo": "photos/gen_food4.jpg",
+  "photoGeneric": true,
+  "id": "f32"
+ },
+ {
+  "cat": "food",
+  "sub": "꼬치·룽샤",
+  "name_ko": "레드립스",
+  "name_zh": "红唇串串香·成都麻辣拌",
+  "name_en": "Red Lips",
+  "branch": "宏伊广场店 (홍이플라자 B1)",
+  "area": "와이탄·난징동루",
+  "oneliner": "한국 후기 유튜브 5편 · 1인 40위안 마라반",
+  "must_order": [
+   "마라반 麻辣拌 (소스: 10년 클래식 향소스+참깨소스)",
+   "런천미트 午餐肉",
+   "고기 꼬치 肉多多"
+  ],
+  "price_cny": "40",
+  "rating": {
+   "trip": "4.0/5 (347)"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 5편 추천 / 트립 4.0/5 (347)",
+  "hours": "10:00-21:30",
+  "tips": "주문서에 연필로 재료 체크해 내는 방식, 한국어 번역 메뉴판 있음. 같은 층 소양생전(小杨生煎) 포장해 함께 먹는 조합이 인기. 메이투안 배달 시에는 소스(超级麻酱麻辣拌)를 꼭 같이 담아야 마라반이 됨",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/restaurant-26290769",
+   "https://m.blog.naver.com/trric/224215705872",
+   "https://m.blog.naver.com/0mingming2/224501746289",
+   "https://ditu.amap.com/place/B0FFG2OAB0",
+   "https://www.youtube.com/watch?v=UlVDJ96cr-4"
+  ],
+  "lat": 31.237064,
+  "lng": 121.484674,
+  "photo": "photos/gen_skewer.jpg",
+  "photoGeneric": true,
+  "id": "f34"
  },
  {
   "cat": "food",
@@ -395,7 +580,8 @@
   "tips": "한국보다 저렴. 같은 건물에 헌지우이치엔 양꼬치",
   "sources": [
    "https://www.google.com/maps/search/%E6%B5%B7%E5%BA%95%E6%8D%9E%20%E5%8D%97%E4%BA%AC%E4%B8%9C%E8%B7%AF%20%E7%AC%AC%E4%B8%80%E7%99%BE%E8%B4%A7",
-   "https://m.blog.naver.com/PostView.naver?blogId=ppugiya&logNo=223786164085"
+   "https://m.blog.naver.com/PostView.naver?blogId=ppugiya&logNo=223786164085",
+   "https://www.youtube.com/watch?v=UhRm1eK8Xj4"
   ],
   "id": "f12",
   "sub": "훠궈",
@@ -410,9 +596,10 @@
   ],
   "price_cny": "120~180",
   "rating": {
-   "google": "4.4 (162)"
+   "google": "4.4 (162)",
+   "trip": "4.3/5 (76)"
   },
-  "evidence": "구글 4.4(162), 한국 블로그 상하이 필수 리스트",
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 3편·블로그 2건 추천 / 구글 4.4(162), 한국 블로그 상하이 필수 리스트",
   "lat": 31.2355779,
   "lng": 121.4747182,
   "photo": "photos/gen_food3.jpg",
@@ -420,354 +607,161 @@
  },
  {
   "cat": "food",
-  "name_en": "Chongqing Gaolaojiu Hot Pot",
-  "branch": "주장루 399호 2층",
-  "hours": "",
-  "closed": "",
-  "reservation": "권장",
-  "queue": "저녁 대기, 앱 줄서기",
-  "duration_min": 90,
-  "tips": "맵기 단계 微辣부터. 과일 셀프바 있음",
-  "sources": [
-   "https://www.google.com/maps/search/Chongqing%20Gaolaojiu%20Hot%20Pot%20Jiujiang%20Road%20Shanghai",
-   "https://m.blog.naver.com/jadore_yoon/223814952767"
+  "sub": "동북요리",
+  "name_ko": "동북사계교자왕",
+  "name_zh": "东北四季饺子王",
+  "name_en": "Dongbei Siji Jiaozi Wang",
+  "branch": "徐汇店 (淮海中路1791号, 우캉맨션 인근)",
+  "area": "프랑스조계·우캉루",
+  "oneliner": "한국 후기 유튜브 3편 · 꿔바로우",
+  "must_order": [
+   "꿔바로우 锅包肉 (58)",
+   "마파두부 麻婆豆腐 (28)",
+   "계란볶음밥 (18)·물만두"
   ],
-  "id": "f13",
-  "sub": "훠궈",
-  "name_ko": "가오라오지우 충칭훠궈",
-  "name_zh": "高老九重庆火锅",
+  "price_cny": "64",
+  "rating": {
+   "trip": "4.3/5 (94)"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 3편 추천 / 트립 4.3/5 (94)",
+  "hours": "11:00-14:30, 15:30-22:30 (트립). 2026-02 후기는 11:30-23:00, 브레이크 14:30-15:30",
+  "tips": "우캉맨션에서 도보 3~5분. 브레이크타임(14:30-15:30) 주의. 가격은 2026-02 블로그 기준. 2층·단체석 있음",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/restaurant-16951145",
+   "https://m.blog.naver.com/skdud318318/224198164051",
+   "https://www.amap.com/place/B00155ILI9",
+   "https://www.youtube.com/watch?v=6AdJDmlBfUk",
+   "https://www.youtube.com/watch?v=D05XTLRArJM"
+  ],
+  "lat": 31.205146,
+  "lng": 121.440065,
+  "photo": "photos/gen_food4.jpg",
+  "photoGeneric": true,
+  "id": "f38"
+ },
+ {
+  "cat": "food",
+  "sub": "면",
+  "name_ko": "후시라오농탕미엔관",
+  "name_zh": "沪西老弄堂面馆",
+  "name_en": "Huxi Old Lane Noodle House (Guangdong Road Branch)",
+  "branch": "广东路店",
   "area": "와이탄·난징동루",
-  "oneliner": "현지 충칭식 훠궈 삼대장, 하이디라오보다 깊은 맛",
+  "oneliner": "한국 후기 유튜브 1편 · 조개 돼지간면",
   "must_order": [
-   "소기름 마라탕",
-   "마오두(毛肚)",
-   "오리창자",
-   "개구리"
+   "蛤蜊猪肝面(조개 돼지간면)",
+   "腰花拌面",
+   "葱油拌面"
   ],
-  "price_cny": "120~200",
+  "price_cny": "40",
   "rating": {
-   "google": "4.6 (132)"
+   "trip": "4.7/5 (18)"
   },
-  "evidence": "구글 4.6(132), 한국 블로그 \"상하이 훠궈 삼대장\"",
-  "lat": 31.235719,
-  "lng": 121.482468,
-  "photo": "photos/gen_food3.jpg",
-  "photoGeneric": true
- },
- {
-  "cat": "food",
-  "name_en": "Rongjia Noodles Soup with Yellow Croaker (Jingan)",
-  "branch": "징안 지점(난징시루 인근)",
-  "hours": "",
-  "closed": "",
-  "reservation": "불필요",
-  "queue": "점심 피크 대기",
-  "duration_min": 40,
-  "tips": "구글 표기 Rong Shu Huang Yu Mian, 리뷰 수 적음(중국 내 구글 제한)",
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 1편 추천 / 트립 4.7/5 (18)",
+  "hours": "10:00-14:30, 15:30-20:30",
+  "queue": "줄 서는 경우 많음(트립 리뷰)",
+  "tips": "영어 메뉴 있음",
   "sources": [
-   "https://www.google.com/maps/search/%E8%8D%A3%E5%AE%B6%E9%BB%84%E9%B1%BC%E9%9D%A2%20%E4%B8%8A%E6%B5%B7%20%E9%9D%99%E5%AE%89",
-   "https://guide.michelin.com/en/cn/shanghai-municipality/shanghai/restaurants/bib-gourmand"
+   "https://kr.trip.com/restaurant/china/shanghai/detail/huxi-old-lane-noodle-house-78133922",
+   "https://you.ctrip.com/food/2/78133922.html",
+   "https://www.youtube.com/watch?v=6AdJDmlBfUk"
   ],
-  "id": "f15",
-  "sub": "국수",
-  "name_ko": "룽자 황어면",
-  "name_zh": "荣家黄鱼面",
-  "area": "징안사",
-  "oneliner": "미쉐린 빕구르망 진한 황어 국물 국수",
-  "must_order": [
-   "황어면",
-   "황어 튀김"
-  ],
-  "price_cny": "60~120",
-  "rating": {
-   "google": "4.5 (15)",
-   "other": "Michelin Bib Gourmand"
-  },
-  "evidence": "미쉐린 빕구르망(징안점), 구글 4.5",
-  "lat": 31.23192,
-  "lng": 121.46432,
-  "photo": "photos/gen_noodle.jpg",
-  "photoGeneric": true
- },
- {
-  "cat": "food",
-  "name_en": "Lao Di Fang Mian Guan",
-  "branch": "쓰난루 107호 (2023년 이전)",
-  "hours": "",
-  "closed": "",
-  "reservation": "불필요",
-  "queue": "점심 로컬 대기 10~20분",
-  "duration_min": 30,
-  "tips": "지점 2곳 위치 확인 필요. 우캉루 산책 전 아침/점심 / 옛 샹양난루 가게는 폐점. 주말·공휴일 저녁 미영업 보도(2023)",
-  "sources": [
-   "https://www.google.com/maps/search/%E8%80%81%E5%9C%B0%E6%96%B9%E9%9D%A2%E9%A6%86%20%E4%B8%8A%E6%B5%B7",
-   "https://guide.michelin.com/en/cn/shanghai-municipality/shanghai/restaurants/bib-gourmand"
-  ],
-  "id": "f16",
-  "sub": "국수",
-  "name_ko": "라오디팡 미엔관",
-  "name_zh": "老地方面馆",
-  "area": "신톈디·화이하이루",
-  "oneliner": "미쉐린 빕구르망 파기름 비빔면(葱油拌面) 로컬집",
-  "must_order": [
-   "총유반면(葱油拌面)",
-   "대배(大排) 돼지갈비 토핑"
-  ],
-  "price_cny": "20~50",
-  "rating": {
-   "google": "4.8 (6)",
-   "other": "Michelin Bib Gourmand"
-  },
-  "evidence": "미쉐린 빕구르망 국수집, 구글 리뷰는 적음",
-  "lat": 31.2172,
-  "lng": 121.4703,
+  "lat": 31.232791,
+  "lng": 121.481983,
   "photo": "photos/gen_noodle.jpg",
   "photoGeneric": true,
-  "coordApprox": true
+  "id": "f48"
  },
  {
   "cat": "food",
-  "name_en": "Ho Hung Kee",
-  "branch": "싱예타이구후이 L3",
-  "hours": "",
-  "closed": "",
-  "reservation": "권장",
-  "queue": "주말 점심 대기",
-  "duration_min": 60,
-  "tips": "라오지스와 같은 몰(타이구후이)",
-  "sources": [
-   "https://www.google.com/maps/search/Ho%20Hung%20Kee%20Shanghai%20Taikoo%20Hui",
-   "https://guide.michelin.com/en/cn/shanghai-municipality/shanghai/restaurants/bib-gourmand",
-   "https://blahblahmin.tistory.com/4"
-  ],
-  "id": "f17",
-  "sub": "딤섬",
-  "name_ko": "호흥키(허훙지)",
-  "name_zh": "何洪记",
-  "area": "징안사",
-  "oneliner": "홍콩 미쉐린 완탕면집, 상하이도 빕구르망",
-  "must_order": [
-   "새우완탕면",
-   "하가우",
-   "죽(粥)"
-  ],
-  "price_cny": "80~150",
-  "rating": {
-   "google": "4.5 (14)",
-   "other": "Michelin Bib Gourmand (Shanghai)"
-  },
-  "evidence": "미쉐린 빕구르망 + 한국 블로그 딤섬 추천",
-  "lat": 31.22833,
-  "lng": 121.46323,
-  "photo": "photos/gen_dimsum.jpg",
-  "photoGeneric": true
- },
- {
-  "cat": "food",
-  "name_en": "Taotaoju",
-  "branch": "난징시루 2~68호 뉴월드시티 7층",
-  "hours": "",
-  "closed": "",
-  "reservation": "권장",
-  "queue": "주말 점심 대기",
-  "duration_min": 75,
-  "tips": "같은 건물에 샤오다둥(오리)",
-  "sources": [
-   "https://www.google.com/maps/search/Taotaoju%20Nanjing%20West%20Road%20New%20World%20City%20Shanghai"
-  ],
-  "id": "f18",
-  "sub": "딤섬",
-  "name_ko": "타오타오쥐",
-  "name_zh": "陶陶居",
+  "sub": "꼬치·룽샤",
+  "name_ko": "관관지 신장찬팅",
+  "name_zh": "贯贯吉·新疆餐厅",
+  "name_en": "Guanguanji Muslim Restaurant",
+  "branch": "저장중루점",
   "area": "인민광장",
-  "oneliner": "광저우 100년 노포 딤섬, 상하이 구글 4.6",
+  "oneliner": "다중뎬 필수맛집 2025 · 양꼬치",
   "must_order": [
-   "하가우",
-   "차슈바오",
-   "홍미창펀",
-   "광둥식 거위구이"
+   "新疆羊肉串(양꼬치)",
+   "手抓饭(수좌판 볶음밥)",
+   "手抓羊肉(양고기)"
   ],
-  "price_cny": "100~150",
+  "price_cny": "90~140",
   "rating": {
-   "google": "4.6 (124)"
+   "google": "4.8 (66)",
+   "trip": "4.8/5 (68)",
+   "other": "다중뎬 必吃榜 2025"
   },
-  "evidence": "구글 4.6(124), 인민광장 바로 앞",
-  "lat": 31.23453,
-  "lng": 121.47326,
-  "photo": "photos/gen_dimsum.jpg",
-  "photoGeneric": true
- },
- {
-  "cat": "food",
-  "name_en": "Xiao Dadong (Nanjing West Rd)",
-  "branch": "난징시루 뉴월드시티점 / 쉬자후이점",
-  "hours": "",
-  "closed": "",
-  "reservation": "권장",
-  "queue": "저녁 예약 권장",
-  "duration_min": 90,
-  "tips": "3인 오리 1마리 + 요리 2~3개",
+  "evidence": "트립 4.8/5 (68) / 구글 4.8 (66) / 다중뎬 必吃榜 2025",
+  "hours": "06:30-01:30영업",
+  "tips": "트립 영업 06:30~익일 01:30",
   "sources": [
-   "https://www.google.com/maps/search/Xiao%20Dadong%20Nanjing%20West%20Rd%20Shanghai"
+   "https://www.google.com/maps/place/%E8%B4%AF%E8%B4%AF%E5%90%89%E6%8B%89%E9%9D%A2%E6%B5%99%E6%B1%9F%E4%B8%AD%E8%B7%AF%E5%BA%97/@31.231475,121.480673,918m/data=!3m2!1e3!4b1!4m6!3m5!1s0x35b2705d46501ff3:0x9de392f450d76807!8m2!3d31.231475!4d121.480673!16s%2Fg%2F1tlbm4h8",
+   "https://kr.trip.com/restaurant/china/shanghai/detail/guanguanji-muslim-restaurant-11151821/",
+   "https://c.m.163.com/news/a/K3FI959J05228HQE.html"
   ],
-  "id": "f20",
-  "sub": "오리",
-  "name_ko": "샤오다둥(소대동)",
-  "name_zh": "小大董",
-  "area": "인민광장",
-  "oneliner": "베이징 다둥 계열 카오야, 구글 4.8",
-  "must_order": [
-   "베이징 카오야",
-   "오리껍질+설탕",
-   "총소해삼"
-  ],
-  "price_cny": "150~250",
-  "rating": {
-   "google": "4.8 (56)"
-  },
-  "evidence": "구글 4.8(56), \"껍질이 녹는다\" 리뷰",
-  "lat": 31.23453,
-  "lng": 121.47326,
-  "photo": "photos/gen_duck.jpg",
-  "photoGeneric": true
- },
- {
-  "cat": "food",
-  "name_en": "Ye Shanghai",
-  "branch": "신톈디점 (湖滨路168号 3층)",
-  "hours": "",
-  "closed": "",
-  "reservation": "권장",
-  "queue": "예약 없으면 합석·대기",
-  "duration_min": 90,
-  "tips": "신톈디점은 평점 낮음 → 난징동루점 우선",
-  "sources": [
-   "https://www.google.com/maps/search/Ye%20Shanghai%20Nanjing%20Road%20East",
-   "https://view42.tistory.com/1643",
-   "https://m.blog.naver.com/PostView.naver?blogId=ppugiya&logNo=223786164085"
-  ],
-  "id": "f21",
-  "sub": "오리",
-  "name_ko": "예상하이",
-  "name_zh": "夜上海",
-  "area": "신톈디·화이하이루",
-  "oneliner": "한국인 최다 방문 북경오리, 캐비어 오리껍질",
-  "must_order": [
-   "북경오리",
-   "오리껍질 캐비어",
-   "오이무침"
-  ],
-  "price_cny": "200~300",
-  "rating": {
-   "google": "3.7 (148) 신톈디점"
-  },
-  "evidence": "한국 블로그 상하이 필수 리스트 다수(오리 맛집)",
-  "lat": 31.2177,
-  "lng": 121.4747,
-  "photo": "photos/gen_duck.jpg",
-  "photoGeneric": true,
-  "coordApprox": true
- },
- {
-  "cat": "food",
-  "name_en": "Long Time Ago Mutton Chuan",
-  "branch": "난징동루 제일백화점점(한국인 최다) / 다푸루점·창리루점",
-  "hours": "심야까지",
-  "closed": "",
-  "reservation": "권장",
-  "queue": "저녁 1~2시간 대기, 위챗·앱 사전 줄서기 필수",
-  "duration_min": 90,
-  "tips": "좌표는 제일백화점 건물 기준(지점 층 확인 필요). 2시간 전 원격 줄서기",
-  "sources": [
-   "https://www.google.com/maps/search/Long%20Time%20Ago%20Mutton%20Chuan%20Shanghai",
-   "https://view42.tistory.com/1643",
-   "https://m.blog.naver.com/jadore_yoon/223814952767"
-  ],
-  "id": "f24",
-  "sub": "야식·꼬치",
-  "name_ko": "헌지우이치엔 양꼬치",
-  "name_zh": "很久以前羊肉串",
-  "area": "와이탄·난징동루",
-  "oneliner": "한국인 상하이 양꼬치 1순위, 직접 구워줌",
-  "must_order": [
-   "양꼬치",
-   "구운 옥수수·가지",
-   "생맥주"
-  ],
-  "price_cny": "80~130",
-  "rating": {
-   "google": "4.4 (43) 다푸루점 / 4.8 (25) 창리루점"
-  },
-  "evidence": "한국 블로그 3곳 이상 추천, 현지인도 대기",
-  "lat": 31.2355779,
-  "lng": 121.4747182,
+  "lat": 31.231475,
+  "lng": 121.480673,
   "photo": "photos/gen_skewer.jpg",
-  "photoGeneric": true
+  "photoGeneric": true,
+  "id": "f55"
  },
  {
   "cat": "food",
-  "name_en": "Shen Da Cheng",
-  "branch": "난징동루 636호",
-  "hours": "",
-  "closed": "",
-  "reservation": "불필요",
-  "queue": "칭퇀 시즌(3~4월) 줄",
-  "duration_min": 20,
-  "tips": "3월 하순 칭퇀(쑥떡) 제철. 난징동루 산책 중",
-  "sources": [
-   "https://www.google.com/maps/search/%E6%B2%88%E5%A4%A7%E6%88%90%20%E5%8D%97%E4%BA%AC%E4%B8%9C%E8%B7%AF"
-  ],
-  "id": "f27",
-  "sub": "디저트",
-  "name_ko": "선다청",
-  "name_zh": "沈大成",
-  "area": "와이탄·난징동루",
-  "oneliner": "1875년 노포, 칭퇀·떡 등 상하이 전통 간식",
+  "sub": "상하이요리",
+  "name_ko": "하이진즈",
+  "name_zh": "海金滋",
+  "name_en": "Hai Jin Zi",
+  "branch": "산시난루점",
+  "area": "프랑스조계·우캉루",
+  "oneliner": "1인 60위안대 가성비 본방요리",
   "must_order": [
-   "칭퇀(青团)",
-   "탕위안",
-   "대만두 간식"
+   "葱烤大排(파 돼지갈비)",
+   "响油鳝丝(장어채 볶음)",
+   "蟹粉蛋(게살 달걀)"
   ],
-  "price_cny": "10~40",
+  "price_cny": "50~80",
   "rating": {
-   "google": "3.9 (108)"
+   "google": "4.6 (17)",
+   "trip": "4.7/5 (858)"
   },
-  "evidence": "구글 108리뷰, 3월 칭퇀 시즌과 여행 일정 일치",
-  "lat": 31.23576,
-  "lng": 121.478316,
-  "photo": "photos/f27.jpg"
+  "evidence": "트립 4.7/5 (858) / 구글 4.6 (17)",
+  "hours": "10:00-21:00영업",
+  "tips": "1인 ¥60대 가성비 본방요리",
+  "sources": [
+   "https://www.google.com/maps/place/Haijinzi+Restaurant/@31.221185,121.457505,918m/data=!3m2!1e3!4b1!4m6!3m5!1s0x35b2700f5309b7e7:0x4743c180789b9fa8!8m2!3d31.221185!4d121.457505!16s%2Fg%2F1tfh2nl0",
+   "https://kr.trip.com/restaurant/china/shanghai/detail/hai-jin-zi-352394/"
+  ],
+  "lat": 31.221185,
+  "lng": 121.457505,
+  "photo": "photos/gen_food4.jpg",
+  "photoGeneric": true,
+  "id": "f62"
  },
  {
   "cat": "food",
-  "name_en": "Cheng Long Hang Crab Palace",
-  "branch": "주장루 216호",
-  "hours": "11:00 오픈",
-  "closed": "",
-  "reservation": "권장",
-  "queue": "예약 권장",
-  "duration_min": 90,
-  "tips": "털게 제철은 가을. 3월엔 셰펀 요리 위주 / 2026년 3~4월 내부 공사로 임시 휴업 이력, 방문 전 확인",
-  "sources": [
-   "https://www.google.com/maps/search/Cheng%20Long%20Hang%20crab%20Shanghai"
-  ],
-  "id": "f28",
-  "sub": "파인다이닝",
-  "name_ko": "청룽항 셰왕푸",
-  "name_zh": "成隆行蟹王府",
-  "area": "와이탄·난징동루",
-  "oneliner": "상하이 게요리 명가, 게살 비빔밥·게살두부",
-  "must_order": [
-   "셰펀(蟹粉) 비빔밥",
-   "게살두부",
-   "게살 샤오롱바오"
-  ],
-  "price_cny": "500~800",
+  "sub": "매운요리",
+  "name_ko": "푸샤오제 짜이청두",
+  "name_zh": "付小姐在成都",
+  "name_en": "Miss Fu in Chengdu",
+  "branch": "다푸차오점",
+  "area": "신톈디·화이하이루",
+  "price_cny": "50~90",
   "rating": {
-   "google": "4.4 (357)"
+   "trip": "4.7/5 (368)"
   },
-  "evidence": "구글 4.4(357), 게요리 전문 노포",
-  "lat": 31.236977,
-  "lng": 121.48597
+  "evidence": "트립 4.7/5 (368)",
+  "hours": "11:00-21:30영업",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/restaurant-20888640/",
+   "https://kr.trip.com/restaurant/shanghai-2/sichuan-restaurants-c1/"
+  ],
+  "lat": 31.206575,
+  "lng": 121.472529,
+  "photo": "photos/gen_food3.jpg",
+  "photoGeneric": true,
+  "id": "f61",
+  "oneliner": "트립 4.7 (368) · 1인 70위안 쓰촨요리"
  },
  {
   "id": "s01",
@@ -879,7 +873,7 @@
   "transport": "",
   "lat": 31.2314,
   "lng": 121.4943,
-  "tips": "여행일(3/20~23)은 성수기 요금 150위안. 싸게는 2위안 공공페리(东复线 21시경까지)",
+  "tips": "여행일(3 / 20~23)은 성수기 요금 150위안. 싸게는 2위안 공공페리(东复线 21시경까지)",
   "sources": [
    "https://jtw.sh.gov.cn/pjl/index.html",
    "https://english.shanghai.gov.cn/en-Individuals-Transportation-PublicTransport/20260813/474fc35ff5a54d51aeeb68b2cb981088.html",
@@ -1435,7 +1429,7 @@
   "transport": "지하철 11호선 디즈니역(종점), 시내에서 약 50분",
   "lat": 31.1433969,
   "lng": 121.6578713,
-  "tips": "남자 3명 3박이면 시간 대비 효율 낮음. 월(3/22) 평일이 저렴",
+  "tips": "남자 3명 3박이면 시간 대비 효율 낮음. 월(3 / 22) 평일이 저렴",
   "sources": [
    "https://www.shanghaidisneyresort.com/en/commerce/product?id=ThemePark",
    "https://travelwishlists.com/destinations/shanghai/disneyland-tickets/",
@@ -1632,7 +1626,7 @@
   "evidence": "Asia's 50 Best Bars 2025 81위, 구글 4.7·56건, 스피크로우와 같은 SG그룹",
   "lat": 31.218912,
   "lng": 121.469811,
-  "tips": "주소 雁荡路109号(신톈디 도보권). 건물 안 숨은 바 'Tipsy'도 있음. 대체 후보: Union Trading Company(2025 #? 미확인, 구글 4.5/24), Pony Up(2025 #97)",
+  "tips": "주소 雁荡路109号(신톈디 도보권). 건물 안 숨은 바 'Tipsy'도 있음. 대체 후보: Union Trading Company(2025 #? 미확인, 구글 4.5 / 24), Pony Up(2025 #97)",
   "sources": [
    "https://www.theworlds50best.com/stories/News/asias-50-best-bars-2025-51-100-list.html",
    "https://hungrygowhere.com/food-news/asias-50-best-bars-2025-list",
@@ -1746,11 +1740,1353 @@
   "evidence": "구글 4.5(232), 2005년부터 이어진 상하이 대표 공연, 한국 여행사 상품 다수",
   "lat": 31.28033,
   "lng": 121.45185,
-  "tips": "지하철 1호선 상하이마시청역 바로 앞. 시내 중심에서 북쪽이라 이동 20~30분. 공연 회차·가격은 날짜별로 다르니 예매 화면에서 확인 / 11/27 기준 공식 예매는 2027-02-28 공연까지만 열림, 3월 표는 미오픈",
+  "tips": "지하철 1호선 상하이마시청역 바로 앞. 시내 중심에서 북쪽이라 이동 20~30분. 공연 회차·가격은 날짜별로 다르니 예매 화면에서 확인 / 11 / 27 기준 공식 예매는 2027-02-28 공연까지만 열림, 3월 표는 미오픈",
   "sources": [
    "https://www.shanghaimaxicheng.com/ko/era-dingpiao.html",
    "https://www.travelforest.co.kr/tours/4523"
   ],
   "photo": "photos/p02.jpg"
+ },
+ {
+  "cat": "food",
+  "sub": "딤섬·광둥",
+  "name_ko": "뤼보랑",
+  "name_zh": "绿波廊",
+  "name_en": "Lu Bo Lang",
+  "branch": "예원점",
+  "area": "예원",
+  "oneliner": "미쉐린 빕구르망 2026 · 게살 샤오롱바오",
+  "must_order": [
+   "蟹粉小笼包(게살 샤오롱바오)",
+   "拆骨八宝鸭(팔보오리)",
+   "桂花拉糕(계화 떡)"
+  ],
+  "price_cny": "120~200",
+  "rating": {
+   "trip": "4.8/5 (1,084)",
+   "other": "미쉐린 빕구르망 2026"
+  },
+  "evidence": "트립 4.8/5 (1,084) / 미쉐린 빕구르망 2026",
+  "hours": "11:00-14:00,17:00-20:30영업",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/lu-bo-lang-453399/",
+   "https://guide.michelin.com/en/shanghai-municipality/shanghai/restaurant/lu-bo-lang"
+  ],
+  "lat": 31.226409,
+  "lng": 121.491521,
+  "photo": "photos/gen_dimsum.jpg",
+  "photoGeneric": true,
+  "id": "f51"
+ },
+ {
+  "cat": "food",
+  "name_en": "Nanxiang Steamed Bun",
+  "branch": "예원 본점(위위안 연못 앞)",
+  "hours": "",
+  "closed": "",
+  "reservation": "불필요",
+  "queue": "1층 테이크아웃 줄 김, 2~3층 착석은 비싸지만 빠름",
+  "duration_min": 45,
+  "tips": "관광지 가격·평점 3.8로 맛 자체는 호불호. 예원 관광 겸 1번만 / 후기: 김부경(2026-01) \"왜 유명한지 모르겠다\" 혹평, 윤제주(2026-09) \"샤오롱바오 대존맛\" 호평으로 갈림",
+  "sources": [
+   "https://www.google.com/maps/search/%E5%8D%97%E7%BF%94%E9%A6%92%E5%A4%B4%E5%BA%97%20%E8%B1%AB%E5%9B%AD",
+   "https://guide.michelin.com/en/cn/shanghai-municipality/shanghai/restaurants/bib-gourmand",
+   "https://m.blog.naver.com/PostView.naver?blogId=ppugiya&logNo=223786164085",
+   "https://www.youtube.com/watch?v=UhRm1eK8Xj4",
+   "https://www.youtube.com/watch?v=6AdJDmlBfUk"
+  ],
+  "id": "f03",
+  "sub": "샤오롱바오·만두",
+  "name_ko": "난샹만터우뎬(남상만두점)",
+  "name_zh": "南翔馒头店",
+  "area": "예원",
+  "oneliner": "예원 원조 샤오롱바오, 미쉐린 빕구르망",
+  "must_order": [
+   "게살 샤오롱바오",
+   "돼지고기 샤오롱바오"
+  ],
+  "price_cny": "50~120",
+  "rating": {
+   "google": "3.8 (759)",
+   "other": "미쉐린 빕구르망 2026",
+   "trip": "4.6/5 (2,595)"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 3편·블로그 1건 추천 / 미쉐린 빕구르망 + 구글 759리뷰, 한국 상하이 맛집 리스트 단골",
+  "lat": 31.2267213,
+  "lng": 121.4915495,
+  "photo": "photos/gen_food1.jpg",
+  "photoGeneric": true
+ },
+ {
+  "cat": "food",
+  "name_en": "Shanghai Grandmother Restaurant",
+  "branch": "푸저우루 70호점",
+  "hours": "11:00~22:00",
+  "closed": "",
+  "reservation": "권장",
+  "queue": "따종디엔핑 원격 줄서기 가능",
+  "duration_min": 60,
+  "tips": "호불호 있음. 와이탄 야경 전 무난한 저녁용 / 후기: 김부경(2026-01): 마파두부·동파육 평범, \"굳이 갈 가치는 없다\"",
+  "sources": [
+   "https://www.google.com/maps/search/Shanghai%20Grandmother%20Restaurant%20Fuzhou%20Road",
+   "https://mkyungs2.tistory.com/100",
+   "https://www.youtube.com/watch?v=6AdJDmlBfUk"
+  ],
+  "id": "f11",
+  "sub": "상하이요리",
+  "name_ko": "상하이 그랜드마더(라오라오)",
+  "name_zh": "上海姥姥家常饭馆",
+  "area": "와이탄·난징동루",
+  "oneliner": "와이탄 옆 가성비 중국 가정식, 한국인 다수",
+  "must_order": [
+   "홍샤오러우",
+   "꿔바로우",
+   "마파두부"
+  ],
+  "price_cny": "60~100",
+  "rating": {
+   "google": "4.0 (874)"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 4편·블로그 2건 추천 / 구글 874리뷰, 한국 블로그 다수 언급(일부 \"비추\" 후기도)",
+  "lat": 31.23578,
+  "lng": 121.48247,
+  "photo": "photos/gen_food4.jpg",
+  "photoGeneric": true
+ },
+ {
+  "cat": "food",
+  "name_en": "Lan Xin (Jinxian Road)",
+  "branch": "진셴루 130호",
+  "hours": "10:00 오픈",
+  "closed": "",
+  "reservation": "권장",
+  "queue": "좁은 가게라 피크 30분+",
+  "duration_min": 75,
+  "tips": "오픈 직후 방문 추천, 현금·알리페이 준비",
+  "sources": [
+   "https://www.google.com/maps/search/Lanxin%20Restaurant%20Jinxian%20Road",
+   "https://guide.michelin.com/en/cn/shanghai-municipality/shanghai/restaurants/bib-gourmand",
+   "https://m.blog.naver.com/nyam_theworld/223738253663"
+  ],
+  "id": "f07",
+  "sub": "상하이요리",
+  "name_ko": "란신찬팅",
+  "name_zh": "兰心餐厅",
+  "area": "신톈디·화이하이루",
+  "oneliner": "미쉐린 빕구르망 작은 노포 상하이 가정식",
+  "must_order": [
+   "홍샤오러우",
+   "유폭하(油爆虾)",
+   "총유 생선"
+  ],
+  "price_cny": "100~150",
+  "rating": {
+   "google": "4.1 (71)",
+   "other": "미쉐린 빕구르망 2026",
+   "trip": "4.7/5 (555)"
+  },
+  "evidence": "미쉐린 빕구르망 + 한국 블로그 빕구르망 맛집 소개",
+  "lat": 31.221671,
+  "lng": 121.459856,
+  "photo": "photos/gen_food4.jpg",
+  "photoGeneric": true
+ },
+ {
+  "cat": "food",
+  "name_en": "Shanghai Lao Fan Dian",
+  "branch": "예원 본점",
+  "hours": "",
+  "closed": "",
+  "reservation": "권장",
+  "queue": "점심 단체 많음",
+  "duration_min": 90,
+  "tips": "관광지 가격. 예원 일정과 묶을 때만",
+  "sources": [
+   "https://www.google.com/maps/search/%E4%B8%8A%E6%B5%B7%E8%80%81%E9%A5%AD%E5%BA%97%20%E8%B1%AB%E5%9B%AD"
+  ],
+  "id": "f09",
+  "sub": "상하이요리",
+  "name_ko": "상하이라오판뎬",
+  "name_zh": "上海老饭店",
+  "area": "예원",
+  "oneliner": "1875년 창업, 예원 안 정통 본방차이 노포",
+  "must_order": [
+   "팔보오리(八宝鸭)",
+   "홍샤오러우",
+   "새우볶음(清炒虾仁)"
+  ],
+  "price_cny": "200~350",
+  "rating": {
+   "google": "4.1 (118)",
+   "trip": "4.7/5 (3,226)"
+  },
+  "evidence": "150년 노포, 구글 118리뷰",
+  "lat": 31.227672,
+  "lng": 121.490738,
+  "photo": "photos/gen_food4.jpg",
+  "photoGeneric": true
+ },
+ {
+  "cat": "food",
+  "sub": "상하이요리",
+  "name_ko": "런허관",
+  "name_zh": "人和馆·上海菜",
+  "name_en": "Ren He Guan",
+  "branch": "쉬후이점",
+  "area": "기타",
+  "oneliner": "다중뎬 필수맛집 2025·2026 · 게살 비빔밥",
+  "must_order": [
+   "蟹粉捞饭(게살 비빔밥)",
+   "本帮熏鱼(훈제 생선)",
+   "红烧肉(홍사오러우, 한정)"
+  ],
+  "price_cny": "130~210",
+  "rating": {
+   "google": "4.6 (209)",
+   "trip": "4.6/5 (359)",
+   "other": "다중뎬 必吃榜 2025·2026"
+  },
+  "evidence": "트립 4.6/5 (359) / 구글 4.6 (209) / 다중뎬 必吃榜 2025·2026",
+  "hours": "월요일–금요일 11:00-14:00,17:00-21:30영업;토요일–일요일 11:00-21:30영업",
+  "sources": [
+   "https://www.google.com/maps/place/%E4%BA%BA%E5%92%8C%E9%A6%86/@31.201739,121.458096,918m/data=!3m2!1e3!4b1!4m6!3m5!1s0x35b27aba6c9eb79f:0x5c814213172a98c0!8m2!3d31.201739!4d121.458096!16s%2Fg%2F11b6vs9vv4",
+   "https://kr.trip.com/restaurant/china/shanghai/detail/ren-he-guanshanghai-cuisine-28576182/",
+   "https://c.m.163.com/news/a/K3FI959J05228HQE.html",
+   "https://www.jfdaily.com/sgh/detail?id=4014786"
+  ],
+  "lat": 31.201739,
+  "lng": 121.458096,
+  "photo": "photos/gen_food4.jpg",
+  "photoGeneric": true,
+  "id": "f57"
+ },
+ {
+  "cat": "food",
+  "name_en": "Chongqing Gaolaojiu Hot Pot",
+  "branch": "주장루 399호 2층",
+  "hours": "",
+  "closed": "",
+  "reservation": "권장",
+  "queue": "저녁 대기, 앱 줄서기",
+  "duration_min": 90,
+  "tips": "맵기 단계 微辣부터. 과일 셀프바 있음",
+  "sources": [
+   "https://www.google.com/maps/search/Chongqing%20Gaolaojiu%20Hot%20Pot%20Jiujiang%20Road%20Shanghai",
+   "https://m.blog.naver.com/jadore_yoon/223814952767"
+  ],
+  "id": "f13",
+  "sub": "훠궈",
+  "name_ko": "가오라오지우 충칭훠궈",
+  "name_zh": "高老九重庆火锅",
+  "area": "와이탄·난징동루",
+  "oneliner": "현지 충칭식 훠궈 삼대장, 하이디라오보다 깊은 맛",
+  "must_order": [
+   "소기름 마라탕",
+   "마오두(毛肚)",
+   "오리창자",
+   "개구리"
+  ],
+  "price_cny": "120~200",
+  "rating": {
+   "google": "4.6 (132)"
+  },
+  "evidence": "구글 4.6(132), 한국 블로그 \"상하이 훠궈 삼대장\"",
+  "lat": 31.235719,
+  "lng": 121.482468,
+  "photo": "photos/gen_food3.jpg",
+  "photoGeneric": true
+ },
+ {
+  "cat": "food",
+  "name_en": "Taotaoju",
+  "branch": "난징시루 2~68호 뉴월드시티 7층",
+  "hours": "",
+  "closed": "",
+  "reservation": "권장",
+  "queue": "주말 점심 대기",
+  "duration_min": 75,
+  "tips": "같은 건물에 샤오다둥(오리)",
+  "sources": [
+   "https://www.google.com/maps/search/Taotaoju%20Nanjing%20West%20Road%20New%20World%20City%20Shanghai"
+  ],
+  "id": "f18",
+  "sub": "딤섬·광둥",
+  "name_ko": "타오타오쥐",
+  "name_zh": "陶陶居",
+  "area": "인민광장",
+  "oneliner": "광저우 100년 노포 딤섬, 상하이 구글 4.6",
+  "must_order": [
+   "하가우",
+   "차슈바오",
+   "홍미창펀",
+   "광둥식 거위구이"
+  ],
+  "price_cny": "100~150",
+  "rating": {
+   "google": "4.6 (124)"
+  },
+  "evidence": "구글 4.6(124), 인민광장 바로 앞",
+  "lat": 31.23453,
+  "lng": 121.47326,
+  "photo": "photos/gen_dimsum.jpg",
+  "photoGeneric": true
+ },
+ {
+  "cat": "food",
+  "name_en": "Xiao Dadong (Nanjing West Rd)",
+  "branch": "난징시루 뉴월드시티점 / 쉬자후이점",
+  "hours": "",
+  "closed": "",
+  "reservation": "권장",
+  "queue": "저녁 예약 권장",
+  "duration_min": 90,
+  "tips": "3인 오리 1마리 + 요리 2~3개",
+  "sources": [
+   "https://www.google.com/maps/search/Xiao%20Dadong%20Nanjing%20West%20Rd%20Shanghai"
+  ],
+  "id": "f20",
+  "sub": "베이징덕",
+  "name_ko": "샤오다둥(소대동)",
+  "name_zh": "小大董",
+  "area": "인민광장",
+  "oneliner": "베이징 다둥 계열 카오야, 구글 4.8",
+  "must_order": [
+   "베이징 카오야",
+   "오리껍질+설탕",
+   "총소해삼"
+  ],
+  "price_cny": "150~250",
+  "rating": {
+   "google": "4.8 (56)",
+   "trip": "4.8/5 (12)"
+  },
+  "evidence": "구글 4.8(56), \"껍질이 녹는다\" 리뷰",
+  "lat": 31.23453,
+  "lng": 121.47326,
+  "photo": "photos/gen_duck.jpg",
+  "photoGeneric": true
+ },
+ {
+  "cat": "food",
+  "name_en": "Ye Shanghai",
+  "branch": "신톈디점 (湖滨路168号 3층)",
+  "hours": "",
+  "closed": "",
+  "reservation": "권장",
+  "queue": "예약 없으면 합석·대기",
+  "duration_min": 90,
+  "tips": "신톈디점은 평점 낮음 → 난징동루점 우선",
+  "sources": [
+   "https://www.google.com/maps/search/Ye%20Shanghai%20Nanjing%20Road%20East",
+   "https://view42.tistory.com/1643",
+   "https://m.blog.naver.com/PostView.naver?blogId=ppugiya&logNo=223786164085",
+   "https://www.youtube.com/watch?v=0EwSmX8d1QA"
+  ],
+  "id": "f21",
+  "sub": "베이징덕",
+  "name_ko": "예상하이",
+  "name_zh": "夜上海",
+  "area": "신톈디·화이하이루",
+  "oneliner": "한국인 최다 방문 북경오리, 캐비어 오리껍질",
+  "must_order": [
+   "북경오리",
+   "오리껍질 캐비어",
+   "오이무침"
+  ],
+  "price_cny": "200~300",
+  "rating": {
+   "google": "3.7 (148) 신톈디점"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 2편 추천 / 한국 블로그 상하이 필수 리스트 다수(오리 맛집)",
+  "lat": 31.2177,
+  "lng": 121.4747,
+  "photo": "photos/gen_duck.jpg",
+  "photoGeneric": true,
+  "coordApprox": true
+ },
+ {
+  "cat": "food",
+  "name_en": "Fu 1088",
+  "branch": "전닝루 375호 양옥",
+  "hours": "",
+  "closed": "",
+  "reservation": "필수",
+  "queue": "예약제",
+  "duration_min": 120,
+  "tips": "최소 소비 있음. 특별한 저녁 1회용",
+  "sources": [
+   "https://www.google.com/maps/search/Fu%201088%20Shanghai"
+  ],
+  "id": "f10",
+  "sub": "상하이요리",
+  "name_ko": "푸1088",
+  "name_zh": "福1088",
+  "area": "기타",
+  "oneliner": "1930년대 양옥 룸에서 먹는 고급 상하이요리",
+  "must_order": [
+   "훈제생선(熏鱼)",
+   "홍샤오러우",
+   "게살두부"
+  ],
+  "price_cny": "400~600",
+  "rating": {
+   "google": "4.3 (96)",
+   "trip": "4.6/5 (106)"
+  },
+  "evidence": "구글 96리뷰, 외국인 대상 고급 본방차이 대표",
+  "lat": 31.2219363,
+  "lng": 121.4358949,
+  "photo": "photos/gen_food4.jpg",
+  "photoGeneric": true
+ },
+ {
+  "cat": "food",
+  "name_en": "Rongjia Noodles Soup with Yellow Croaker (Jingan)",
+  "branch": "징안 지점(난징시루 인근)",
+  "hours": "",
+  "closed": "",
+  "reservation": "불필요",
+  "queue": "점심 피크 대기",
+  "duration_min": 40,
+  "tips": "구글 표기 Rong Shu Huang Yu Mian, 리뷰 수 적음(중국 내 구글 제한)",
+  "sources": [
+   "https://www.google.com/maps/search/%E8%8D%A3%E5%AE%B6%E9%BB%84%E9%B1%BC%E9%9D%A2%20%E4%B8%8A%E6%B5%B7%20%E9%9D%99%E5%AE%89",
+   "https://guide.michelin.com/en/cn/shanghai-municipality/shanghai/restaurants/bib-gourmand"
+  ],
+  "id": "f15",
+  "sub": "면",
+  "name_ko": "룽자 황어면",
+  "name_zh": "荣家黄鱼面",
+  "area": "징안사",
+  "oneliner": "미쉐린 빕구르망 진한 황어 국물 국수",
+  "must_order": [
+   "황어면",
+   "황어 튀김"
+  ],
+  "price_cny": "60~120",
+  "rating": {
+   "google": "4.5 (15)",
+   "other": "미쉐린 빕구르망 2026"
+  },
+  "evidence": "미쉐린 빕구르망(징안점), 구글 4.5",
+  "lat": 31.23192,
+  "lng": 121.46432,
+  "photo": "photos/gen_noodle.jpg",
+  "photoGeneric": true
+ },
+ {
+  "cat": "food",
+  "name_en": "Lao Di Fang Mian Guan",
+  "branch": "쓰난루 107호 (2023년 이전)",
+  "hours": "",
+  "closed": "",
+  "reservation": "불필요",
+  "queue": "점심 로컬 대기 10~20분",
+  "duration_min": 30,
+  "tips": "지점 2곳 위치 확인 필요. 우캉루 산책 전 아침 / 점심 / 옛 샹양난루 가게는 폐점. 주말·공휴일 저녁 미영업 보도(2023)",
+  "sources": [
+   "https://www.google.com/maps/search/%E8%80%81%E5%9C%B0%E6%96%B9%E9%9D%A2%E9%A6%86%20%E4%B8%8A%E6%B5%B7",
+   "https://guide.michelin.com/en/cn/shanghai-municipality/shanghai/restaurants/bib-gourmand"
+  ],
+  "id": "f16",
+  "sub": "면",
+  "name_ko": "라오디팡 미엔관",
+  "name_zh": "老地方面馆",
+  "area": "신톈디·화이하이루",
+  "oneliner": "미쉐린 빕구르망 파기름 비빔면(葱油拌面) 로컬집",
+  "must_order": [
+   "총유반면(葱油拌面)",
+   "대배(大排) 돼지갈비 토핑"
+  ],
+  "price_cny": "20~50",
+  "rating": {
+   "google": "4.8 (6)",
+   "other": "미쉐린 빕구르망 2026"
+  },
+  "evidence": "미쉐린 빕구르망 국수집, 구글 리뷰는 적음",
+  "lat": 31.2172,
+  "lng": 121.4703,
+  "photo": "photos/gen_noodle.jpg",
+  "photoGeneric": true,
+  "coordApprox": true
+ },
+ {
+  "cat": "food",
+  "name_en": "Ho Hung Kee",
+  "branch": "싱예타이구후이 L3",
+  "hours": "",
+  "closed": "",
+  "reservation": "권장",
+  "queue": "주말 점심 대기",
+  "duration_min": 60,
+  "tips": "라오지스와 같은 몰(타이구후이)",
+  "sources": [
+   "https://www.google.com/maps/search/Ho%20Hung%20Kee%20Shanghai%20Taikoo%20Hui",
+   "https://guide.michelin.com/en/cn/shanghai-municipality/shanghai/restaurants/bib-gourmand",
+   "https://blahblahmin.tistory.com/4"
+  ],
+  "id": "f17",
+  "sub": "딤섬·광둥",
+  "name_ko": "호흥키(허훙지)",
+  "name_zh": "何洪记",
+  "area": "징안사",
+  "oneliner": "홍콩 미쉐린 완탕면집, 상하이도 빕구르망",
+  "must_order": [
+   "새우완탕면",
+   "하가우",
+   "죽(粥)"
+  ],
+  "price_cny": "80~150",
+  "rating": {
+   "google": "4.5 (14)",
+   "other": "미쉐린 빕구르망 2026"
+  },
+  "evidence": "미쉐린 빕구르망 + 한국 블로그 딤섬 추천",
+  "lat": 31.22833,
+  "lng": 121.46323,
+  "photo": "photos/gen_dimsum.jpg",
+  "photoGeneric": true
+ },
+ {
+  "cat": "food",
+  "name_en": "Shen Da Cheng",
+  "branch": "난징동루 636호",
+  "hours": "",
+  "closed": "",
+  "reservation": "불필요",
+  "queue": "칭퇀 시즌(3~4월) 줄",
+  "duration_min": 20,
+  "tips": "3월 하순 칭퇀(쑥떡) 제철. 난징동루 산책 중",
+  "sources": [
+   "https://www.google.com/maps/search/%E6%B2%88%E5%A4%A7%E6%88%90%20%E5%8D%97%E4%BA%AC%E4%B8%9C%E8%B7%AF"
+  ],
+  "id": "f27",
+  "sub": "카페·디저트",
+  "name_ko": "선다청",
+  "name_zh": "沈大成",
+  "area": "와이탄·난징동루",
+  "oneliner": "1875년 노포, 칭퇀·떡 등 상하이 전통 간식",
+  "must_order": [
+   "칭퇀(青团)",
+   "탕위안",
+   "대만두 간식"
+  ],
+  "price_cny": "10~40",
+  "rating": {
+   "google": "3.9 (108)"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 블로그 1건 추천 / 구글 108리뷰, 3월 칭퇀 시즌과 여행 일정 일치",
+  "lat": 31.23576,
+  "lng": 121.478316,
+  "photo": "photos/f27.jpg"
+ },
+ {
+  "cat": "food",
+  "name_en": "Cheng Long Hang Crab Palace",
+  "branch": "주장루 216호",
+  "hours": "11:00 오픈",
+  "closed": "",
+  "reservation": "권장",
+  "queue": "예약 권장",
+  "duration_min": 90,
+  "tips": "털게 제철은 가을. 3월엔 셰펀 요리 위주 / 2026년 3~4월 내부 공사로 임시 휴업 이력, 방문 전 확인",
+  "sources": [
+   "https://www.google.com/maps/search/Cheng%20Long%20Hang%20crab%20Shanghai"
+  ],
+  "id": "f28",
+  "sub": "게요리",
+  "name_ko": "청룽항 셰왕푸",
+  "name_zh": "成隆行蟹王府",
+  "area": "와이탄·난징동루",
+  "oneliner": "상하이 게요리 명가, 게살 비빔밥·게살두부",
+  "must_order": [
+   "셰펀(蟹粉) 비빔밥",
+   "게살두부",
+   "게살 샤오롱바오"
+  ],
+  "price_cny": "500~800",
+  "rating": {
+   "google": "4.4 (357)",
+   "trip": "4.7/5 (2,268)"
+  },
+  "evidence": "구글 4.4(357), 게요리 전문 노포",
+  "lat": 31.236977,
+  "lng": 121.48597
+ },
+ {
+  "cat": "food",
+  "sub": "훠궈",
+  "name_ko": "주광옥 훠궈",
+  "name_zh": "朱光玉火锅馆",
+  "name_en": "Zhu Guang Yu Hotpot",
+  "branch": "人民广场店 (福州路)",
+  "area": "인민광장",
+  "oneliner": "한국 후기 유튜브 3편·블로그 1건 · 호피 닭발",
+  "must_order": [
+   "호피 닭발 虎皮凤爪",
+   "등자오 소혀 藤椒牛舌",
+   "코코넛 새우완자 椰浆虾滑"
+  ],
+  "price_cny": "138",
+  "rating": {
+   "trip": "3.9/5 (8)"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 3편·블로그 1건 추천 / 트립 3.9/5 (8)",
+  "hours": "11:00-16:00, 16:30-익일 02:00",
+  "reservation": "따종디엔핑 예약 가능(2026-08 블로그)",
+  "queue": "따종디엔핑 排队(Queue) 원격 대기, 위챗 온라인 번호표, 매장 입구 QR 현장 번호표 가능(블로그)",
+  "tips": "충칭식이라 얼얼함 강함. 트립 리뷰에서 鱼籽豆花(생선알 두부푸딩) 추천. 디저트 整颗芒芒牛乳冰(망고 우유빙수)도 인기 메뉴. 난징동루 뒷골목 쪽 / 후기: 트립 평점 3.9 (8)로 낮음, 유튜브 언급은 3편",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/restaurant-134222764",
+   "https://m.blog.naver.com/nabya3/224377324579",
+   "https://www.youtube.com/watch?v=832-7C04crk"
+  ],
+  "lat": 31.232863,
+  "lng": 121.480032,
+  "photo": "photos/gen_food3.jpg",
+  "photoGeneric": true,
+  "id": "f36"
+ },
+ {
+  "cat": "food",
+  "sub": "매운요리",
+  "name_ko": "강변성외 카오위",
+  "name_zh": "江边城外烤全鱼",
+  "name_en": "Jiang Bian Cheng Wai",
+  "branch": "上海世茂店 (세무광장 L4)",
+  "area": "인민광장",
+  "oneliner": "한국 후기 유튜브 2편 · 마라·마늘 반반 카오위",
+  "must_order": [
+   "마라·마늘 반반 카오위 麻辣/蒜香鸳鸯",
+   "괴미 카오위 怪味烤鱼",
+   "바삭 돼지튀김 现炸小酥肉"
+  ],
+  "price_cny": "89",
+  "rating": {},
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 2편 추천",
+  "hours": "10:00-22:00 (2026 블로그)",
+  "tips": "사이드로 두부·건두부·곤약·팽이버섯·콩나물 추천(트립 모먼트). 세무점은 2025-09 리뉴얼 휴업 이력 있음. 좌표는 고덕지도(GCJ-02)",
+  "sources": [
+   "https://www.amap.com/place/B0G0B6YDBF",
+   "http://m.dianping.com/shop/723606482?msource=applemaps",
+   "https://shuniu.travel/place/257/jiangbian-chengwai-kao-quanyu-shanghai-shimao-store",
+   "https://hk.trip.com/moments/detail/shanghai-2-135749063",
+   "https://www.youtube.com/watch?v=832-7C04crk"
+  ],
+  "lat": 31.234506,
+  "lng": 121.475654,
+  "photo": "photos/gen_food3.jpg",
+  "photoGeneric": true,
+  "id": "f39"
+ },
+ {
+  "cat": "food",
+  "sub": "훠궈",
+  "name_ko": "좌정우원 소고기 훠궈",
+  "name_zh": "左庭右院鲜牛肉火锅",
+  "name_en": "Zuo Ting You Yuan Fresh Beef Hotpot",
+  "branch": "黑金店 新天地广场店 (6층)",
+  "area": "신톈디·화이하이루",
+  "oneliner": "한국 후기 유튜브 2편 · 생소고기 모둠",
+  "must_order": [
+   "생소고기 모둠 鲜牛肉/匙皮肉",
+   "10초 샤브 10秒涮肉",
+   "재스민 민트 댜오룽 茉莉薄荷吊龙"
+  ],
+  "price_cny": "213",
+  "rating": {
+   "trip": "5.0/5 (1)"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 2편 추천 / 트립 5.0/5 (1)",
+  "hours": "10:00-21:30",
+  "queue": "앱으로 미리 대기 등록 가능(2026-11 블로그, 荟聚점 기준)",
+  "tips": "이 지점은 고급형 '黑金店'. 셀프 야채·소스바 1인 11위안, 탕 마라 43.9 / 토마토 23.9 / 백탕 19.9위안, 소고기 모둠 128위안(2026-11 荟聚점 블로그). 추천 메뉴는 트립 환구항점 인기 메뉴 기준(브랜드 공통)",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/restaurant-130905373",
+   "https://m.blog.naver.com/with_ddeurong/224467595258",
+   "https://www.trip.com/restaurant/china/shanghai/detail/zuo-ting-you-yuan-xian-beef-hot-pot-28569230",
+   "https://www.youtube.com/watch?v=0EwSmX8d1QA"
+  ],
+  "lat": 31.222731,
+  "lng": 121.474342,
+  "photo": "photos/gen_food3.jpg",
+  "photoGeneric": true,
+  "id": "f40"
+ },
+ {
+  "cat": "food",
+  "sub": "상하이요리",
+  "name_ko": "후공관",
+  "name_zh": "沪公馆·上海菜",
+  "name_en": "Hu Gong Guan",
+  "branch": "外滩豫园店 (外滩22号 2층)",
+  "area": "와이탄·난징동루",
+  "oneliner": "한국 후기 유튜브 2편 · 쏘가리 탕수",
+  "must_order": [
+   "쏘가리 탕수 松鼠鲈鱼",
+   "계화 홍소육 桂花红烧肉",
+   "새콤달콤 바삭 새우 糖醋脆皮虾"
+  ],
+  "rating": {},
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 2편 추천",
+  "hours": "10:30-21:30 (트립 상품 페이지)",
+  "reservation": "예약 불가, 현장 줄서기(트립 상품 안내). 트립 세트 상품은 당일 18:00 전 구매",
+  "tips": "창가에서 루자쭈이(동방명주 등) 조망. 남경동로점(九江路80号 2층, 10:00-21:00)과 세트 상품 공용. 연꽃·망고스틴 아이스크림 후기 있음. 좌표는 고덕지도(GCJ-02)",
+  "sources": [
+   "https://www.amap.com/place/B0L0J5G7SA",
+   "https://hk.trip.com/things-to-do/detail/104772280",
+   "https://jp.trip.com/things-to-do/detail/118857980",
+   "https://tw.trip.com/moments/detail/shanghai-2-152296202",
+   "https://www.youtube.com/watch?v=OrNvBu26NQo",
+   "https://www.youtube.com/watch?v=D05XTLRArJM"
+  ],
+  "lat": 31.230711,
+  "lng": 121.493822,
+  "photo": "photos/gen_food4.jpg",
+  "photoGeneric": true,
+  "id": "f41"
+ },
+ {
+  "cat": "food",
+  "sub": "꼬치·룽샤",
+  "name_ko": "식육구",
+  "name_zh": "食六区·罗氏虾龙虾烧烤夜宵",
+  "branch": "虹桥店",
+  "area": "기타",
+  "oneliner": "한국 후기 유튜브 2편 · 새벽 3시까지 룽샤 야식",
+  "must_order": [
+   "룽샤·민물새우 매운볶음 罗氏口味虾",
+   "소고기 기름살 꼬치 网红大油边",
+   "와규 꼬치 奔跑和牛串"
+  ],
+  "price_cny": "110",
+  "rating": {
+   "trip": "4.3/5 (28)"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 2편 추천 / 트립 4.3/5 (28)",
+  "hours": "11:00-03:00",
+  "tips": "새벽 3시까지 영업",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/restaurant-78508069",
+   "https://www.trip.com/restaurant/china/shanghai/detail/restaurant-78508069",
+   "https://www.youtube.com/watch?v=r3M4zn78OYY",
+   "https://www.youtube.com/watch?v=LZthcGALgOo"
+  ],
+  "lat": 31.199973,
+  "lng": 121.399744,
+  "photo": "photos/gen_skewer.jpg",
+  "photoGeneric": true,
+  "id": "f42"
+ },
+ {
+  "cat": "food",
+  "sub": "게요리",
+  "name_ko": "리바이셰 셰황몐",
+  "name_zh": "李白蟹·蟹黄面",
+  "name_en": "Li Baixie Crab Roe Noodles",
+  "branch": "와이탄·위위안점",
+  "area": "와이탄·난징동루",
+  "oneliner": "한국 후기 유튜브 2편 · 게알 국수",
+  "must_order": [
+   "蟹黄面(게알 국수)",
+   "江南花雕熟醉蟹(취게)",
+   "海派口水鸡(구수계)"
+  ],
+  "price_cny": "70~120",
+  "rating": {
+   "trip": "4.6/5 (27)"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 2편 추천 / 트립 4.6/5 (27)",
+  "hours": "11:00-22:00영업",
+  "tips": "와이탄22호, 동방명주 정면 강뷰(트립 소개). 게알 토핑 무료 리필(트립 소개)",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/li-baixie-crab-roe-noodles-river-view-restaurant-148529036/",
+   "https://kr.trip.com/restaurant/shanghai-2/2/",
+   "https://www.youtube.com/watch?v=UlVDJ96cr-4"
+  ],
+  "lat": 31.23068,
+  "lng": 121.493987,
+  "photo": "photos/gen_food4.jpg",
+  "photoGeneric": true,
+  "id": "f43"
+ },
+ {
+  "cat": "food",
+  "sub": "매운요리",
+  "name_ko": "쓰촨시티즌",
+  "name_zh": "龙门阵茶屋川菜馆",
+  "name_en": "Sichuan Citizen",
+  "branch": "武康路店 (Ferguson Lane 2층)",
+  "area": "프랑스조계·우캉루",
+  "oneliner": "한국 후기 유튜브 1편 · 수이주위",
+  "must_order": [
+   "수이주위 水煮鱼 (98)",
+   "찬쭈이 개구리 馋嘴牛蛙 (88)",
+   "바질 드롭 칵테일 滴滴罗勒叶 (60)"
+  ],
+  "price_cny": "122",
+  "rating": {
+   "trip": "4.0/5 (25)"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 1편 추천 / 트립 4.0/5 (25)",
+  "hours": "월~금 10:00-15:00, 17:00-22:00 / 토·일 11:00-22:00",
+  "reservation": "저녁·주말 사전 예약 권장(트립 모먼트), 전화 +86 21 5404 1235",
+  "tips": "입구가 살짝 숨어 있음(작은 통로 안 엘리베이터로 2층). 마파두부·단단면도 추천 후기. 2009년 개업",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/restaurant-11151115",
+   "https://www.trip.com/moments/poi-sichuan-citizen-11151115",
+   "https://www.trip.com/moments/detail/shanghai-2-156051086",
+   "https://www.youtube.com/watch?v=6AdJDmlBfUk"
+  ],
+  "lat": 31.206512,
+  "lng": 121.439032,
+  "photo": "photos/gen_food3.jpg",
+  "photoGeneric": true,
+  "id": "f44"
+ },
+ {
+  "cat": "food",
+  "sub": "샤오롱바오·만두",
+  "name_ko": "수딤섬",
+  "name_zh": "苏小柳点心·手作小笼包",
+  "name_en": "Sue Dimsum",
+  "branch": "新世界城分院",
+  "area": "와이탄·난징동루",
+  "oneliner": "한국 후기 유튜브 1편 · 인민광장역 샤오롱바오",
+  "must_order": [
+   "고기 샤오롱바오 金奖头牌鲜肉小笼包",
+   "게살 샤오롱바오 自家手拆蟹粉小笼包",
+   "해산물 죽 海鲜泡饭"
+  ],
+  "price_cny": "60",
+  "rating": {},
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 1편 추천",
+  "hours": "10:00-21:30",
+  "tips": "동파육 찐빵 23위안(일월광점 블로그 가격). 인민광장역 19번 출구 연결",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/restaurant-154524208",
+   "https://hk.trip.com/moments/detail/shanghai-2-154083799",
+   "https://m.blog.naver.com/holymetime/224398707579",
+   "https://www.youtube.com/watch?v=UhRm1eK8Xj4"
+  ],
+  "lat": 31.234684,
+  "lng": 121.474179,
+  "photo": "photos/gen_food1.jpg",
+  "photoGeneric": true,
+  "id": "f46"
+ },
+ {
+  "cat": "food",
+  "sub": "상하이요리",
+  "name_ko": "마오토우",
+  "name_zh": "毛頭老爹飯店",
+  "name_en": "MAOTOU RESTAURANT(간판)",
+  "branch": "静安寺店",
+  "area": "징안사",
+  "oneliner": "한국 후기 유튜브 1편 · 트러플 홍소육",
+  "must_order": [
+   "트러플 홍소육",
+   "마파두부"
+  ],
+  "price_cny": "109",
+  "rating": {
+   "trip": "5/5 (1)"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 1편 추천 / 트립 5/5 (1)",
+  "hours": "11:00-14:00, 16:30-21:30",
+  "queue": "번호표 대기(블로그)",
+  "tips": "테이블 QR 주문. 정안사역 도보 약 8분",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/restaurant-134861384",
+   "https://m.blog.naver.com/longjane/224507344660",
+   "https://www.youtube.com/watch?v=0EwSmX8d1QA"
+  ],
+  "lat": 31.223489,
+  "lng": 121.44371,
+  "photo": "photos/gen_food4.jpg",
+  "photoGeneric": true,
+  "id": "f47"
+ },
+ {
+  "cat": "food",
+  "sub": "면",
+  "name_ko": "웨이샹자이",
+  "name_zh": "味香斋",
+  "name_en": "Wei Xiang Zhai (Yandang Road)",
+  "branch": "雁荡路店",
+  "area": "신톈디·화이하이루",
+  "oneliner": "한국 후기 유튜브 1편 · 마장면(호불호)",
+  "must_order": [
+   "마장면 麻酱面",
+   "돼지갈비 튀김 炸猪排"
+  ],
+  "price_cny": "31",
+  "rating": {
+   "trip": "4.4/5 (126)"
+  },
+  "evidence": "한국 후기(2025-11~2026-12) 유튜브 1편 추천 / 트립 4.4/5 (126)",
+  "hours": "06:30-21:00",
+  "tips": "후기: 김부경(2026-01): 땅콩소스 마장면이 텁텁해 불호. 경험용",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/wei-xiang-zhai-13698671",
+   "https://hk.trip.com/restaurant/china/shanghai/detail/wei-xiang-zhai-13698671",
+   "https://www.youtube.com/watch?v=6AdJDmlBfUk"
+  ],
+  "lat": 31.220796,
+  "lng": 121.46987,
+  "photo": "photos/gen_noodle.jpg",
+  "photoGeneric": true,
+  "id": "f49"
+ },
+ {
+  "cat": "food",
+  "sub": "면",
+  "name_ko": "샤오타오몐관",
+  "name_zh": "小陶面馆",
+  "name_en": "Xiao Tao Mian Guan",
+  "branch": "자산루점",
+  "area": "프랑스조계·우캉루",
+  "oneliner": "미쉐린 빕구르망 2026 · 파기름 비빔면",
+  "must_order": [
+   "葱油拌面(파기름 비빔면)",
+   "汤面(국물 국수)"
+  ],
+  "price_cny": "50 이하",
+  "rating": {
+   "google": "4.9 (17)",
+   "other": "미쉐린 빕구르망 2026"
+  },
+  "evidence": "구글 4.9 (17) / 미쉐린 빕구르망 2026",
+  "tips": "미쉐린: 파기름 비빔면이 더 인기",
+  "sources": [
+   "https://www.google.com/maps/place/%E5%B0%8F%E9%99%B6%E9%9D%A2%E9%A6%86/@31.208924,121.459643,918m/data=!3m2!1e3!4b1!4m6!3m5!1s0x35b27aa5b5eb5c91:0x35e4fa3b1f63ba5b!8m2!3d31.208924!4d121.459643!16s%2Fg%2F113gmqnt2",
+   "https://guide.michelin.com/en/shanghai-municipality/shanghai/restaurant/xiao-tao-mian-guan"
+  ],
+  "lat": 31.208924,
+  "lng": 121.459643,
+  "photo": "photos/gen_noodle.jpg",
+  "photoGeneric": true,
+  "id": "f50"
+ },
+ {
+  "cat": "food",
+  "sub": "상하이요리",
+  "name_ko": "룽샤오관",
+  "name_zh": "荣小馆",
+  "name_en": "Rong Cuisine",
+  "branch": "타이창루(안다즈)점",
+  "area": "신톈디·화이하이루",
+  "oneliner": "미쉐린 빕구르망 2026 · 해변말미잘 고구마면",
+  "must_order": [
+   "沙蒜豆面(해변말미잘 고구마면)",
+   "东海杂鱼(동해 잡어)"
+  ],
+  "price_cny": "100~200",
+  "rating": {
+   "google": "4.4 (19)",
+   "other": "미쉐린 빕구르망 2026 · 다중뎬 必吃榜 2025·2026"
+  },
+  "evidence": "구글 4.4 (19) / 다중뎬 必吃榜 2025·2026(8년 연속) / 미쉐린 빕구르망 2026",
+  "tips": "메뉴는 黄浦区 보도(2025)의 소개 기준",
+  "sources": [
+   "https://www.google.com/maps/place/Rong+Restaurant/@31.22186,121.47564,918m/data=!3m2!1e3!4b1!4m6!3m5!1s0x35b2706e229b372b:0x7fe7cbb39ecda92d!8m2!3d31.22186!4d121.47564!16s%2Fg%2F11rv35hf3l",
+   "https://guide.michelin.com/en/shanghai-municipality/shanghai/restaurant/rong-cuisine-huangpu",
+   "https://c.m.163.com/news/a/K3FI959J05228HQE.html",
+   "https://www.shobserver.com/news/detail?id=1134647"
+  ],
+  "lat": 31.22186,
+  "lng": 121.47564,
+  "photo": "photos/gen_food4.jpg",
+  "photoGeneric": true,
+  "id": "f52"
+ },
+ {
+  "cat": "food",
+  "sub": "상하이요리",
+  "name_ko": "싼마루 주러우",
+  "name_zh": "三玛璐酒楼",
+  "name_en": "San Ma Lu Restaurant",
+  "branch": "한커우루점",
+  "area": "와이탄·난징동루",
+  "oneliner": "다중뎬 필수맛집 2025 · 외할머니 홍사오러우",
+  "must_order": [
+   "外婆家红烧肉(외할머니 홍사오러우)",
+   "上海小排(상하이식 갈비)"
+  ],
+  "price_cny": "50~350",
+  "rating": {
+   "google": "4.6 (68)",
+   "other": "다중뎬 必吃榜 2025"
+  },
+  "evidence": "구글 4.6 (68) / 다중뎬 必吃榜 2025",
+  "tips": "난징둥루 보행가 뒷골목, 1996년 개업(보도 기준)",
+  "sources": [
+   "https://www.google.com/maps/place/Sanmalu+Restaurant/@31.234973,121.482486,918m/data=!3m2!1e3!4b1!4m6!3m5!1s0x35b2705b7e3c60bb:0xa5c7906597dbf486!8m2!3d31.234973!4d121.482486!16s%2Fg%2F1tfmld14",
+   "https://c.m.163.com/news/a/K3FI959J05228HQE.html"
+  ],
+  "lat": 31.234973,
+  "lng": 121.482486,
+  "photo": "photos/gen_food4.jpg",
+  "photoGeneric": true,
+  "id": "f53"
+ },
+ {
+  "cat": "food",
+  "sub": "상하이요리",
+  "name_ko": "쿵이지 주자",
+  "name_zh": "孔乙己酒家",
+  "name_en": "Kong Yi Ji Restaurant",
+  "branch": "원먀오점",
+  "area": "기타",
+  "oneliner": "다중뎬 필수맛집 2025 · 회향콩",
+  "must_order": [
+   "茴香豆(회향콩)",
+   "绍兴黄酒(소흥주)",
+   "清蒸三臭(삼취 찜)"
+  ],
+  "rating": {
+   "google": "4.5 (53)",
+   "other": "다중뎬 必吃榜 2025"
+  },
+  "evidence": "구글 4.5 (53) / 다중뎬 必吃榜 2025",
+  "tips": "문묘 옆 고풍 인테리어(보도 기준)",
+  "sources": [
+   "https://www.google.com/maps/place/Kongyiji+Restaurant/@31.2182,121.488317,918m/data=!3m2!1e3!4b1!4m6!3m5!1s0x35b27063299ea0d5:0x39e09da9e1b97cb3!8m2!3d31.2182!4d121.488317!16s%2Fg%2F1tdyj6mp",
+   "https://c.m.163.com/news/a/K3FI959J05228HQE.html"
+  ],
+  "lat": 31.2182,
+  "lng": 121.488317,
+  "photo": "photos/gen_food4.jpg",
+  "photoGeneric": true,
+  "id": "f54"
+ },
+ {
+  "cat": "food",
+  "sub": "훠궈",
+  "name_ko": "이핀쥐 솬러우",
+  "name_zh": "颐品居涮肉",
+  "name_en": "Yipinju Lamb Hotpot",
+  "branch": "우루무치중루점",
+  "area": "프랑스조계·우캉루",
+  "oneliner": "다중뎬 필수맛집 · 구리냄비 양고기 샤브",
+  "price_cny": "100~160",
+  "rating": {
+   "google": "4.3 (12)",
+   "trip": "4.5/5 (25)",
+   "other": "다중뎬 必吃榜 2025"
+  },
+  "evidence": "트립 4.5/5 (25) / 구글 4.3 (12) / 다중뎬 必吃榜 2025",
+  "hours": "10:00-03:00영업",
+  "tips": "트립 영업 10:00~익일 03:00",
+  "sources": [
+   "https://www.google.com/maps/place/%E9%A2%90%E5%93%81%E5%B1%85%E7%83%AD%E6%B0%94%E7%BE%8A%E8%82%89%E9%A6%86/data=!4m7!3m6!1s0x35b27aad2431efef:0x9fb575a1ea29f13f!8m2!3d31.210847!4d121.446534!16s%2Fg%2F1tfrdsck!19sChIJ7-8xJK16sjURP_Ep6qF1tZ8",
+   "https://kr.trip.com/restaurant/china/shanghai/detail/yipinjureqi-lamb-restaurant-11144434/",
+   "https://c.m.163.com/news/a/K3FI959J05228HQE.html"
+  ],
+  "lat": 31.210847,
+  "lng": 121.446534,
+  "photo": "photos/gen_food3.jpg",
+  "photoGeneric": true,
+  "id": "f56"
+ },
+ {
+  "cat": "food",
+  "sub": "딤섬·광둥",
+  "name_ko": "신야 웨차이관",
+  "name_zh": "新雅粤菜馆",
+  "name_en": "Sunya Cantonese Restaurant",
+  "branch": "난징둥루점",
+  "area": "와이탄·난징동루",
+  "oneliner": "다중뎬 필수맛집 2025 · 차슈",
+  "must_order": [
+   "蜜汁叉烧(차슈)",
+   "玻璃脆皮乳鸽皇(비둘기 구이)",
+   "新雅滑虾仁(새우볶음)"
+  ],
+  "price_cny": "110~180",
+  "rating": {
+   "google": "4.3 (69)",
+   "trip": "4.5/5 (76)",
+   "other": "다중뎬 必吃榜 2025"
+  },
+  "evidence": "트립 4.5/5 (76) / 구글 4.3 (69) / 다중뎬 必吃榜 2025 (丰盛里店 지점 기준)",
+  "hours": "07:30-10:00,11:00-13:30,14:00-16:00,17:00-20:30영업",
+  "tips": "아침 딤섬 07:30~10:00 운영(트립)",
+  "sources": [
+   "https://www.google.com/maps/place/Sunya+Cantonese+Restaurant/@31.235018,121.476886,918m/data=!3m2!1e3!4b1!4m6!3m5!1s0x35b27043a0fcaea5:0xd7fc63c27ffe918f!8m2!3d31.235018!4d121.476886!16s%2Fg%2F1tks4b5k",
+   "https://kr.trip.com/restaurant/china/shanghai/detail/sunya-cantonese-restaurant-33326394/",
+   "https://c.m.163.com/news/a/K3FI959J05228HQE.html"
+  ],
+  "lat": 31.235018,
+  "lng": 121.476886,
+  "photo": "photos/gen_dimsum.jpg",
+  "photoGeneric": true,
+  "id": "f58"
+ },
+ {
+  "cat": "food",
+  "sub": "매운요리",
+  "name_ko": "잉수이푸룽 신촨차이",
+  "name_zh": "映水芙蓉·新川菜",
+  "name_en": "Ying Shui Fu Rong",
+  "branch": "바이위란광장점",
+  "area": "와이탄·난징동루",
+  "oneliner": "다중뎬 필수맛집 · 쓰촨요리",
+  "price_cny": "100~170",
+  "rating": {
+   "trip": "4.8/5 (40)",
+   "other": "다중뎬 必吃榜 2025"
+  },
+  "evidence": "트립 4.8/5 (40) / 다중뎬 必吃榜 2025 (张杨路华润时代店 지점 기준)",
+  "hours": "11:00-14:00,17:00-22:00영업",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/restaurant-57284388/",
+   "https://c.m.163.com/news/a/K3FI959J05228HQE.html"
+  ],
+  "lat": 31.249385,
+  "lng": 121.49844,
+  "photo": "photos/gen_food3.jpg",
+  "photoGeneric": true,
+  "id": "f59"
+ },
+ {
+  "cat": "food",
+  "sub": "상하이요리",
+  "name_ko": "루이푸위안 롄이찬스",
+  "name_zh": "瑞福园联谊餐室",
+  "name_en": "Rui Fu Yuan",
+  "branch": "마오밍난루점",
+  "area": "신톈디·화이하이루",
+  "oneliner": "다중뎬 필수맛집 · 양옥 본방요리",
+  "rating": {
+   "google": "4.9 (14)",
+   "other": "다중뎬 必吃榜 2025"
+  },
+  "evidence": "구글 4.9 (14) / 다중뎬 必吃榜 2025",
+  "sources": [
+   "https://www.google.com/maps/place/%E7%91%9E%E7%A6%8F%E5%9B%AD%E8%81%94%E8%B0%8A%E9%A4%90%E5%AE%A4/data=!4m7!3m6!1s0x35b27009e35f625d:0x1f4e781d99cf8287!8m2!3d31.215137!4d121.461982!16s%2Fg%2F1tf7_llx!19sChIJXWJf4wlwsjURh4LPmR14Th8",
+   "https://c.m.163.com/news/a/K3FI959J05228HQE.html"
+  ],
+  "lat": 31.215137,
+  "lng": 121.461982,
+  "photo": "photos/gen_food4.jpg",
+  "photoGeneric": true,
+  "id": "f60"
+ },
+ {
+  "cat": "food",
+  "sub": "상하이요리",
+  "name_ko": "라오정싱",
+  "name_zh": "老正兴菜馆",
+  "name_en": "Lao Zheng Xing",
+  "branch": "푸저우루점",
+  "area": "인민광장",
+  "oneliner": "푸저우루 노포 · 팔보 라장",
+  "must_order": [
+   "八宝辣酱(팔보 라장)",
+   "正兴酱方(간장 삼겹)",
+   "上海熏鱼(훈제 생선)"
+  ],
+  "price_cny": "120~190",
+  "rating": {
+   "google": "3.9 (88)",
+   "trip": "4.7/5 (922)"
+  },
+  "evidence": "트립 4.7/5 (922) / 구글 3.9 (88)",
+  "hours": "11:00-14:00,17:00-21:00영업",
+  "sources": [
+   "https://www.google.com/maps/place/%E8%80%81%E6%AD%A3%E5%85%B4%E8%8F%9C%E9%A6%86/@31.233164,121.480069,918m/data=!3m1!1e3!4m9!3m8!1s0x35b2705cd437dd21:0x6f01d86498b7f7f4!5m2!4m1!1i2!8m2!3d31.233164!4d121.480069!16s%2Fg%2F1tk6nb8s",
+   "https://kr.trip.com/restaurant/china/shanghai/detail/lao-zheng-xing-10561787/"
+  ],
+  "lat": 31.233164,
+  "lng": 121.480069,
+  "photo": "photos/gen_food4.jpg",
+  "photoGeneric": true,
+  "id": "f63"
+ },
+ {
+  "cat": "food",
+  "sub": "게요리",
+  "name_ko": "왕바오허 주자",
+  "name_zh": "王宝和酒家",
+  "name_en": "Wang Bao He Restaurant",
+  "branch": "푸저우루점",
+  "area": "인민광장",
+  "price_cny": "150~240",
+  "rating": {
+   "google": "4.2 (103)",
+   "trip": "4.5/5 (217)"
+  },
+  "evidence": "트립 4.5/5 (217) / 구글 4.2 (103)",
+  "hours": "11:00-13:30,17:00-21:00영업",
+  "tips": "1인 ¥200 안팎. 털게 제철은 가을(3월 방문 시 게 메뉴 확인 필요)",
+  "sources": [
+   "https://www.google.com/maps/place/Wang+Bao+He/@31.232659,121.479434,918m/data=!3m2!1e3!4b1!4m6!3m5!1s0x35b27058649d080d:0x2925d03bde50888!8m2!3d31.232659!4d121.479434!16s%2Fg%2F1tdqfgn0",
+   "https://kr.trip.com/restaurant/china/shanghai/detail/wangbaohe-restaurant-386400/"
+  ],
+  "lat": 31.232659,
+  "lng": 121.479434,
+  "photo": "photos/gen_food4.jpg",
+  "photoGeneric": true,
+  "id": "f64",
+  "oneliner": "게요리 노포 · 3월엔 게 메뉴 확인"
+ },
+ {
+  "cat": "food",
+  "sub": "꼬치·룽샤",
+  "name_ko": "예리샤리(耶里夏丽) 신장요리",
+  "name_zh": "耶里夏丽·新疆菜",
+  "name_en": "Yershari Xinjiang Restaurant",
+  "branch": "정다광장(슈퍼브랜드몰)점",
+  "area": "푸둥·루자쭈이",
+  "price_cny": "70~110",
+  "rating": {
+   "trip": "4.7/5 (1,062)"
+  },
+  "evidence": "트립 4.7/5 (1,062)",
+  "hours": "11:00-21:30영업",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/yershari-20475692/",
+   "https://kr.trip.com/restaurant/shanghai-2/xinjiang-restaurants-c1/"
+  ],
+  "lat": 31.237351,
+  "lng": 121.499872,
+  "photo": "photos/gen_skewer.jpg",
+  "photoGeneric": true,
+  "id": "f65",
+  "oneliner": "트립 4.7 (1,062) · 신장요리·양꼬치"
+ },
+ {
+  "cat": "food",
+  "sub": "훠궈",
+  "name_ko": "진르뉴스 차오산 소고기 훠궈",
+  "name_zh": "今日牛事潮汕鲜牛肉火锅",
+  "name_en": "JinRi Niu Shi Chaoshan Beef Hot Pot",
+  "branch": "루이진점",
+  "area": "신톈디·화이하이루",
+  "oneliner": "다중뎬 필수맛집 · 차오산 생소고기 훠궈",
+  "price_cny": "100~170",
+  "rating": {
+   "trip": "4.7/5 (137)",
+   "other": "다중뎬 必吃榜 2025·2026"
+  },
+  "evidence": "트립 4.7/5 (137) / 다중뎬 必吃榜 2025·2026 (徐汇总店 지점 기준)",
+  "hours": "11:00-03:00영업",
+  "tips": "트립 영업 11:00~익일 03:00",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/jinri-niu-shi-28569768/",
+   "https://c.m.163.com/news/a/K3FI959J05228HQE.html",
+   "https://www.jfdaily.com/sgh/detail?id=4014786"
+  ],
+  "lat": 31.196899,
+  "lng": 121.46982,
+  "photo": "photos/gen_food3.jpg",
+  "photoGeneric": true,
+  "id": "f66"
+ },
+ {
+  "cat": "food",
+  "sub": "매운요리",
+  "name_ko": "와라이다",
+  "name_zh": "蛙来哒",
+  "name_en": "Wa Lai Da",
+  "branch": "인민광장 래플스시티점",
+  "area": "인민광장",
+  "price_cny": "60~100",
+  "rating": {
+   "trip": "4.8/5 (119)"
+  },
+  "evidence": "트립 4.8/5 (119)",
+  "hours": "10:00-21:30영업",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/restaurant-31217824/",
+   "https://kr.trip.com/restaurant/shanghai-2/hunan-restaurants-c1/"
+  ],
+  "lat": 31.232385,
+  "lng": 121.476551,
+  "photo": "photos/gen_food3.jpg",
+  "photoGeneric": true,
+  "id": "f67",
+  "oneliner": "트립 4.8 · 개구리 요리 전문"
+ },
+ {
+  "cat": "food",
+  "sub": "매운요리",
+  "name_ko": "디수이둥",
+  "name_zh": "滴水洞",
+  "name_en": "D.SH.D (Di Shui Dong)",
+  "branch": "마오밍난루점",
+  "area": "신톈디·화이하이루",
+  "price_cny": "90~140",
+  "rating": {
+   "trip": "4.9/5 (119)"
+  },
+  "evidence": "트립 4.9/5 (119)",
+  "hours": "11:00-00:00영업",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/dshd-480067/",
+   "https://kr.trip.com/restaurant/shanghai-2/hunan-restaurants-c1/2/"
+  ],
+  "lat": 31.22126,
+  "lng": 121.460154,
+  "photo": "photos/gen_food3.jpg",
+  "photoGeneric": true,
+  "id": "f68",
+  "oneliner": "트립 4.9 · 후난요리"
+ },
+ {
+  "cat": "food",
+  "sub": "딤섬·광둥",
+  "name_ko": "신왕 차찬팅",
+  "name_zh": "新旺茶餐厅",
+  "name_en": "Xin Wang Hong Kong Cafe",
+  "branch": "한커우루점",
+  "area": "와이탄·난징동루",
+  "price_cny": "50~90",
+  "rating": {
+   "trip": "4.5/5 (312)"
+  },
+  "evidence": "트립 4.5/5 (312)",
+  "hours": "07:30-21:30영업",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/shanghai-xinwang-restaurant-11143006/",
+   "https://kr.trip.com/restaurant/shanghai-2/cha-chaan-teng-c1/2/"
+  ],
+  "lat": 31.235704,
+  "lng": 121.484124,
+  "photo": "photos/gen_dimsum.jpg",
+  "photoGeneric": true,
+  "id": "f69",
+  "oneliner": "트립 4.5 (312) · 홍콩식 차찬팅"
+ },
+ {
+  "cat": "food",
+  "sub": "카페·디저트",
+  "name_ko": "카페 델 볼칸",
+  "name_zh": "Café del Volcán",
+  "name_en": "Cafe Del Volcan",
+  "branch": "융캉루점",
+  "area": "프랑스조계·우캉루",
+  "oneliner": "우캉루 근처 스페셜티 커피",
+  "must_order": [
+   "危地马拉单品咖啡(과테말라 싱글오리진)",
+   "澳白(플랫화이트)",
+   "香蕉核桃曲奇(바나나 호두 쿠키)"
+  ],
+  "price_cny": "30~50",
+  "rating": {
+   "trip": "4.6/5 (234)"
+  },
+  "evidence": "트립 4.6/5 (234)",
+  "hours": "09:00-19:00영업",
+  "sources": [
+   "https://kr.trip.com/restaurant/china/shanghai/detail/cafe-del-volcan-15769376/",
+   "https://kr.trip.com/restaurant/shanghai-2/cafes-e1/"
+  ],
+  "lat": 31.210932,
+  "lng": 121.457765,
+  "photo": "photos/gen_food2.jpg",
+  "photoGeneric": true,
+  "id": "f70"
  }
 ]

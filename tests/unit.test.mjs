@@ -70,6 +70,8 @@ test('거리·평점·쿼리·금액', () => {
   assert.equal(C.ratingText({ google: '4.3 (1,231)', other: 'Michelin' }), '구글 4.3 (1,231) · 기타 Michelin');
   assert.equal(C.ratingText({ google: { score: 4.6, count: 12000 } }), '구글 4.6 (1.2만)');
   assert.equal(C.ratingScore({ google: '4.3 (1,231)' }), 4.3);
+  assert.equal(C.ratingScore({ trip: '4.4/5 (116)', other: '미쉐린 빕구르망 2026' }), 4.4);
+  assert.equal(C.ratingScore({ other: '미쉐린 빕구르망 2026' }), -1);
   assert.equal(C.tripFromQuery('?trip=short', 'D'), 'D');
   assert.equal(C.tripFromQuery('?trip=test-abcdefghijklmnop', 'D'), 'test-abcdefghijklmnop');
   assert.equal(C.tripFromQuery('?trip=test-abcdefghijklmnop/../x', 'D'), 'D');
